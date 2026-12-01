@@ -479,6 +479,8 @@ function App() {
         if (data.token) api.setToken(data.token);
         if (data.adminNeedsAuthenticator) { setAdminNeedsAuthenticator(true); setShowAuthenticator(true); }
         api.updateProvider(userToSet).catch(() => {});
+        // Phone numbers are sent only to signed-in people, so reload the directory now that they are.
+        api.getProviders().then(list => { if (list.length) setProviders(list); }).catch(() => {});
         setIsAuthModalOpen(false);
     } else if (data.success && !data.user) {
         setIsAuthenticated(true); 

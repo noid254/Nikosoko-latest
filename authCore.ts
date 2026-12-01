@@ -20,6 +20,14 @@ function loadSecret(): string {
 const SECRET = loadSecret();
 const b64url = (b: Buffer | string) => Buffer.from(b).toString('base64url');
 
+/** A secret for one purpose (such as the M-Pesa callback address), derived from the server secret. */
+export const derivedSecret = (purpose: string) => crypto.createHmac('sha256', SECRET).update(`purpose:${purpose}`).digest('hex').slice(0, 40);
+/** Compares two strings in constant time. */
+export const sameSecret = (a: string, b: string) => {
+  const x = Buffer.from(String(a)), y = Buffer.from(String(b));
+  return x.length === y.length && crypto.timingSafeEqual(x, y);
+};
+
 export interface TokenPayload {
   sub: string;                 // provider id
   phone: string;               // last 9 digits

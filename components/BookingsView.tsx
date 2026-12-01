@@ -108,7 +108,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
             const contentType = res.headers.get('content-type');
             if (res.ok && contentType && contentType.includes('application/json')) {
                 const data = await res.json();
-                if (Array.isArray(data) && data.length > 0) {
+                if (Array.isArray(data)) {
                     setBookings(data);
                     return;
                 }
@@ -123,63 +123,8 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
             if (Array.isArray(cached) && cached.length > 0) {
                 setBookings(cached);
             } else {
-                // Seed initial realistic bookings for demonstration (Confirmed + Pending Request)
-                const seedBookings: Booking[] = [
-                    {
-                        id: 'seed-book-01',
-                        providerId: 'pro-001',
-                        providerName: 'Kamau Electrics & Solar',
-                        providerPhone: '0712345678',
-                        providerAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300',
-                        providerService: 'Licensed Electrical Wiring & Solar Installation',
-                        clientId: currentUser?.id || 'client-demo',
-                        clientName: currentUser?.name || 'Jane Wanjiku',
-                        clientEmail: currentUser?.email || 'wanjiku.jane@gmail.com',
-                        clientPhone: currentUser?.phone || '0722000000',
-                        date: new Date(Date.now() + 86400000).toISOString().split('T')[0],
-                        time: '11:00',
-                        serviceTitle: 'Solar Inverter Inspection & Domestic Wiring',
-                        estimatedFee: 1500,
-                        minBookingFee: 500,
-                        paidDepositAmount: 500,
-                        mpesaReceiptNumber: 'SHK892X019',
-                        mpesaPhoneNumber: '0722000000',
-                        paymentStatus: 'Paid',
-                        status: 'Confirmed',
-                        location: 'Westlands, Nairobi',
-                        notes: 'Check backup inverter circuit breaker trips.',
-                        isCalendarSynced: true,
-                        createdAt: new Date().toISOString()
-                    },
-                    {
-                        id: 'seed-book-02',
-                        providerId: currentUser?.id || 'pro-002',
-                        providerName: currentUser?.name || 'Mama Ouma Plumbing Services',
-                        providerPhone: currentUser?.phone || '0722987654',
-                        providerAvatar: currentUser?.avatarUrl || 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=300',
-                        providerService: 'Pipe Repair & Water Heater Maintenance',
-                        clientId: 'client-009',
-                        clientName: 'David Kiprono',
-                        clientEmail: 'dkiprono@yahoo.com',
-                        clientPhone: '0711998877',
-                        date: new Date(Date.now() + 172800000).toISOString().split('T')[0],
-                        time: '14:30',
-                        serviceTitle: 'Instant Shower Installation & Leak Check',
-                        estimatedFee: 1200,
-                        minBookingFee: 400,
-                        paidDepositAmount: 400,
-                        mpesaReceiptNumber: 'SHM441Z890',
-                        mpesaPhoneNumber: '0711998877',
-                        paymentStatus: 'Paid',
-                        status: 'Pending',
-                        location: 'Kilimani, Nairobi (Near Yaya Centre)',
-                        notes: 'Water pressure is low and instant shower needs wiring & testing.',
-                        isCalendarSynced: false,
-                        createdAt: new Date().toISOString()
-                    }
-                ];
-                setBookings(seedBookings);
-                localStorage.setItem('nikosoko_db_bookings', JSON.stringify(seedBookings));
+                // No bookings yet: show none. (Demo bookings used to appear here as if real and paid.)
+                setBookings([]);
             }
         } catch (e) {
             console.error('Error loading local bookings:', e);

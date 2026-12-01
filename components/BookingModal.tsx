@@ -9,6 +9,10 @@ import {
 } from '../services/googleCalendar';
 import { User } from 'firebase/auth';
 import { USE_PLATFORM } from '../services/backend';
+
+// Until M-Pesa payments are live and tested end to end, every booking is a request the professional answers, and
+// nothing is shown or stored as paid. The payment screen below stays in the code for when M-Pesa is switched on.
+const REQUEST_ONLY = true;
 import * as platform from '../services/platform';
 
 interface BookingModalProps {
@@ -164,8 +168,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         if (stkStatus === 'prompted' && stkCountdown > 0) {
             timer = setTimeout(() => setStkCountdown(prev => prev - 1), 1000);
         } else if (stkStatus === 'prompted' && stkCountdown === 0) {
-            // Auto complete if not cancelled
-            handleMpesaSuccess(generatedReceipt || `SH${Math.random().toString(36).substring(2, 9).toUpperCase()}`);
+            // Time is up without a confirmation from the server: nothing is marked paid.
+            setStkStatus('failed');
+            setErrorMessage('We did not receive an M-Pesa confirmation. Nothing was charged as paid; check My Bookings.');
         }
         return () => clearTimeout(timer);
     }, [stkStatus, stkCountdown]);
@@ -204,6 +209,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     };
 
     const handleProceedToPayment = () => {
+        if (REQUEST_ONLY && !USE_PLATFORM) {
+            if (!date || !time) {
+                setErrorMessage('Please pick a valid booking date and time slot.');
+                return;
+            }
+            void handleSendServerRequest();
+            return;
+        }
         if (USE_PLATFORM) {
             if (!date || !time) {
                 setErrorMessage('Please pick a valid booking date and time slot.');
@@ -226,6 +239,47 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         }
         setErrorMessage(null);
         setStep(2);
+    };
+
+    // A booking request saved on the Nikosoko server: unpaid, waiting for the professional.
+    const handleSendServerRequest = async () => {
+        setErrorMessage(null);
+        setIsSubmitting(true);
+        try {
+            const request: Partial<Booking> = {
+                id: `book-${Date.now()}`,
+                providerId: provider.id,
+                providerName: provider.name,
+                providerPhone: provider.phone,
+                providerAvatar: provider.avatarUrl,
+                providerService: provider.service || 'Service Specialist',
+                clientId: currentUser?.id,
+                clientName: clientName.trim() || currentUser?.name || '',
+                clientEmail: currentUser?.email || '',
+                clientPhone: clientPhone.trim() || currentUser?.phone || '',
+                date,
+                time,
+                serviceTitle: provider.service || 'Service booking',
+                estimatedFee: provider.hourlyRate || 0,
+                minBookingFee,
+                location: provider.location || '',
+                notes: notes.trim(),
+            };
+            const res = await fetch('/api/bookings', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(request),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.booking) throw new Error(data.error || 'Could not send your booking. Try again.');
+            if (onBookingSuccess) onBookingSuccess(data.booking);
+            setConfirmedBookingData(data.booking);
+            setStep(3);
+        } catch (err: any) {
+            setErrorMessage(err.message || 'Could not send your booking. Try again.');
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     const handleTriggerStkPush = async () => {
@@ -255,31 +309,24 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             });
 
             const data = await res.json();
-            if (res.ok && (data.ResponseCode === '0' || data.CustomerMessage || data.ReceiptNumber)) {
-                setGeneratedReceipt(data.ReceiptNumber || `SH${Math.random().toString(36).substring(2, 9).toUpperCase()}`);
+            if (res.ok && data.ResponseCode === '0') {
+                // Paid is decided by the server once Safaricom confirms; never on this screen.
                 setStkStatus('prompted');
-                setStkCountdown(15); // 15 seconds realistic prompt window
+                setStkCountdown(90);
             } else {
                 throw new Error(data.error || 'Failed to initiate M-Pesa STK push.');
             }
         } catch (err: any) {
-            console.error('M-Pesa STK push notice/fallback:', err);
-            // Fallback for offline/development/demo: generate realistic simulated confirmation
-            const fallbackReceipt = `SH${Math.random().toString(36).substring(2, 9).toUpperCase()}`;
-            setGeneratedReceipt(fallbackReceipt);
-            setStkStatus('prompted');
-            setStkCountdown(15);
+            setStkStatus('failed');
+            setErrorMessage(err.message || 'M-Pesa payment could not be started.');
         } finally {
             setIsSubmitting(false);
         }
     };
 
+    // A typed M-Pesa code cannot be checked here, so it never makes a booking paid.
     const handleVerifyManualPayment = () => {
-        if (!manualReceiptInput.trim() || manualReceiptInput.trim().length < 6) {
-            setErrorMessage('Please enter a valid M-Pesa transaction confirmation code (e.g. SHG89X2410).');
-            return;
-        }
-        handleMpesaSuccess(manualReceiptInput.trim().toUpperCase());
+        setErrorMessage('Typed M-Pesa codes cannot be verified yet. Send the booking request instead.');
     };
 
     const handleMpesaSuccess = async (receiptCode: string) => {
@@ -412,12 +459,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                             <h3 className="font-bold text-xs uppercase tracking-tight text-white">
                                 {step === 1 && 'Book Service Appointment'}
                                 {step === 2 && 'Confirm Slot & M-Pesa Deposit'}
-                                {step === 3 && (USE_PLATFORM ? 'Booking Requested' : 'Booking Confirmed')}
+                                {step === 3 && (REQUEST_ONLY ? 'Booking Requested' : 'Booking Confirmed')}
                             </h3>
                             <p className="text-[10px] text-neutral-400 font-normal">
                                 {step === 1 && 'Google Calendar Availability Sync'}
                                 {step === 2 && `Minimum Booking Fee: KES ${minBookingFee.toLocaleString()}`}
-                                {step === 3 && (USE_PLATFORM ? 'Waiting for the professional to confirm' : 'Calendar & M-Pesa Verified')}
+                                {step === 3 && (REQUEST_ONLY ? 'Waiting for the professional to confirm' : 'Calendar & M-Pesa Verified')}
                             </p>
                         </div>
                     </div>
@@ -436,9 +483,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     <div className="flex items-center justify-between text-[10px] font-semibold text-neutral-500 border-b border-neutral-100 pb-2">
                         <span className={step >= 1 ? 'text-black font-bold' : ''}>1. Schedule & Calendar</span>
                         <span>→</span>
-                        {!USE_PLATFORM && <span className={step >= 2 ? 'text-emerald-700 font-bold' : ''}>2. M-Pesa Minimum Fee</span>}
-                        {!USE_PLATFORM && <span>→</span>}
-                        <span className={step === 3 ? 'text-black font-bold' : ''}>{USE_PLATFORM ? '2. Requested' : '3. Confirmed'}</span>
+                        {!REQUEST_ONLY && <span className={step >= 2 ? 'text-emerald-700 font-bold' : ''}>2. M-Pesa Minimum Fee</span>}
+                        {!REQUEST_ONLY && <span>→</span>}
+                        <span className={step === 3 ? 'text-black font-bold' : ''}>{REQUEST_ONLY ? '2. Requested' : '3. Confirmed'}</span>
                     </div>
 
                     {/* Error Notice */}
@@ -466,7 +513,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                                         </span>
                                     </div>
                                     <p className="text-[11px] text-neutral-500 truncate">{provider.service}</p>
-                                    {!USE_PLATFORM && (
+                                    {!REQUEST_ONLY && (
                                         <p className="text-[10px] text-emerald-700 font-semibold mt-0.5">
                                             Required Minimum Deposit: KES {minBookingFee.toLocaleString()}
                                         </p>
@@ -619,7 +666,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                                 onClick={handleProceedToPayment}
                                 className="w-full py-3 bg-black text-white hover:bg-neutral-800 font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer flex items-center justify-center gap-2"
                             >
-                                <span>{USE_PLATFORM ? (isSubmitting ? 'Sending…' : 'Send booking request') : `Proceed to M-Pesa Deposit (KES ${minBookingFee.toLocaleString()})`}</span>
+                                <span>{REQUEST_ONLY ? (isSubmitting ? 'Sending…' : 'Send booking request') : `Proceed to M-Pesa Deposit (KES ${minBookingFee.toLocaleString()})`}</span>
                                 <span>&rarr;</span>
                             </button>
                         </div>
@@ -793,10 +840,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                             </div>
                             <div>
                                 <h3 className="text-base font-bold text-neutral-900 uppercase">
-                                    {USE_PLATFORM ? 'Request sent' : 'Appointment Confirmed!'}
+                                    {REQUEST_ONLY ? 'Request sent' : 'Appointment Confirmed!'}
                                 </h3>
                                 <p className="text-xs text-neutral-500 mt-0.5">
-                                    {USE_PLATFORM ? `${provider.name} will confirm or suggest another time. You will see the answer in My Bookings.` : 'Deposit secured via M-Pesa & added to Google Calendar.'}
+                                    {REQUEST_ONLY ? `${provider.name} will confirm or suggest another time. You will see the answer in My Bookings.` : 'Deposit secured via M-Pesa & added to Google Calendar.'}
                                 </p>
                             </div>
 
@@ -805,15 +852,15 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                                 <div className="flex items-center justify-between border-b border-neutral-200 pb-2">
                                     <span className="font-bold text-neutral-900">{confirmedBookingData.serviceTitle}</span>
                                     <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-200">
-                                        {USE_PLATFORM ? 'Pending' : 'Confirmed'}
+                                        {REQUEST_ONLY ? 'Pending' : 'Confirmed'}
                                     </span>
                                 </div>
 
                                 <div className="space-y-1 text-neutral-600 text-[11px]">
                                     <p><strong>Provider:</strong> {confirmedBookingData.providerName}</p>
                                     <p><strong>Date & Time:</strong> 📅 {confirmedBookingData.date} @ {confirmedBookingData.time}</p>
-                                    {!USE_PLATFORM && <p><strong>M-Pesa Receipt:</strong> <span className="font-mono font-bold text-neutral-900">{confirmedBookingData.mpesaReceiptNumber}</span></p>}
-                                    {!USE_PLATFORM && <p><strong>Deposit Paid:</strong> <span className="font-mono font-bold text-emerald-700">KES {confirmedBookingData.paidDepositAmount.toLocaleString()}</span></p>}
+                                    {!REQUEST_ONLY && <p><strong>M-Pesa Receipt:</strong> <span className="font-mono font-bold text-neutral-900">{confirmedBookingData.mpesaReceiptNumber}</span></p>}
+                                    {!REQUEST_ONLY && <p><strong>Deposit Paid:</strong> <span className="font-mono font-bold text-emerald-700">KES {confirmedBookingData.paidDepositAmount.toLocaleString()}</span></p>}
                                     {confirmedBookingData.isCalendarSynced && (
                                         <p className="text-emerald-700 font-semibold">✓ Synced to Google Calendar</p>
                                     )}

@@ -36,3 +36,12 @@ yarn-error.log*
 *.sln
 *.sw?
 .token_secret
+
+# Uploaded files (ID scans, photos): never commit them
+uploads/
+private_uploads/
+
+# Database backups and editor backups on the server
+*.sqlite.*
+*.bak
+*.bak*

@@ -3,13 +3,14 @@ import express from 'express';
 import cors from 'cors';
 import fs from 'fs';
 import path from 'path';
+import crypto from 'crypto';
 import initSqlJs, { Database } from 'sql.js';
 import { createServer as createViteServer } from 'vite';
 import twilio from 'twilio';
 import { registerQaribuBridge } from './qaribuBridge';
 import {
   signToken, verifyToken, TokenPayload, newTotpSecret, otpauthUrl, checkTotp,
-  newBackupCodes, hashBackupCode, tooManyAttempts, clearAttempts
+  newBackupCodes, hashBackupCode, tooManyAttempts, clearAttempts, derivedSecret, sameSecret
 } from './authCore';
 
 const PORT = 3002;
@@ -800,9 +801,30 @@ async function startServer() {
   });
 
   // Providers Endpoints
+  // The public directory. Codes and join requests are private to their owner; phone numbers only reach people who
+  // are signed in (each one tied to a verified phone), so the whole list cannot be scraped anonymously.
+  const OWNER_ONLY_FIELDS = ['referralCode', 'saccoCode', 'referralCodeUsed', 'joinRequests', 'adminNotes', 'flagCount', 'suspendedReason', 'suspendedBy'];
+  const viewerFrom = (req: any): TokenPayload | null => {
+    const h = String(req.headers?.authorization || '');
+    return h.startsWith('Bearer ') ? verifyToken(h.slice(7)) : null;
+  };
+  const forDirectory = (p: any, viewer: TokenPayload | null, viewerIds: string[]) => {
+    if (viewer && (isAdminAuth(viewer) || viewerIds.includes(String(p.id)))) return p;
+    const out: any = { ...p };
+    for (const k of OWNER_ONLY_FIELDS) delete out[k];
+    if (out.saccoMember && typeof out.saccoMember === 'object') { const { saccoCode: _c, ...rest } = out.saccoMember; out.saccoMember = rest; }
+    if (!viewer) {
+      delete out.phone; delete out.whatsapp;
+      if (out.saccoDetails && typeof out.saccoDetails === 'object') { const { contactPhone: _p, ...rest } = out.saccoDetails; out.saccoDetails = rest; }
+    }
+    return out;
+  };
+
   app.get('/api/providers', (req, res) => {
     try {
       res.set('Cache-Control', 'no-cache');
+      const viewer = viewerFrom(req);
+      const viewerIds = viewer ? [...idsForPhone(viewer.phone), viewer.sub] : [];
       const rows = queryAll('SELECT * FROM providers ORDER BY isVerified DESC, rating DESC');
       const formatted = rows.map(r => {
         let raw: any = {};
@@ -819,7 +841,7 @@ async function startServer() {
           latitude: typeof r.latitude === 'number' ? r.latitude : (raw.latitude ?? null),
           longitude: typeof r.longitude === 'number' ? r.longitude : (raw.longitude ?? null)
         });
-      });
+      }).map(p => forDirectory(p, viewer, viewerIds));
       res.json(formatted);
     } catch (e: any) {
       res.status(500).json({ error: e.message });
@@ -1163,32 +1185,80 @@ async function startServer() {
       res.status(500).json({ error: e.message });
     }
   });
-  // Image Upload Endpoint - saves base64 images to persistent disk storage
-  app.post('/api/upload', requireAuth, (req, res) => {
+  // --- Uploads ---
+  // Only real JPEG, PNG or WebP images are accepted (checked by their bytes, not by what the app claims), the server
+  // names every file itself so nobody can overwrite another's, and ID scans and selfies are kept outside the public
+  // folder: only the admin can open them.
+  const PRIVATE_UPLOAD_DIR = path.join(process.cwd(), 'private_uploads');
+  const IMAGE_KINDS: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+  const sniffImage = (buf: Buffer): string | null => {
+    if (buf.length > 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return 'image/jpeg';
+    if (buf.length > 8 && buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return 'image/png';
+    if (buf.length > 12 && buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP') return 'image/webp';
+    return null;
+  };
+  const UPLOAD_MAX_BYTES = 5 * 1024 * 1024;
+
+  app.post('/api/upload', requireAuth, (req: any, res) => {
     try {
-      const { dataUrl, path: uploadPath } = req.body;
-      if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:')) {
-        return res.status(400).json({ error: 'Invalid or missing dataUrl' });
+      const a: TokenPayload = req.auth;
+      if (tooManyAttempts(`upload:${a.sub}`, 60, 60 * 60 * 1000)) return res.status(429).json({ error: 'Too many uploads. Try again in an hour.' });
+      const { dataUrl } = req.body || {};
+      const m = typeof dataUrl === 'string' ? dataUrl.match(/^data:([a-z/+.-]+);base64,([A-Za-z0-9+/=\s]+)$/i) : null;
+      if (!m) return res.status(400).json({ error: 'Send a JPEG, PNG or WebP image.' });
+      const buffer = Buffer.from(m[2], 'base64');
+      if (buffer.length > UPLOAD_MAX_BYTES) return res.status(413).json({ error: 'That image is too large (5 MB at most).' });
+      const real = sniffImage(buffer);
+      if (!real) return res.status(400).json({ error: 'Send a JPEG, PNG or WebP image.' });
+      const ext = IMAGE_KINDS[real];
+
+      // What the image is for. The older app sends only a path; ID scans and selfies are recognised from it.
+      const hint = String(req.body?.kind || req.body?.path || '');
+      const isPrivate = /^(id|selfie)$/.test(String(req.body?.kind || '')) || /(^|\/)(id|selfie)_/.test(hint);
+      const isBanner = /^banners?(\/|$)/.test(hint) || req.body?.kind === 'banner';
+      if (isBanner && !isAdminAuth(a)) return res.status(403).json({ error: 'Only the admin can upload banners.' });
+      const owner = a.sub.replace(/[^a-zA-Z0-9_-]/g, '_');
+      const name = `${crypto.randomUUID()}.${ext}`;
+
+      if (isPrivate) {
+        const rel = path.posix.join('ids', owner, name);
+        fs.mkdirSync(path.join(PRIVATE_UPLOAD_DIR, 'ids', owner), { recursive: true });
+        fs.writeFileSync(path.join(PRIVATE_UPLOAD_DIR, rel), buffer, { mode: 0o600 });
+        return res.json({ success: true, url: `/api/private-uploads/${rel}` });
       }
-      const matches = dataUrl.match(/^data:(image\/[a-zA-Z+]+);base64,(.+)$/);
-      if (!matches) {
-        return res.status(400).json({ error: 'Invalid data URL format' });
-      }
-      const mimeType = matches[1];
-      const base64Data = matches[2];
-      const ext = mimeType.split('/')[1].replace('jpeg', 'jpg');
-      const buffer = Buffer.from(base64Data, 'base64');
-      const safePath = (uploadPath || `misc/upload_${Date.now()}`).replace(/[^a-zA-Z0-9_\-\/]/g, '_');
-      const fileName = `${safePath}.${ext}`;
-      const fullPath = path.join(process.cwd(), 'uploads', fileName);
-      const fullDir = path.dirname(fullPath);
-      fs.mkdirSync(fullDir, { recursive: true });
-      fs.writeFileSync(fullPath, buffer);
-      const publicUrl = `/uploads/${fileName}`;
-      res.json({ success: true, url: publicUrl });
+      const rel = path.posix.join(isBanner ? 'banners' : `users/${owner}`, name);
+      fs.mkdirSync(path.join(process.cwd(), 'uploads', path.posix.dirname(rel)), { recursive: true });
+      fs.writeFileSync(path.join(process.cwd(), 'uploads', rel), buffer);
+      res.json({ success: true, url: `/uploads/${rel}` });
     } catch (e: any) {
-      res.status(500).json({ error: e.message });
+      console.error('Upload failed:', e);
+      res.status(500).json({ error: 'Upload failed.' });
     }
+  });
+
+  // ID scans and selfies: the admin only (signed in with the authenticator app), for verification.
+  const sendPrivateImage = (res: any, file: string) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Content-Disposition', 'inline');
+    res.sendFile(file);
+  };
+  app.get('/api/private-uploads/ids/:owner/:name', requireAuth, (req: any, res) => {
+    if (!isAdminAuth(req.auth)) return res.status(404).json({ error: 'Not found.' });
+    const owner = String(req.params.owner), name = String(req.params.name);
+    if (!/^[a-zA-Z0-9_-]+$/.test(owner) || !/^[a-f0-9-]{36}\.(jpg|png|webp)$/.test(name)) return res.status(404).json({ error: 'Not found.' });
+    const file = path.join(PRIVATE_UPLOAD_DIR, 'ids', owner, name);
+    if (!fs.existsSync(file)) return res.status(404).json({ error: 'Not found.' });
+    sendPrivateImage(res, file);
+  });
+  // Scans uploaded before this fix sit in the public folder, which no longer serves them; the admin reaches them here.
+  app.get('/api/admin/legacy-id-file', requireAuth, (req: any, res) => {
+    if (!isAdminAuth(req.auth)) return res.status(404).json({ error: 'Not found.' });
+    const rel = String(req.query.path || '').replace(/^\/uploads\//, '');
+    if (!/^users\/[a-zA-Z0-9_-]+\/(id|selfie)_[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/.test(rel)) return res.status(404).json({ error: 'Not found.' });
+    const file = path.join(process.cwd(), 'uploads', rel);
+    if (!fs.existsSync(file)) return res.status(404).json({ error: 'Not found.' });
+    sendPrivateImage(res, file);
   });
 
 
@@ -1260,219 +1330,168 @@ async function startServer() {
     }
   });
 
-  // --- M-Pesa Daraja Payment Gateway Integration ---
-  const activeMpesaRequests = new Map<string, { checkoutRequestId: string; phone: string; amount: number; bookingId?: string; status: string; receipt: string; timestamp: number }>();
+  // --- M-Pesa Daraja payments ---
+  // A booking is "Paid" only when Safaricom confirms it: the callback arrives at a secret address, and the server
+  // then asks Safaricom itself (STK query) before changing anything. Nothing the app sends can mark a booking paid,
+  // and there is no simulated success: without real M-Pesa keys, payment is simply unavailable.
+  runSql(`CREATE TABLE IF NOT EXISTS mpesa_requests (
+    checkoutRequestId TEXT PRIMARY KEY, bookingId TEXT NOT NULL, phone TEXT, amount INTEGER NOT NULL,
+    status TEXT NOT NULL, receipt TEXT, createdAt TEXT NOT NULL, updatedAt TEXT NOT NULL)`);
 
-  // Helper to check and resolve M-Pesa Daraja Credentials from Environment or SQLite Settings
+  const MPESA_CALLBACK_KEY = process.env.MPESA_CALLBACK_SECRET || derivedSecret('mpesa-callback');
+
   function getMpesaCredentials() {
     const env = process.env.MPESA_ENV === 'production' ? 'production' : 'sandbox';
     const consumerKey = process.env.MPESA_CONSUMER_KEY || '';
     const consumerSecret = process.env.MPESA_CONSUMER_SECRET || '';
-    const shortcode = process.env.MPESA_SHORTCODE || '174379';
-    const passkey = process.env.MPESA_PASSKEY || 'bfb279f9aa9bdbcf158e97dd71a467cd2e0c893059b10f78e6b72ada1ed2c919';
-    const callbackUrl = process.env.MPESA_CALLBACK_URL || 'https://nikosoko.com/api/mpesa/callback';
-
-    const isConfigured = Boolean(
-      consumerKey && 
-      consumerSecret && 
-      !consumerKey.includes('your_mpesa') && 
-      !consumerSecret.includes('your_mpesa')
-    );
-
+    const shortcode = process.env.MPESA_SHORTCODE || '';
+    const passkey = process.env.MPESA_PASSKEY || '';
+    const base = (process.env.MPESA_CALLBACK_URL || 'https://nikosoko.com/api/mpesa/callback').replace(/\/+$/, '');
+    const isConfigured = Boolean(consumerKey && consumerSecret && shortcode && passkey &&
+      !consumerKey.includes('your_mpesa') && !consumerSecret.includes('your_mpesa'));
     return {
-      isConfigured,
-      env,
+      isConfigured, env,
       baseUrl: env === 'production' ? 'https://api.safaricom.co.ke' : 'https://sandbox.safaricom.co.ke',
-      consumerKey,
-      consumerSecret,
-      shortcode,
-      passkey,
-      callbackUrl
+      consumerKey, consumerSecret, shortcode, passkey,
+      callbackUrl: `${base}/${MPESA_CALLBACK_KEY}`,
     };
   }
 
-  // Get OAuth Token from Safaricom Daraja
   async function fetchDarajaOAuthToken(baseUrl: string, consumerKey: string, consumerSecret: string): Promise<string | null> {
     try {
       const authHeader = Buffer.from(`${consumerKey}:${consumerSecret}`).toString('base64');
-      const res = await fetch(`${baseUrl}/oauth/v1/generate?grant_type=client_credentials`, {
-        method: 'GET',
-        headers: {
-          'Authorization': `Basic ${authHeader}`
-        }
-      });
-      if (!res.ok) {
-        console.warn(`[M-PESA DARAJA] OAuth Token request returned status ${res.status}`);
-        return null;
-      }
+      const res = await fetch(`${baseUrl}/oauth/v1/generate?grant_type=client_credentials`, { headers: { Authorization: `Basic ${authHeader}` }, signal: AbortSignal.timeout(15000) });
+      if (!res.ok) { console.warn(`[M-PESA] OAuth token request returned ${res.status}`); return null; }
       const data = await res.json();
       return data.access_token || null;
     } catch (err: any) {
-      console.warn(`[M-PESA DARAJA] OAuth Token generation notice: ${err?.message || err}`);
+      console.warn(`[M-PESA] OAuth token error: ${err?.message || err}`);
       return null;
     }
   }
 
-  // M-Pesa STK Push Endpoint
-  app.post('/api/mpesa/stkpush', requireAuth, async (req, res) => {
+  const darajaStamp = (creds: ReturnType<typeof getMpesaCredentials>) => {
+    // Safaricom expects Kenyan time, YYYYMMDDHHmmss.
+    const ts = new Date(Date.now() + 3 * 3600e3).toISOString().replace(/[-:T.]/g, '').slice(0, 14);
+    return { Timestamp: ts, Password: Buffer.from(`${creds.shortcode}${creds.passkey}${ts}`).toString('base64') };
+  };
+
+  /** Asks Safaricom for the result of one STK request. 'paid', 'failed', or 'pending' (no answer yet). */
+  async function queryStkResult(checkoutRequestId: string): Promise<'paid' | 'failed' | 'pending'> {
+    const creds = getMpesaCredentials();
+    if (!creds.isConfigured) return 'pending';
+    const token = await fetchDarajaOAuthToken(creds.baseUrl, creds.consumerKey, creds.consumerSecret);
+    if (!token) return 'pending';
     try {
-      const { phone, amount, bookingId, providerName, serviceTitle } = req.body;
-      const rawPhone = phone ? String(phone).trim() : '';
-      
-      // Parse amount gracefully
-      let cleanAmount = 500;
-      if (typeof amount === 'number' && !isNaN(amount) && amount > 0) {
-        cleanAmount = Math.round(amount);
-      } else if (typeof amount === 'string') {
-        const digits = amount.replace(/[^\d.]/g, '');
-        const parsed = parseFloat(digits);
-        if (!isNaN(parsed) && parsed > 0) {
-          cleanAmount = Math.round(parsed);
-        }
-      }
+      const res = await fetch(`${creds.baseUrl}/mpesa/stkpushquery/v1/query`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ BusinessShortCode: creds.shortcode, ...darajaStamp(creds), CheckoutRequestID: checkoutRequestId }),
+        signal: AbortSignal.timeout(15000),
+      });
+      const data: any = await res.json().catch(() => ({}));
+      if (String(data.ResultCode) === '0') return 'paid';
+      if (data.ResultCode !== undefined && data.ResultCode !== null && data.ResultCode !== '') return 'failed';
+      return 'pending';
+    } catch (_) {
+      return 'pending';
+    }
+  }
 
-      if (!rawPhone || rawPhone.length < 3) {
-        return res.status(400).json({ error: 'Phone number is required for M-Pesa payment' });
-      }
+  /** Records a confirmed result for one request, and marks its booking paid only when Safaricom says so. */
+  const settleMpesaRequest = (checkoutRequestId: string, result: 'paid' | 'failed', receipt: string, paidAmount: number | null) => {
+    const r = queryOne('SELECT * FROM mpesa_requests WHERE checkoutRequestId = ?', [checkoutRequestId]);
+    if (!r || r.status !== 'PromptSent') return;
+    const now = new Date().toISOString();
+    if (result === 'paid' && (paidAmount === null || Math.round(paidAmount) === Number(r.amount))) {
+      runSql("UPDATE mpesa_requests SET status = 'Paid', receipt = ?, updatedAt = ? WHERE checkoutRequestId = ?", [receipt, now, checkoutRequestId]);
+      runSql("UPDATE bookings SET paymentStatus = 'Paid', paidDepositAmount = ?, mpesaReceiptNumber = ?, mpesaPhoneNumber = ?, updatedAt = ? WHERE id = ?",
+        [Number(r.amount), receipt, r.phone || '', now, r.bookingId]);
+    } else {
+      runSql("UPDATE mpesa_requests SET status = 'Failed', updatedAt = ? WHERE checkoutRequestId = ?", [now, checkoutRequestId]);
+    }
+    saveDb();
+  };
 
-      const formattedPhone = formatToE164(rawPhone);
-      const phoneDigitsOnly = formattedPhone.replace('+', ''); // e.g. 254712345678
+  // Start a payment for one of the caller's own unpaid bookings. The amount is the booking's deposit, not the app's.
+  app.post('/api/mpesa/stkpush', requireAuth, async (req: any, res) => {
+    try {
       const creds = getMpesaCredentials();
+      if (!creds.isConfigured) return res.status(503).json({ error: 'M-Pesa payments are not available yet. Your booking request still goes to the professional.' });
+      const booking = queryOne('SELECT * FROM bookings WHERE id = ?', [String(req.body?.bookingId || '')]);
+      if (!booking || bookingRole(req.auth, booking) !== 'client') return res.status(404).json({ error: 'Booking not found.' });
+      if (booking.paymentStatus === 'Paid') return res.status(409).json({ error: 'This booking is already paid.' });
+      const amount = Math.round(Number(booking.minBookingFee || 0));
+      if (!(amount >= 1)) return res.status(400).json({ error: 'This booking has no deposit to pay.' });
+      const phone = formatToE164(String(req.body?.phone || booking.clientPhone || '').trim());
+      if (!/^\+2547\d{8}$|^\+2541\d{8}$/.test(phone)) return res.status(400).json({ error: 'Enter a Safaricom number to pay with M-Pesa.' });
 
-      // If live Daraja API keys are configured, attempt real STK push to Safaricom
-      if (creds.isConfigured) {
-        try {
-          const accessToken = await fetchDarajaOAuthToken(creds.baseUrl, creds.consumerKey, creds.consumerSecret);
-          if (accessToken) {
-            const timestamp = new Date().toISOString().replace(/[-:T.]/g, '').slice(0, 14); // YYYYMMDDHHmmss
-            const password = Buffer.from(`${creds.shortcode}${creds.passkey}${timestamp}`).toString('base64');
-
-            const payload = {
-              BusinessShortCode: creds.shortcode,
-              Password: password,
-              Timestamp: timestamp,
-              TransactionType: 'CustomerPayBillOnline',
-              Amount: cleanAmount,
-              PartyA: phoneDigitsOnly,
-              PartyB: creds.shortcode,
-              PhoneNumber: phoneDigitsOnly,
-              CallBackURL: creds.callbackUrl,
-              AccountReference: `NikoSoko_${bookingId ? bookingId.slice(-6) : 'Book'}`,
-              TransactionDesc: `Booking ${serviceTitle ? serviceTitle.slice(0, 20) : 'Deposit'}`
-            };
-
-            const darajaRes = await fetch(`${creds.baseUrl}/mpesa/stkpush/v1/processrequest`, {
-              method: 'POST',
-              headers: {
-                'Authorization': `Bearer ${accessToken}`,
-                'Content-Type': 'application/json'
-              },
-              body: JSON.stringify(payload)
-            });
-
-            const darajaData = await darajaRes.json();
-            if (darajaRes.ok && darajaData.ResponseCode === '0') {
-              console.log(`[M-PESA DARAJA LIVE] STK Push sent successfully to ${phoneDigitsOnly} (CheckoutRequestID: ${darajaData.CheckoutRequestID})`);
-              
-              activeMpesaRequests.set(darajaData.CheckoutRequestID, {
-                checkoutRequestId: darajaData.CheckoutRequestID,
-                phone: formattedPhone,
-                amount: cleanAmount,
-                bookingId: bookingId || '',
-                status: 'PromptSent',
-                receipt: darajaData.CheckoutRequestID,
-                timestamp: Date.now()
-              });
-
-              return res.json({
-                ResponseCode: '0',
-                ResponseDescription: darajaData.ResponseDescription || 'Success. Request accepted for processing',
-                MerchantRequestID: darajaData.MerchantRequestID,
-                CheckoutRequestID: darajaData.CheckoutRequestID,
-                CustomerMessage: darajaData.CustomerMessage || `Success. An STK prompt has been sent to ${formattedPhone}. Please enter your M-Pesa PIN to complete payment.`,
-                Amount: cleanAmount,
-                Phone: formattedPhone,
-                mode: 'live_daraja'
-              });
-            }
-          }
-        } catch (liveErr) {
-          console.warn('[M-PESA DARAJA] Live gateway attempt fallback to simulation:', liveErr);
-        }
-      }
-
-      // High-Fidelity Safaricom Simulation (Out of the box & Sandbox fallback)
-      const checkoutRequestId = `ws_CO_${Date.now()}_${Math.floor(Math.random() * 1000000)}`;
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-      let receipt = 'SH';
-      for (let i = 0; i < 8; i++) {
-        receipt += chars.charAt(Math.floor(Math.random() * chars.length));
-      }
-
-      activeMpesaRequests.set(checkoutRequestId, {
-        checkoutRequestId,
-        phone: formattedPhone,
-        amount: cleanAmount,
-        bookingId: bookingId || '',
-        status: 'Success',
-        receipt,
-        timestamp: Date.now()
+      const token = await fetchDarajaOAuthToken(creds.baseUrl, creds.consumerKey, creds.consumerSecret);
+      if (!token) return res.status(502).json({ error: 'M-Pesa is not answering. Try again in a few minutes.' });
+      const darajaRes = await fetch(`${creds.baseUrl}/mpesa/stkpush/v1/processrequest`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          BusinessShortCode: creds.shortcode, ...darajaStamp(creds), TransactionType: 'CustomerPayBillOnline',
+          Amount: amount, PartyA: phone.slice(1), PartyB: creds.shortcode, PhoneNumber: phone.slice(1),
+          CallBackURL: creds.callbackUrl, AccountReference: `NikoSoko ${String(booking.id).slice(-8)}`,
+          TransactionDesc: 'Booking deposit',
+        }),
+        signal: AbortSignal.timeout(20000),
       });
-
-      console.log(`[M-PESA STK PUSH] STK Prompt generated for ${formattedPhone} - Amount: KES ${cleanAmount} (Provider: ${providerName || 'NikoSoko Provider'}) - Receipt: ${receipt}`);
-
-      res.json({
-        ResponseCode: '0',
-        ResponseDescription: 'Success. Request accepted for processing',
-        MerchantRequestID: `MR_${Date.now()}`,
-        CheckoutRequestID: checkoutRequestId,
-        CustomerMessage: `Success. An STK push prompt has been sent to ${formattedPhone}. Please enter your M-Pesa PIN on your phone to complete payment of KES ${cleanAmount}.`,
-        ReceiptNumber: receipt,
-        Amount: cleanAmount,
-        Phone: formattedPhone,
-        mode: 'sandbox_simulation'
-      });
+      const data: any = await darajaRes.json().catch(() => ({}));
+      if (!darajaRes.ok || data.ResponseCode !== '0' || !data.CheckoutRequestID) {
+        return res.status(502).json({ error: data.errorMessage || data.ResponseDescription || 'M-Pesa did not accept the request.' });
+      }
+      const now = new Date().toISOString();
+      runSql('INSERT INTO mpesa_requests (checkoutRequestId, bookingId, phone, amount, status, receipt, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+        [data.CheckoutRequestID, booking.id, phone, amount, 'PromptSent', '', now, now]);
+      saveDb();
+      res.json({ ResponseCode: '0', CheckoutRequestID: data.CheckoutRequestID, CustomerMessage: data.CustomerMessage || 'Enter your M-Pesa PIN on your phone.', Amount: amount });
     } catch (e: any) {
-      res.status(500).json({ error: e.message });
+      console.error('[M-PESA] stkpush error:', e);
+      res.status(500).json({ error: 'Payment could not be started.' });
     }
   });
 
-  // Safaricom Webhook Callback for STK Push Result
-  app.post('/api/mpesa/callback', (req, res) => {
+  // The app asks whether a payment went through. If Safaricom's callback has not come, the server asks Safaricom.
+  app.get('/api/mpesa/status/:checkoutRequestId', requireAuth, async (req: any, res) => {
     try {
-      const callbackData = req.body?.Body?.stkCallback;
-      if (callbackData) {
-        const checkoutId = callbackData.CheckoutRequestID;
-        const resultCode = callbackData.ResultCode;
-        const resultDesc = callbackData.ResultDesc;
-
-        console.log(`[M-PESA CALLBACK] Received Webhook for ${checkoutId}: ResultCode=${resultCode} (${resultDesc})`);
-
-        if (resultCode === 0) {
-          // Success
-          const items = callbackData.CallbackMetadata?.Item || [];
-          const mpesaReceipt = items.find((i: any) => i.Name === 'MpesaReceiptNumber')?.Value;
-
-          if (checkoutId && activeMpesaRequests.has(checkoutId)) {
-            const reqInfo = activeMpesaRequests.get(checkoutId)!;
-            reqInfo.status = 'Success';
-            if (mpesaReceipt) reqInfo.receipt = mpesaReceipt;
-            
-            // If linked to a booking in SQLite, update it
-            if (reqInfo.bookingId) {
-              runSql(
-                `UPDATE bookings SET paymentStatus = 'Paid', mpesaReceiptNumber = ?, updatedAt = ? WHERE id = ?`,
-                [mpesaReceipt || reqInfo.receipt, new Date().toISOString(), reqInfo.bookingId]
-              );
-            }
-          }
-        }
+      const r = queryOne('SELECT * FROM mpesa_requests WHERE checkoutRequestId = ?', [String(req.params.checkoutRequestId)]);
+      const booking = r ? queryOne('SELECT * FROM bookings WHERE id = ?', [r.bookingId]) : null;
+      if (!r || !booking || !bookingRole(req.auth, booking)) return res.status(404).json({ error: 'Not found.' });
+      if (r.status === 'PromptSent' && Date.now() - Date.parse(r.createdAt) > 20000) {
+        const result = await queryStkResult(r.checkoutRequestId);
+        if (result !== 'pending') settleMpesaRequest(r.checkoutRequestId, result, result === 'paid' ? (r.receipt || '') : '', null);
       }
-      res.json({ ResultCode: 0, ResultDesc: 'Accepted' });
+      const now = queryOne('SELECT status, receipt FROM mpesa_requests WHERE checkoutRequestId = ?', [r.checkoutRequestId]);
+      res.json({ status: now.status, receipt: now.status === 'Paid' ? now.receipt : '' });
     } catch (e: any) {
-      res.status(500).json({ error: e.message });
+      res.status(500).json({ error: 'Could not check the payment.' });
     }
   });
+
+  // Safaricom's callback. Only the secret address is accepted, and even then the result is checked with Safaricom.
+  app.post('/api/mpesa/callback/:key', async (req, res) => {
+    // Always answer Safaricom with "accepted" so it does not retry; act only on genuine, confirmed results.
+    res.json({ ResultCode: 0, ResultDesc: 'Accepted' });
+    try {
+      if (!sameSecret(String(req.params.key), MPESA_CALLBACK_KEY)) { console.warn('[M-PESA] callback with a wrong key ignored'); return; }
+      const cb = req.body?.Body?.stkCallback;
+      const checkoutId = String(cb?.CheckoutRequestID || '');
+      if (!checkoutId) return;
+      const items: any[] = cb?.CallbackMetadata?.Item || [];
+      const receipt = String(items.find(i => i?.Name === 'MpesaReceiptNumber')?.Value || '');
+      const amount = Number(items.find(i => i?.Name === 'Amount')?.Value);
+      const confirmed = await queryStkResult(checkoutId);
+      if (confirmed === 'pending') return; // the app's status check will ask again
+      settleMpesaRequest(checkoutId, confirmed, receipt, Number.isFinite(amount) ? amount : null);
+    } catch (e) {
+      console.error('[M-PESA] callback error:', e);
+    }
+  });
+  // The old address without the secret: accepted and ignored, so nothing can be faked through it.
+  app.post('/api/mpesa/callback', (_req, res) => res.json({ ResultCode: 0, ResultDesc: 'Accepted' }));
 
   // --- Bookings API Endpoints ---
   // Who the signed-in person is on a booking: its client, its provider, the admin, or nobody.
@@ -1540,6 +1559,13 @@ async function startServer() {
         if (b.providerId && ownsProfile(a, String(b.providerId)) && String(b.providerId) === String(b.clientId)) {
           return res.status(400).json({ error: 'You cannot book yourself.' });
         }
+        // Payment is set only by a confirmed M-Pesa result, never by the app. A new booking is a request.
+        b.paymentStatus = already?.paymentStatus || 'Pending';
+        b.paidDepositAmount = already?.paidDepositAmount || 0;
+        b.mpesaReceiptNumber = already?.mpesaReceiptNumber || '';
+        b.mpesaPhoneNumber = already?.mpesaPhoneNumber || '';
+        b.status = already ? already.status : 'Pending';
+        b.createdAt = already?.createdAt;
       }
 
       runSql(
@@ -1554,7 +1580,7 @@ async function startServer() {
           id, b.providerId || '', b.providerName || '', b.providerPhone || '', b.providerAvatar || '', b.providerService || '',
           b.clientId || '', b.clientName || '', b.clientEmail || '', b.clientPhone || '', b.date || '', b.time || '', b.serviceTitle || '',
           Number(b.estimatedFee || 0), Number(b.minBookingFee || 0), Number(b.paidDepositAmount || 0),
-          b.mpesaReceiptNumber || '', b.mpesaPhoneNumber || '', b.paymentStatus || 'Paid', b.status || 'Confirmed',
+          b.mpesaReceiptNumber || '', b.mpesaPhoneNumber || '', b.paymentStatus || 'Pending', b.status || 'Pending',
           b.location || '', b.notes || '', b.googleCalendarEventId || '', b.googleCalendarHtmlLink || '',
           b.isCalendarSynced ? 1 : 0, b.cancellationReason || null, b.cancelledBy || null, b.cancelledAt || null, b.createdAt || now, now
         ]
@@ -1733,9 +1759,12 @@ async function startServer() {
         checkInType,
         deviceInfo,
         notes
-      } = req.body;
+      } = req.body || {};
 
-      const targetId = userId || providerId || `usr_${Date.now()}`;
+      // A check-in moves the signed-in person only (any of their own profiles), never someone else.
+      const a: TokenPayload = (req as any).auth;
+      const asked = String(userId || providerId || '');
+      const targetId = asked && ownsProfile(a, asked) ? asked : a.sub;
       const resolved = resolveServerLocation(locationName, Number(latitude), Number(longitude));
       const logId = `chk_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
       const now = new Date().toISOString();
@@ -1754,9 +1783,9 @@ async function startServer() {
         [
           logId,
           targetId,
-          userName || 'Anonymous User',
-          userPhone || '',
-          userRole || 'Member',
+          queryOne('SELECT name FROM providers WHERE id = ?', [targetId])?.name || userName || 'Member',
+          a.phone || '',
+          userRole === 'Provider' ? 'Provider' : 'Member',
           locationName || `${resolved.name}, ${resolved.county}`,
           resolved.name,
           resolved.county,
@@ -1859,6 +1888,13 @@ async function startServer() {
     console.log('Serving the built app from dist/.');
     // Hashed files in /assets never change, so browsers can keep them for a year. index.html must always be re-checked.
     app.use('/assets', express.static(path.join(distPath, 'assets'), { maxAge: '365d', immutable: true }));
+    // Never serve old ID scans or selfies, and never let an uploaded file run as a page or a script.
+    app.use('/uploads', (req, res, next) => {
+      if (/(^|\/)(id|selfie)_[^/]*$/i.test(req.path) || !/\.(jpe?g|png|webp|gif)$/i.test(req.path)) return res.status(404).end();
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Content-Security-Policy', "default-src 'none'; img-src 'self'; sandbox");
+      next();
+    });
     app.use('/uploads', express.static(path.join(process.cwd(), 'uploads'), { maxAge: '7d' }));
     app.use(express.static(distPath, { index: false, maxAge: '1h' }));
     app.use((req, res) => {
