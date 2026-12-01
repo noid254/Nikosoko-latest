@@ -26,7 +26,7 @@ const AssetsHub = lazy(() => import('./components/qaribu/assets/AssetsHub'));
 import ServiceCenters from './components/ServiceCenters';
 import SaccoDashboard from './components/SaccoDashboard';
 import SaccoModal from './components/SaccoModal';
-import { BookingModal } from './components/BookingModal';
+import { BookingModal, BookingComingSoon, BOOKINGS_COMING_SOON } from './components/BookingModal';
 import BookingsView from './components/BookingsView';
 import SEOHead from './components/SEOHead';
 import DesktopBannerLayout from './components/DesktopBannerLayout';
@@ -1426,7 +1426,10 @@ function App() {
           onClose={handleCloseReviewModal} 
         />
       )}
-      {bookingTargetProvider && (
+      {bookingTargetProvider && BOOKINGS_COMING_SOON && (
+        <BookingComingSoon provider={bookingTargetProvider} onClose={() => setBookingTargetProvider(null)} />
+      )}
+      {bookingTargetProvider && !BOOKINGS_COMING_SOON && (
         <BookingModal 
           provider={bookingTargetProvider} 
           currentUser={currentUser}

@@ -1552,6 +1552,10 @@ async function startServer() {
       const now = new Date().toISOString();
       const a: TokenPayload = req.auth;
       const already = queryOne('SELECT * FROM bookings WHERE id = ?', [id]);
+      // Bookings are "coming soon" until M-Pesa is integrated. Set BOOKINGS_OPEN=1 in .env to accept them again.
+      if (!already && !isAdminAuth(a) && process.env.BOOKINGS_OPEN !== '1') {
+        return res.status(503).json({ error: 'Booking on NikoSoko is coming soon. Call or message the professional directly for now.' });
+      }
       if (already && !bookingRole(a, already)) return res.status(403).json({ error: 'That booking belongs to someone else.' });
       if (!isAdminAuth(a)) {
         // A booking is made by the signed-in person, for themselves.

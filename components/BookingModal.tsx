@@ -910,3 +910,23 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         </div>
     );
 };
+
+/** Bookings are switched off until M-Pesa payments are integrated and tested. Set to false to turn them back on. */
+export const BOOKINGS_COMING_SOON = true;
+
+/** Shown in place of the booking form while bookings are coming soon. */
+export const BookingComingSoon: React.FC<{ provider: ServiceProvider; onClose: () => void }> = ({ provider, onClose }) => (
+    <div className="fixed inset-0 bg-black/75 backdrop-blur-xs z-[150] flex items-center justify-center p-3.5 font-sans animate-fade-in" role="dialog" aria-modal="true" aria-labelledby="booking-soon-title">
+        <div className="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-neutral-200 p-6 text-center space-y-3">
+            <div className="mx-auto w-11 h-11 rounded-xl bg-black text-white flex items-center justify-center"><CalendarIcon /></div>
+            <span className="inline-block text-[10px] font-bold uppercase tracking-widest bg-neutral-100 text-neutral-700 border border-neutral-200 rounded-full px-2.5 py-0.5">Coming soon</span>
+            <h3 id="booking-soon-title" className="text-base font-bold text-neutral-900">Booking on NikoSoko is almost here</h3>
+            <p className="text-xs text-neutral-600 leading-relaxed">
+                We are adding secure M-Pesa payments first, so your deposit is protected. Until then, call or message {provider.name || 'this professional'} directly from their profile.
+            </p>
+            <button type="button" onClick={onClose} className="w-full py-2.5 bg-black hover:bg-neutral-800 text-white rounded-xl font-bold text-xs uppercase tracking-wider cursor-pointer">
+                OK
+            </button>
+        </div>
+    </div>
+);
