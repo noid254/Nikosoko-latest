@@ -18,6 +18,15 @@
   }
 }
 
+/* iPhones zoom into any text box smaller than 16px when it is tapped. Pinch-zoom is allowed now (it used to be
+   switched off in the viewport tag), so keep text boxes at 16px on iPhones to stop that jump. Outside any layer so
+   it wins over Tailwind's text-size classes. */
+@supports (-webkit-touch-callout: none) {
+  input, select, textarea {
+    font-size: max(16px, 1em);
+  }
+}
+
 @layer utilities {
   .active-scale:active {
     transform: scale(0.96);

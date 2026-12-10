@@ -8,6 +8,8 @@ import initSqlJs, { Database } from 'sql.js';
 import { createServer as createViteServer } from 'vite';
 import twilio from 'twilio';
 import { registerQaribuBridge } from './qaribuBridge';
+import type { SeoProvider } from './seoPages';
+import { isSafeId, renderHomePage, renderOtherPage, renderProfilePage, renderSitemap, toSeoProvider } from './seoPages';
 import {
   signToken, verifyToken, TokenPayload, newTotpSecret, otpauthUrl, checkTotp,
   newBackupCodes, hashBackupCode, tooManyAttempts, clearAttempts, derivedSecret, sameSecret
@@ -845,6 +847,37 @@ async function startServer() {
       res.json(formatted);
     } catch (e: any) {
       res.status(500).json({ error: e.message });
+    }
+  });
+
+  // The profiles a signed-out visitor can see, for search engines and link previews (see seoPages.ts).
+  // Kept for a minute so a crawler going through many pages does not reread the whole table each time.
+  let seoCache: { at: number; list: SeoProvider[] } | null = null;
+  const publicSeoProviders = (): SeoProvider[] => {
+    if (seoCache && Date.now() - seoCache.at < 60_000) return seoCache.list;
+    const rows = queryAll('SELECT * FROM providers ORDER BY isVerified DESC, rating DESC');
+    const list: SeoProvider[] = [];
+    for (const r of rows) {
+      let raw: any = {};
+      if (r.rawData && typeof r.rawData === 'string') {
+        try { raw = JSON.parse(r.rawData); } catch (_) {}
+      }
+      let skills: any = raw.skills || [];
+      if (typeof r.skills === 'string') { try { skills = JSON.parse(r.skills || '[]'); } catch (_) {} }
+      // toSeoProvider picks only the public fields (no phone or email) and leaves out suspended and flagged profiles.
+      const seo = toSeoProvider(sanitizeProvider({ ...raw, ...r, about: r.about || r.bio || raw.about || '', skills, isVerified: Boolean(r.isVerified) }));
+      if (seo) list.push(seo);
+    }
+    seoCache = { at: Date.now(), list };
+    return list;
+  };
+
+  app.get('/sitemap.xml', (_req, res) => {
+    try {
+      res.type('application/xml').set('Cache-Control', 'public, max-age=3600').send(renderSitemap(publicSeoProviders()));
+    } catch (e: any) {
+      console.error('Sitemap failed:', e?.message);
+      res.status(500).end();
     }
   });
 
@@ -1901,9 +1934,28 @@ async function startServer() {
     });
     app.use('/uploads', express.static(path.join(process.cwd(), 'uploads'), { maxAge: '7d' }));
     app.use(express.static(distPath, { index: false, maxAge: '1h' }));
+    // Pages are filled in on the server so search engines and link previews see real content (see seoPages.ts).
+    const pageTemplate = fs.readFileSync(path.join(distPath, 'index.html'), 'utf8');
+    const sendPage = (res: any, status: number, html: string) => {
+      res.status(status).set('Cache-Control', 'no-cache').type('html').send(html);
+    };
+    app.get('/', (_req, res) => {
+      try { sendPage(res, 200, renderHomePage(pageTemplate, publicSeoProviders())); }
+      catch (e: any) { console.error('Home page render failed:', e?.message); sendPage(res, 200, pageTemplate); }
+    });
+    app.get('/profile/:id', (req, res) => {
+      const id = String(req.params.id || '');
+      let profile: SeoProvider | undefined;
+      try { profile = isSafeId(id) ? publicSeoProviders().find(p => p.id === id) : undefined; }
+      catch (e: any) { console.error('Profile page render failed:', e?.message); return sendPage(res, 200, pageTemplate); }
+      // A profile that is not public (or no longer exists) still opens the app, which goes to the home screen,
+      // but answers 404 so search engines drop it.
+      if (!profile) return sendPage(res, 404, renderOtherPage(pageTemplate));
+      sendPage(res, 200, renderProfilePage(pageTemplate, profile));
+    });
     app.use((req, res) => {
-      res.setHeader('Cache-Control', 'no-cache');
-      res.sendFile(path.join(distPath, 'index.html'));
+      res.setHeader('X-Robots-Tag', 'noindex');
+      sendPage(res, 200, renderOtherPage(pageTemplate));
     });
   }
 
