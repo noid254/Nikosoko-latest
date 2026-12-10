@@ -55,6 +55,15 @@ const claimCtaSlot = (key: string): boolean => {
   }
 };
 
+// A shared profile link (nikosoko.com/profile/<id>) opens that profile. The server fills the same address in for
+// search engines and link previews (seoPages.ts).
+const profileIdFromPath = (pathname: string): string | null => {
+  const m = pathname.match(/^\/profile\/([^/]+)\/?$/);
+  if (!m) return null;
+  try { return decodeURIComponent(m[1]); } catch { return null; }
+};
+const linkedProfileId = typeof window !== 'undefined' ? profileIdFromPath(window.location.pathname) : null;
+
 function App() {
   const [currentUser, setCurrentUser] = useState<ServiceProvider | null>(() => {
     try {
@@ -73,6 +82,7 @@ function App() {
   const [totpEnabled, setTotpEnabled] = useState<boolean>(false);
   const [showAuthenticator, setShowAuthenticator] = useState<boolean>(false);
   const [currentPage, setCurrentPage] = useState<CurrentPage>(() => {
+    if (linkedProfileId) return 'profile';
     try {
       const saved = localStorage.getItem('nikosoko_current_page');
       return (saved as CurrentPage) || 'home';
@@ -87,6 +97,9 @@ function App() {
   const [saccoModalProvider, setSaccoModalProvider] = useState<ServiceProvider | null>(null);
   // With lists saved from the last visit, show the page at once and refresh behind it.
   const [isLoading, setIsLoading] = useState(() => api.getCachedProviders().length === 0);
+  // Set once the first fresh lists have arrived (or failed to), so a shared profile link can be settled.
+  const [dataLoaded, setDataLoaded] = useState(false);
+  const [pendingProfileLink, setPendingProfileLink] = useState<string | null>(linkedProfileId);
   // Fade the splash (index.html) out once the first screen can show.
   useEffect(() => {
     if (!isLoading) (window as unknown as { hideSplash?: () => void }).hideSplash?.();
@@ -164,6 +177,7 @@ function App() {
     }
   });
   const [viewingProvider, setViewingProvider] = useState<ServiceProvider | null>(() => {
+    if (linkedProfileId) return api.getCachedProviders().find(p => p.id === linkedProfileId) || null;
     try {
       const saved = localStorage.getItem('nikosoko_viewing_provider');
       return saved ? JSON.parse(saved) : null;
@@ -196,9 +210,7 @@ function App() {
 
   // Dynamic Favicon, App Icon, and Document Title synchronization
   useEffect(() => {
-    if (brandingConfig.appName) {
-      document.title = `${brandingConfig.appName} - ${brandingConfig.tagline || 'Marketplace'}`;
-    }
+    // The page title is set by SEOHead, so search results show the page's own title rather than the brand line.
 
     const faviconUrl = brandingConfig.faviconUrl || brandingConfig.appIconUrl;
     if (faviconUrl) {
@@ -374,6 +386,28 @@ function App() {
     } catch (e) { console.error(e); }
   }, [viewingProvider]);
 
+  // A shared profile link: once the fresh lists are in, show that profile, or the home screen if it is not public.
+  useEffect(() => {
+    if (!pendingProfileLink || !dataLoaded) return;
+    const found = providers.find(p => p.id === pendingProfileLink && !p.isSuspended && (p.flagCount || 0) === 0);
+    if (found) setViewingProvider(found);
+    else setCurrentPage('home');
+    setPendingProfileLink(null);
+  }, [pendingProfileLink, dataLoaded, providers]);
+
+  // Keep the address bar on the profile being viewed, so it can be copied and shared, and on / everywhere else.
+  // Only the address changes: no history entry is added, so the back button works as before. Other addresses
+  // (links handled elsewhere) are left alone.
+  useEffect(() => {
+    if (pendingProfileLink) return;
+    const { pathname, search, hash } = window.location;
+    if (pathname !== '/' && !profileIdFromPath(pathname)) return;
+    const shown = currentPage === 'profile' ? (viewingProvider || currentUser) : null;
+    const want = shown?.id ? `/profile/${encodeURIComponent(shown.id)}` : '/';
+    if (pathname === want) return;
+    try { window.history.replaceState(window.history.state, '', `${want}${search}${hash}`); } catch { /* not allowed here: keep the address */ }
+  }, [currentPage, viewingProvider?.id, currentUser?.id, pendingProfileLink]);
+
   useEffect(() => {
     try {
       if (selectedDocument) {
@@ -428,6 +462,7 @@ function App() {
       } finally { 
         if (isMounted) {
           setIsLoading(false); 
+          setDataLoaded(true);
           clearTimeout(safetyTimer);
         }
       }
@@ -998,6 +1033,8 @@ function App() {
           />
         );
       case 'profile': {
+        // Opening a shared profile link that is not in the saved lists: wait for the fresh ones.
+        if (pendingProfileLink && !viewingProvider) return <div className="h-screen bg-black" />;
         const profileToView = viewingProvider || currentUser;
         return profileToView ? (
           <ProfileView 
@@ -1286,7 +1323,7 @@ function App() {
           children: on desktop that component shows a landing page instead of
           the app and skips its children entirely, but Sign Up/Sign In must
           still work there, and the page's meta tags should always be set. */}
-      <SEOHead provider={viewingProvider || currentUser} />
+      <SEOHead provider={currentPage === 'profile' ? (viewingProvider || currentUser) : null} />
       <DesktopBannerLayout
         currentUser={currentUser}
         onOpenSignUp={handleOpenCompleteSignUp}
