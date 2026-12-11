@@ -190,19 +190,25 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
             await loadBookings();
             return;
         }
-        const now = new Date().toISOString();
-        const updatedList = bookings.map(b => b.id === bookingId ? { ...b, status: newStatus, updatedAt: now } : b);
-        setBookings(updatedList);
-        localStorage.setItem('nikosoko_db_bookings', JSON.stringify(updatedList));
-
+        // The screen changes only once the server has saved it, so a refused change never looks done.
         try {
-            await fetch(`/api/bookings/${bookingId}`, {
+            const res = await fetch(`/api/bookings/${bookingId}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ status: newStatus })
             });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                alert(data.error || 'That change was not saved. Try again.');
+                return;
+            }
+            const now = new Date().toISOString();
+            const updatedList = bookings.map(b => b.id === bookingId ? { ...b, status: newStatus, updatedAt: now } : b);
+            setBookings(updatedList);
+            localStorage.setItem('nikosoko_db_bookings', JSON.stringify(updatedList));
         } catch (e) {
             console.error('API update failed:', e);
+            alert('That change was not saved. Check your connection and try again.');
         }
     };
 
@@ -265,9 +271,9 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
         setBookings(updatedList);
         localStorage.setItem('nikosoko_db_bookings', JSON.stringify(updatedList));
 
-        // 3. Call server cancellation API
+        // 3. Call server cancellation API. If the server refused, show the booking as it really is again.
         try {
-            await fetch(`/api/bookings/${booking.id}/cancel`, {
+            const res = await fetch(`/api/bookings/${booking.id}/cancel`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -275,8 +281,17 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                     cancelledBy: cancelledByRole
                 })
             });
+            if (!res.ok) {
+                const data = await res.json().catch(() => ({}));
+                alert(data.error || 'The booking was not cancelled. Try again.');
+                setBookings(bookings);
+                localStorage.setItem('nikosoko_db_bookings', JSON.stringify(bookings));
+            }
         } catch (e) {
             console.error('Server cancel booking API failed:', e);
+            alert('The booking was not cancelled. Check your connection and try again.');
+            setBookings(bookings);
+            localStorage.setItem('nikosoko_db_bookings', JSON.stringify(bookings));
         } finally {
             setIsCancelling(false);
             setCancellingBooking(null);

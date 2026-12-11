@@ -110,8 +110,9 @@ export const LocationPromptModal: React.FC<LocationPromptModalProps> = ({
             alert('Location is required! You cannot go Live without setting your location.');
             return;
         }
-        const coordsToUse: Coordinates = customCoords || { lat: resolved.lat, lng: resolved.lng };
-        onConfirm(trimmed, coordsToUse);
+        // Only live GPS is passed on. A typed place is matched to a known estate by the caller; sending the default
+        // point here made every unknown place look like Ruaka.
+        onConfirm(trimmed, customCoords);
     };
 
     return (
