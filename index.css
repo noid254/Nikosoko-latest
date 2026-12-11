@@ -64,7 +64,7 @@
   --shadow-raised: 0 4px 12px rgb(10 10 10 / 0.08), 0 12px 32px -8px rgb(10 10 10 / 0.12);
   --shadow-sheet: 0 -8px 32px rgb(10 10 10 / 0.14);
 
-  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-soft: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @layer base {
@@ -98,8 +98,11 @@
 }
 
 @layer utilities {
+  .active-scale {
+    transition: transform 160ms var(--ease-out-soft);
+  }
   .active-scale:active {
-    transform: scale(0.96);
+    transform: scale(0.97);
   }
   .no-scrollbar::-webkit-scrollbar {
     display: none;
