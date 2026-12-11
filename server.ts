@@ -938,6 +938,10 @@ async function startServer() {
       updated.reviewsCount = existing?.reviewsCount ?? 0;
       // Only the signed-in admin can verify, suspend, flag or change roles.
       if (!isAdminAuth(a)) {
+        // The phone number is how a profile is owned and signed in to, so it stays the signed-in person's own number.
+        if (p.phone !== undefined && last9(p.phone) !== a.phone) {
+          return res.status(400).json({ error: 'Your profile keeps the phone number you signed in with.' });
+        }
         updated.isVerified = existing?.isVerified ?? 0;
         updated.role = existing?.role ?? 'Provider';
         keepProtectedFields(updated, existingRaw, existing);
@@ -1300,6 +1304,11 @@ async function startServer() {
       const item = req.body;
       const id = item.id || `cat-${Date.now()}`;
       if (!item.providerId || !ownsProfile((req as any).auth, String(item.providerId))) return res.status(403).json({ error: 'You can only add items to your own catalogue.' });
+      // Saving with an existing id replaces that item, so it must be one of the person's own.
+      const prior = queryOne('SELECT providerId, isVerified FROM catalogue_items WHERE id = ?', [String(id)]);
+      if (prior && !ownsProfile((req as any).auth, String(prior.providerId))) return res.status(403).json({ error: 'That item belongs to someone else.' });
+      // Only the admin verifies an item; an owner's save keeps what is stored.
+      if (!isAdminAuth((req as any).auth)) item.isVerified = Boolean(prior?.isVerified);
       const imagesJson = JSON.stringify(item.imageUrls || item.images || []);
 
       runSql(
@@ -1424,6 +1433,8 @@ async function startServer() {
       });
       const data: any = await res.json().catch(() => ({}));
       if (String(data.ResultCode) === '0') return 'paid';
+      // 4999: Safaricom is still processing it (the customer may still be typing the PIN).
+      if (String(data.ResultCode) === '4999') return 'pending';
       if (data.ResultCode !== undefined && data.ResultCode !== null && data.ResultCode !== '') return 'failed';
       return 'pending';
     } catch (_) {
@@ -1434,8 +1445,18 @@ async function startServer() {
   /** Records a confirmed result for one request, and marks its booking paid only when Safaricom says so. */
   const settleMpesaRequest = (checkoutRequestId: string, result: 'paid' | 'failed', receipt: string, paidAmount: number | null) => {
     const r = queryOne('SELECT * FROM mpesa_requests WHERE checkoutRequestId = ?', [checkoutRequestId]);
-    if (!r || r.status !== 'PromptSent') return;
+    if (!r) return;
     const now = new Date().toISOString();
+    // A status check can settle a payment before Safaricom's callback brings the receipt number: keep it when it comes.
+    if (r.status === 'Paid') {
+      if (result === 'paid' && receipt && !r.receipt) {
+        runSql('UPDATE mpesa_requests SET receipt = ?, updatedAt = ? WHERE checkoutRequestId = ?', [receipt, now, checkoutRequestId]);
+        runSql("UPDATE bookings SET mpesaReceiptNumber = ?, updatedAt = ? WHERE id = ? AND (mpesaReceiptNumber IS NULL OR mpesaReceiptNumber = '')", [receipt, now, r.bookingId]);
+      }
+      return;
+    }
+    // A request marked failed can still turn out paid (Safaricom confirmed it later); a failure never undoes a payment.
+    if (r.status !== 'PromptSent' && !(r.status === 'Failed' && result === 'paid')) return;
     if (result === 'paid' && (paidAmount === null || Math.round(paidAmount) === Number(r.amount))) {
       runSql("UPDATE mpesa_requests SET status = 'Paid', receipt = ?, updatedAt = ? WHERE checkoutRequestId = ?", [receipt, now, checkoutRequestId]);
       runSql("UPDATE bookings SET paymentStatus = 'Paid', paidDepositAmount = ?, mpesaReceiptNumber = ?, mpesaPhoneNumber = ?, updatedAt = ? WHERE id = ?",
@@ -1590,10 +1611,29 @@ async function startServer() {
         return res.status(503).json({ error: 'Booking on NikoSoko is coming soon. Call or message the professional directly for now.' });
       }
       if (already && !bookingRole(a, already)) return res.status(403).json({ error: 'That booking belongs to someone else.' });
-      if (!isAdminAuth(a)) {
+      if (already && !isAdminAuth(a)) {
+        // Saving an existing booking again changes only what its client and professional may change (see PUT below).
+        for (const k of Object.keys(b)) if (!['status', 'date', 'time', 'location', 'notes', 'googleCalendarEventId', 'googleCalendarHtmlLink', 'isCalendarSynced'].includes(k)) delete b[k];
+        if ((b.status === 'Confirmed' || b.status === 'Completed') && bookingRole(a, already) !== 'provider') delete b.status;
+        Object.assign(b, { ...already, ...b, id });
+      } else if (!isAdminAuth(a)) {
+        const pro = b.providerId ? queryOne('SELECT * FROM providers WHERE id = ?', [String(b.providerId)]) : null;
+        if (!pro) return res.status(404).json({ error: 'That professional could not be found.' });
+        // Who is booked and the deposit come from the professional's own profile, never from the app.
+        const proRaw = parseRaw(pro);
+        const hourly = parseFloat(String(pro.hourlyRate || proRaw.hourlyRate || '').replace(/[^\d.]/g, '')) || 1000;
+        const setDeposit = Number(proRaw.minBookingDeposit);
+        b.minBookingFee = setDeposit > 0 ? Math.round(setDeposit) : Math.max(300, Math.round(hourly * 0.3));
+        b.estimatedFee = hourly;
+        b.providerName = pro.name || '';
+        b.providerPhone = pro.phone || '';
+        b.providerAvatar = pro.avatarUrl || '';
+        b.providerService = pro.service || b.providerService || '';
+      }
+      if (!already && !isAdminAuth(a)) {
         // A booking is made by the signed-in person, for themselves.
         if (!b.clientId || !ownsProfile(a, String(b.clientId))) b.clientId = a.sub;
-        if (b.providerId && ownsProfile(a, String(b.providerId)) && String(b.providerId) === String(b.clientId)) {
+        if (b.providerId && ownsProfile(a, String(b.providerId))) {
           return res.status(400).json({ error: 'You cannot book yourself.' });
         }
         // Payment is set only by a confirmed M-Pesa result, never by the app. A new booking is a request.
@@ -1650,6 +1690,10 @@ async function startServer() {
       const body = req.body || {};
       const changes: any = {};
       for (const k of Object.keys(body)) if (role === 'admin' || BOOKING_EDITABLE.includes(k)) changes[k] = body[k];
+      // Confirming and completing are the professional's to do; cancelling has its own route below.
+      if ((changes.status === 'Confirmed' || changes.status === 'Completed') && role === 'client') {
+        return res.status(403).json({ error: 'Only the professional can confirm or complete this booking.' });
+      }
       const b = { ...existing, ...changes, updatedAt: new Date().toISOString() };
 
       runSql(
@@ -1802,7 +1846,11 @@ async function startServer() {
       const a: TokenPayload = (req as any).auth;
       const asked = String(userId || providerId || '');
       const targetId = asked && ownsProfile(a, asked) ? asked : a.sub;
-      const resolved = resolveServerLocation(locationName, Number(latitude), Number(longitude));
+      const latIn = Number(latitude), lngIn = Number(longitude);
+      const gpsOk = latitude != null && longitude != null && !isNaN(latIn) && !isNaN(lngIn) && !(latIn === 0 && lngIn === 0) &&
+        latIn >= -5 && latIn <= 5 && lngIn >= 33 && lngIn <= 42;
+      // Only real GPS in Kenya is used as coordinates; anything else falls back to the named estate.
+      const resolved = gpsOk ? resolveServerLocation(locationName, latIn, lngIn) : resolveServerLocation(locationName);
       const logId = `chk_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
       const now = new Date().toISOString();
 

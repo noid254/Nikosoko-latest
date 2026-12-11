@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import type { ServiceProvider, CurrentPage } from '../types';
+import type { ServiceProvider, CurrentPage, Coordinates } from '../types';
+import { resolveLocationCoordinates, recordLocationCheckIn, isValidKenyaCoords, matchSpecificEstate } from '../utils/geoLocations';
 import LocationPromptModal from './LocationPromptModal';
 
 interface SideMenuProps {
@@ -98,12 +99,20 @@ const SideMenu: React.FC<SideMenuProps> = ({
     }
   };
 
-  const handleConfirmLocation = (newLocation: string) => {
+  // Going live from the menu saves the place and its coordinates, and records the check-in, the same as the profile page.
+  const handleConfirmLocation = (newLocation: string, coords?: Coordinates) => {
     if (!currentUser) return;
+    const resolved = resolveLocationCoordinates(newLocation, coords);
+    const trusted = coords && isValidKenyaCoords(coords.lat, coords.lng) ? coords : matchSpecificEstate(newLocation);
+    recordLocationCheckIn(currentUser, newLocation, trusted || undefined, 'live_status', `User checked in at ${newLocation} and went Live`).catch(() => {});
     onUpdateUser?.({
       ...currentUser,
       isOnline: true,
-      location: newLocation
+      location: newLocation,
+      latitude: trusted ? trusted.lat : currentUser.latitude,
+      longitude: trusted ? trusted.lng : currentUser.longitude,
+      lastCheckInAt: new Date().toISOString(),
+      lastCheckInLocation: resolved.estateName
     });
     setShowLocationPrompt(false);
   };
