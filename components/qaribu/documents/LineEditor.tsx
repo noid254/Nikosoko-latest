@@ -43,7 +43,7 @@ const LineEditor: React.FC<{ lines: Line[]; setLines: React.Dispatch<React.SetSt
         {lines.map((l, i) => (
           <div key={l.key} data-testid="receipt-line" className="bg-white rounded-xl shadow p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <p className="text-xs uppercase tracking-wide text-gray-500">Item {i + 1}</p>
+              <p className="text-xs uppercase tracking-wide text-neutral-500">Item {i + 1}</p>
               {lines.length > 1 && (
                 <button type="button" onClick={() => setLines((ls) => ls.filter((x) => x.key !== l.key))} className="text-sm text-red-500" aria-label={`Remove item ${i + 1}`}>Remove</button>
               )}
@@ -60,7 +60,7 @@ const LineEditor: React.FC<{ lines: Line[]; setLines: React.Dispatch<React.SetSt
             />
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs text-gray-500">Quantity</label>
+                <label className="block text-xs text-neutral-500">Quantity</label>
                 <input
                   aria-label={`Item ${i + 1} quantity`}
                   inputMode="decimal"
@@ -72,7 +72,7 @@ const LineEditor: React.FC<{ lines: Line[]; setLines: React.Dispatch<React.SetSt
                 />
               </div>
               <div>
-                <label className="block text-xs text-gray-500">Unit price (KES)</label>
+                <label className="block text-xs text-neutral-500">Unit price (KES)</label>
                 <input
                   aria-label={`Item ${i + 1} unit price`}
                   inputMode="decimal"
@@ -84,7 +84,7 @@ const LineEditor: React.FC<{ lines: Line[]; setLines: React.Dispatch<React.SetSt
                 />
               </div>
             </div>
-            <label className="flex items-center gap-2 text-sm text-gray-700">
+            <label className="flex items-center gap-2 text-sm text-neutral-700">
               <input
                 type="checkbox"
                 checked={l.hasSerial}
@@ -106,11 +106,11 @@ const LineEditor: React.FC<{ lines: Line[]; setLines: React.Dispatch<React.SetSt
                   placeholder="Serial number, as printed on the item"
                   className={fieldClass}
                 />
-                <p className="text-xs text-gray-500 mt-1">One serial number means one item, so the quantity is 1. For two, add two items.</p>
+                <p className="text-xs text-neutral-500 mt-1">One serial number means one item, so the quantity is 1. For two, add two items.</p>
               </div>
             )}
-            <p className="text-right text-sm text-gray-600">
-              Line total <span data-testid="line-total" className="font-semibold text-gray-900">{formatKsh(lineTotal(l))}</span>
+            <p className="text-right text-sm text-neutral-600">
+              Line total <span data-testid="line-total" className="font-semibold text-neutral-900">{formatKsh(lineTotal(l))}</span>
             </p>
           </div>
         ))}
@@ -120,7 +120,7 @@ const LineEditor: React.FC<{ lines: Line[]; setLines: React.Dispatch<React.SetSt
         type="button"
         onClick={() => setLines((ls) => [...ls, newLine()])}
         disabled={lines.length >= 30}
-        className="w-full border border-brand-gold text-brand-navy font-semibold py-2 px-4 rounded-lg"
+        className="w-full border border-brand text-ink font-semibold py-2 px-4 rounded-lg"
       >
         + Add another item
       </button>

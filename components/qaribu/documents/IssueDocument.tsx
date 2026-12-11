@@ -122,20 +122,20 @@ const IssueDocument: React.FC<IssueDocumentProps> = ({ kind, taxDefault, onIssue
   if (doc) {
     return (
       <div data-testid="document-issued" className="bg-white rounded-xl shadow p-5 space-y-4">
-        <p className="bg-green-50 text-green-800 text-sm rounded-lg p-3 text-center">
+        <p className="bg-brand-50 text-brand-800 text-sm rounded-lg p-3 text-center">
           {isInvoice ? 'Invoice' : 'Quote'} {doc.number} for {formatKsh(isInvoice ? doc.balance_due : doc.amount)} is ready for {doc.customer_phone}.
-          <span className="block text-xs text-green-700 mt-1">ID {doc.uid}. It cannot be edited or deleted.</span>
+          <span className="block text-xs text-brand-700 mt-1">ID {doc.uid}. It cannot be edited or deleted.</span>
         </p>
         <button onClick={() => setShowPreview(true)} data-testid="view-issued" className={primaryButton}>View the {word}</button>
-        <p className="bg-gray-100 rounded-lg p-3 text-sm text-gray-700 break-words">{doc.message}</p>
+        <p className="bg-neutral-100 rounded-lg p-3 text-sm text-neutral-700 break-words">{doc.message}</p>
         {error && <p className="text-red-500 text-sm text-center">{error}</p>}
-        <p className="text-xs text-gray-500 text-center">SMS is not sent by Qaribu yet. Send it from your phone:</p>
+        <p className="text-xs text-neutral-500 text-center">SMS is not sent by Qaribu yet. Send it from your phone:</p>
         <div className="grid grid-cols-2 gap-2">
-          <a href={doc.sms_link} className="block text-center bg-brand-gold text-brand-navy font-bold py-3 px-2 rounded-lg active-scale">My SMS</a>
-          <a href={doc.whatsapp_link} target="_blank" rel="noopener noreferrer" className="block text-center bg-green-600 text-white font-bold py-3 px-2 rounded-lg active-scale">WhatsApp</a>
+          <a href={doc.sms_link} className="block text-center bg-brand text-ink font-bold py-3 px-2 rounded-lg active-scale">My SMS</a>
+          <a href={doc.whatsapp_link} target="_blank" rel="noopener noreferrer" className="block text-center bg-brand-600 text-white font-bold py-3 px-2 rounded-lg active-scale">WhatsApp</a>
         </div>
-        <button onClick={() => copy(doc.message)} className="block w-full text-center border border-gray-300 text-gray-700 font-semibold py-2 px-4 rounded-lg">{copied ? 'Copied' : 'Copy message'}</button>
-        <p className="text-xs text-gray-500 text-center">The link opens once for your customer, then asks for a code. Look at it here, not through the link.</p>
+        <button onClick={() => copy(doc.message)} className="block w-full text-center border border-neutral-300 text-neutral-700 font-semibold py-2 px-4 rounded-lg">{copied ? 'Copied' : 'Copy message'}</button>
+        <p className="text-xs text-neutral-500 text-center">The link opens once for your customer, then asks for a code. Look at it here, not through the link.</p>
         <button onClick={reset} className="block w-full text-center text-sm text-blue-600 hover:underline">Make another {word}</button>
         {showPreview && <ReceiptPreview id={doc.id} number={doc.number} kind={doc.kind} smsLink={doc.sms_link} whatsappLink={doc.whatsapp_link} onClose={() => setShowPreview(false)} />}
       </div>
@@ -147,22 +147,22 @@ const IssueDocument: React.FC<IssueDocumentProps> = ({ kind, taxDefault, onIssue
       {error && <p data-testid="document-error" className="text-red-500 text-sm text-center bg-white rounded-xl shadow p-3">{error}</p>}
 
       <div className="bg-white rounded-xl shadow p-4 space-y-3">
-        <p className="text-xs uppercase tracking-wide text-gray-500">{isInvoice ? 'Bill to' : 'Prepared for'}</p>
+        <p className="text-xs uppercase tracking-wide text-neutral-500">{isInvoice ? 'Bill to' : 'Prepared for'}</p>
         <div>
-          <label htmlFor="dcName" className="block text-sm font-medium text-gray-700">Customer’s name</label>
+          <label htmlFor="dcName" className="block text-sm font-medium text-neutral-700">Customer’s name</label>
           <input id="dcName" value={customerName} onChange={(e) => setCustomerName(e.target.value)} required minLength={2} maxLength={80} placeholder="Acme Ltd" className={fieldClass} />
         </div>
         <div>
-          <label htmlFor="dcDetails" className="block text-sm font-medium text-gray-700">Address or tax number <span className="text-gray-400">(optional)</span></label>
+          <label htmlFor="dcDetails" className="block text-sm font-medium text-neutral-700">Address or tax number <span className="text-neutral-400">(optional)</span></label>
           <textarea id="dcDetails" value={customerDetails} onChange={(e) => setCustomerDetails(e.target.value)} maxLength={200} rows={2} className={fieldClass} />
         </div>
         {canPickContacts() && (
-          <button type="button" onClick={pickContact} className="w-full border border-brand-gold text-brand-navy font-semibold py-2 px-4 rounded-lg">Choose customer from contacts</button>
+          <button type="button" onClick={pickContact} className="w-full border border-brand text-ink font-semibold py-2 px-4 rounded-lg">Choose customer from contacts</button>
         )}
         <div>
-          <label htmlFor="dcPhone" className="block text-sm font-medium text-gray-700">Customer’s phone</label>
-          <div className="flex items-center mt-1 bg-gray-100 rounded-lg shadow-inner focus-within:ring-2 focus-within:ring-brand-gold">
-            <span className="px-3 text-gray-500 border-r border-gray-300">+254</span>
+          <label htmlFor="dcPhone" className="block text-sm font-medium text-neutral-700">Customer’s phone</label>
+          <div className="flex items-center mt-1 bg-neutral-100 rounded-lg shadow-inner focus-within:ring-2 focus-within:ring-brand">
+            <span className="px-3 text-neutral-500 border-r border-neutral-300">+254</span>
             <input
               id="dcPhone"
               type="tel"
@@ -173,56 +173,56 @@ const IssueDocument: React.FC<IssueDocumentProps> = ({ kind, taxDefault, onIssue
               className="block w-full pl-3 pr-3 py-3 bg-transparent focus:outline-none sm:text-sm"
             />
           </div>
-          <p className="text-xs text-gray-500 mt-1">The {word} belongs to this number. Your customer opens it from the link, then with a code.</p>
+          <p className="text-xs text-neutral-500 mt-1">The {word} belongs to this number. Your customer opens it from the link, then with a code.</p>
         </div>
       </div>
 
       <LineEditor lines={lines} setLines={setLines} />
 
       <div className="bg-white rounded-xl shadow p-4 space-y-3">
-        <p className="text-xs uppercase tracking-wide text-gray-500">Adjustments</p>
+        <p className="text-xs uppercase tracking-wide text-neutral-500">Adjustments</p>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label htmlFor="dcDiscount" className="block text-xs text-gray-500">Discount (KES)</label>
+            <label htmlFor="dcDiscount" className="block text-xs text-neutral-500">Discount (KES)</label>
             <input id="dcDiscount" inputMode="decimal" value={discount} onChange={(e) => setDiscount(e.target.value)} placeholder="0" className={fieldClass} />
           </div>
           <div>
-            <label htmlFor="dcTax" className="block text-xs text-gray-500">Tax rate (%)</label>
+            <label htmlFor="dcTax" className="block text-xs text-neutral-500">Tax rate (%)</label>
             <input id="dcTax" inputMode="decimal" value={taxRate} onChange={(e) => setTaxRate(e.target.value)} placeholder={String(taxDefault)} className={fieldClass} />
           </div>
           <div>
-            <label htmlFor="dcShipping" className="block text-xs text-gray-500">Shipping (KES)</label>
+            <label htmlFor="dcShipping" className="block text-xs text-neutral-500">Shipping (KES)</label>
             <input id="dcShipping" inputMode="decimal" value={shipping} onChange={(e) => setShipping(e.target.value)} placeholder="0" className={fieldClass} />
           </div>
           {isInvoice && (
             <div>
-              <label htmlFor="dcDeposit" className="block text-xs text-gray-500">Deposit already paid (KES)</label>
+              <label htmlFor="dcDeposit" className="block text-xs text-neutral-500">Deposit already paid (KES)</label>
               <input id="dcDeposit" inputMode="decimal" value={deposit} onChange={(e) => setDeposit(e.target.value)} placeholder="0" className={fieldClass} />
             </div>
           )}
         </div>
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-neutral-500">
           Tax is charged on the subtotal after the discount. {taxDefault > 0 ? 'It starts at 16% because your brand kit has a KRA PIN.' : 'It starts at none; add a rate if you charge tax.'}
         </p>
         <div>
-          <label htmlFor="dcDay" className="block text-xs text-gray-500">{isInvoice ? 'Due date' : 'Valid until'} <span className="text-gray-400">(30 days from today if left empty)</span></label>
+          <label htmlFor="dcDay" className="block text-xs text-neutral-500">{isInvoice ? 'Due date' : 'Valid until'} <span className="text-neutral-400">(30 days from today if left empty)</span></label>
           <input id="dcDay" type="date" value={lastDay} onChange={(e) => setLastDay(e.target.value)} className={fieldClass} />
         </div>
         <div>
-          <label htmlFor="dcNotes" className="block text-xs text-gray-500">Note <span className="text-gray-400">(optional)</span></label>
+          <label htmlFor="dcNotes" className="block text-xs text-neutral-500">Note <span className="text-neutral-400">(optional)</span></label>
           <textarea id="dcNotes" value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={300} rows={2} placeholder="Thank you for your business." className={fieldClass} />
         </div>
       </div>
 
       <div className="bg-white rounded-xl shadow p-4 space-y-1 text-sm">
-        <div className="flex justify-between text-gray-600"><span>Subtotal</span><span>{formatKsh(subtotal / 100)}</span></div>
-        {money(discount) > 0 && <div className="flex justify-between text-gray-600"><span>Discount</span><span>- {formatKsh(cents(money(discount)) / 100)}</span></div>}
-        {tax > 0 && <div className="flex justify-between text-gray-600"><span>Tax ({rate}%)</span><span>{formatKsh(tax / 100)}</span></div>}
-        {money(shipping) > 0 && <div className="flex justify-between text-gray-600"><span>Shipping</span><span>{formatKsh(cents(money(shipping)) / 100)}</span></div>}
-        {isInvoice && money(deposit) > 0 && <div className="flex justify-between text-gray-600"><span>Deposit paid</span><span>- {formatKsh(cents(money(deposit)) / 100)}</span></div>}
+        <div className="flex justify-between text-neutral-600"><span>Subtotal</span><span>{formatKsh(subtotal / 100)}</span></div>
+        {money(discount) > 0 && <div className="flex justify-between text-neutral-600"><span>Discount</span><span>- {formatKsh(cents(money(discount)) / 100)}</span></div>}
+        {tax > 0 && <div className="flex justify-between text-neutral-600"><span>Tax ({rate}%)</span><span>{formatKsh(tax / 100)}</span></div>}
+        {money(shipping) > 0 && <div className="flex justify-between text-neutral-600"><span>Shipping</span><span>{formatKsh(cents(money(shipping)) / 100)}</span></div>}
+        {isInvoice && money(deposit) > 0 && <div className="flex justify-between text-neutral-600"><span>Deposit paid</span><span>- {formatKsh(cents(money(deposit)) / 100)}</span></div>}
         <div className="flex justify-between items-baseline pt-2 border-t">
-          <span className="font-semibold uppercase tracking-wide text-gray-600">{isInvoice ? 'Balance due' : 'Total'}</span>
-          <span data-testid="grand-total" className="text-2xl font-bold text-brand-navy">{formatKsh((isInvoice ? balance : total) / 100)}</span>
+          <span className="font-semibold uppercase tracking-wide text-neutral-600">{isInvoice ? 'Balance due' : 'Total'}</span>
+          <span data-testid="grand-total" className="text-2xl font-bold text-ink">{formatKsh((isInvoice ? balance : total) / 100)}</span>
         </div>
       </div>
 

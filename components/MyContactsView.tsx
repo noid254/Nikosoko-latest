@@ -127,12 +127,12 @@ const MyContactsView: React.FC<MyContactsViewProps> = ({
           </button>
           <div>
             <h1 className="text-xs font-bold tracking-tight text-white uppercase">Saved Contacts</h1>
-            <p className="text-[10px] text-neutral-400 font-normal">
+            <p className="text-2xs text-neutral-400 font-normal">
               Phonebook Directory ({savedProviders.length})
             </p>
           </div>
         </div>
-        <div className="bg-neutral-900 border border-neutral-700 text-neutral-200 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full">
+        <div className="bg-neutral-900 border border-neutral-700 text-neutral-200 text-2xs font-mono font-bold px-2 py-0.5 rounded-full">
           {savedProviders.length}
         </div>
       </header>
@@ -152,7 +152,7 @@ const MyContactsView: React.FC<MyContactsViewProps> = ({
             {searchTerm && (
               <button 
                 onClick={() => setSearchTerm('')} 
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-bold text-neutral-400 hover:text-black cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-2xs font-bold text-neutral-400 hover:text-black cursor-pointer"
               >
                 ✕
               </button>
@@ -191,7 +191,7 @@ const MyContactsView: React.FC<MyContactsViewProps> = ({
                         {/* Radio button indicator */}
                         <div 
                           className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border border-white flex items-center justify-center ${
-                            isOnline ? 'bg-emerald-500' : 'bg-neutral-300'
+                            isOnline ? 'bg-brand-500' : 'bg-neutral-300'
                           }`}
                           title={isOnline ? 'Online now' : 'Offline'}
                         >
@@ -206,12 +206,12 @@ const MyContactsView: React.FC<MyContactsViewProps> = ({
                             {provider.name}
                           </h3>
                           {provider.isVerified && (
-                            <span className="text-blue-600 text-[10px] font-bold" title="Verified">✓</span>
+                            <span className="text-blue-600 text-2xs font-bold" title="Verified">✓</span>
                           )}
                         </div>
 
                         {/* Format e.g. "carpenter • ★ 4.7 • 0.2km away" */}
-                        <p className="text-[11px] text-neutral-500 truncate leading-tight">
+                        <p className="text-2xs text-neutral-500 truncate leading-tight">
                           <span className="capitalize">{serviceName}</span>
                           {dr.show && (<><span className="mx-1 text-neutral-300">•</span>
                           <span className="text-amber-600 font-medium">★ {dr.value.toFixed(1)}</span></>)}
@@ -224,12 +224,12 @@ const MyContactsView: React.FC<MyContactsViewProps> = ({
                     {/* Right Side: Online Radio Tag & Quick Controls */}
                     <div className="flex items-center gap-1.5 shrink-0">
                       {/* Online Radio Badge */}
-                      <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-medium border ${
+                      <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-3xs font-medium border ${
                         isOnline 
-                          ? 'bg-emerald-50 text-emerald-700 border-emerald-200' 
+                          ? 'bg-brand-50 text-brand-700 border-brand-200' 
                           : 'bg-neutral-50 text-neutral-400 border-neutral-200'
                       }`}>
-                        <span className={`w-1.5 h-1.5 rounded-full ${isOnline ? 'bg-emerald-500' : 'bg-neutral-400'}`} />
+                        <span className={`w-1.5 h-1.5 rounded-full ${isOnline ? 'bg-brand-500' : 'bg-neutral-400'}`} />
                         {isOnline ? 'Live' : 'Offline'}
                       </span>
 
@@ -243,7 +243,7 @@ const MyContactsView: React.FC<MyContactsViewProps> = ({
                             onSelectContact(provider);
                           }
                         }}
-                        className="inline-flex items-center gap-1 px-2 py-1 bg-black text-white hover:bg-neutral-800 rounded-lg text-[10px] font-semibold tracking-wide transition-all shadow-xs active:scale-95 cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2 py-1 bg-black text-white hover:bg-neutral-800 rounded-lg text-2xs font-semibold tracking-wide transition-all shadow-xs active:scale-95 cursor-pointer"
                         title="Book Service Appointment"
                       >
                         <CalendarIcon />
@@ -289,7 +289,7 @@ const MyContactsView: React.FC<MyContactsViewProps> = ({
                   </div>
 
                   {/* Custom Label Section */}
-                  <div className="pl-11 pr-1 flex items-center justify-between text-[10.5px]">
+                  <div className="pl-11 pr-1 flex items-center justify-between text-2xs">
                     {isEditing ? (
                       <div className="flex items-center gap-1.5 w-full pt-1">
                         <input
@@ -297,7 +297,7 @@ const MyContactsView: React.FC<MyContactsViewProps> = ({
                           value={labelInput}
                           onChange={(e) => setLabelInput(e.target.value)}
                           placeholder="e.g. My Electrician"
-                          className="flex-1 px-2 py-1 bg-neutral-50 border border-neutral-300 focus:border-black rounded-md text-[11px] text-black outline-none"
+                          className="flex-1 px-2 py-1 bg-neutral-50 border border-neutral-300 focus:border-black rounded-md text-2xs text-black outline-none"
                           autoFocus
                           onKeyDown={(e) => {
                             if (e.key === 'Enter') handleSaveLabel(provider.id);
@@ -305,13 +305,13 @@ const MyContactsView: React.FC<MyContactsViewProps> = ({
                         />
                         <button
                           onClick={() => handleSaveLabel(provider.id)}
-                          className="bg-black text-white px-2 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider cursor-pointer"
+                          className="bg-black text-white px-2 py-1 rounded-md text-2xs font-bold uppercase tracking-wider cursor-pointer"
                         >
                           Save
                         </button>
                         <button
                           onClick={() => setEditingProviderId(null)}
-                          className="text-[10px] font-medium text-neutral-400 hover:text-black cursor-pointer px-1"
+                          className="text-2xs font-medium text-neutral-400 hover:text-black cursor-pointer px-1"
                         >
                           Cancel
                         </button>
@@ -330,7 +330,7 @@ const MyContactsView: React.FC<MyContactsViewProps> = ({
                         </div>
                         <button
                           onClick={(e) => handleStartEditingLabel(provider.id, label, e)}
-                          className="text-[10px] font-medium text-neutral-500 hover:text-black hover:underline cursor-pointer"
+                          className="text-2xs font-medium text-neutral-500 hover:text-black hover:underline cursor-pointer"
                         >
                           {label ? 'Edit' : '+ Label'}
                         </button>
@@ -357,7 +357,7 @@ const MyContactsView: React.FC<MyContactsViewProps> = ({
               🔖
             </div>
             <h3 className="text-xs font-bold uppercase text-black">Empty Phonebook</h3>
-            <p className="text-[11px] text-neutral-500 font-normal max-w-xs mx-auto leading-relaxed">
+            <p className="text-2xs text-neutral-500 font-normal max-w-xs mx-auto leading-relaxed">
               When viewing profiles on $kill Hub, click "Save Contact" to build your personal phonebook list.
             </p>
             <button

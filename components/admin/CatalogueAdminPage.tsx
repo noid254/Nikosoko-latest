@@ -35,30 +35,30 @@ export const CatalogueAdminPage: React.FC<CatalogueAdminPageProps> = ({
   return (
     <div className="space-y-4">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-brand-navy via-slate-900 to-black text-white p-4 rounded-2xl shadow-sm border border-gray-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div className="bg-gradient-to-r from-ink via-neutral-900 to-black text-white p-4 rounded-2xl shadow-sm border border-neutral-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
             <span className="text-xl">🛍️</span>
             <h2 className="font-black text-sm uppercase tracking-wide text-amber-400">Tukosoko Service Catalogue Verification</h2>
           </div>
-          <p className="text-xs text-gray-300 font-medium mt-0.5">
+          <p className="text-xs text-neutral-300 font-medium mt-0.5">
             Review and verify service cards submitted by professionals and teachers across the platform.
           </p>
         </div>
 
         <div className="bg-amber-500/20 border border-amber-400/40 px-3 py-1.5 rounded-xl text-center">
-          <span className="text-[10px] uppercase font-bold text-amber-300 block">Pending Verification</span>
+          <span className="text-2xs uppercase font-bold text-amber-300 block">Pending Verification</span>
           <span className="text-lg font-black text-amber-400">{pendingCount} Items</span>
         </div>
       </div>
 
       {/* Filter & Search Bar */}
-      <div className="flex flex-col sm:flex-row gap-2 justify-between items-center bg-white p-3 rounded-2xl border border-gray-200 shadow-2xs">
+      <div className="flex flex-col sm:flex-row gap-2 justify-between items-center bg-white p-3 rounded-2xl border border-neutral-200 shadow-2xs">
         <div className="flex gap-1.5 w-full sm:w-auto">
           <button
             onClick={() => setFilterStatus('all')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
-              filterStatus === 'all' ? 'bg-brand-navy text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+              filterStatus === 'all' ? 'bg-ink text-white' : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
             }`}
           >
             All ({catalogueItems.length})
@@ -74,7 +74,7 @@ export const CatalogueAdminPage: React.FC<CatalogueAdminPageProps> = ({
           <button
             onClick={() => setFilterStatus('verified')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
-              filterStatus === 'verified' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+              filterStatus === 'verified' ? 'bg-brand-600 text-white' : 'bg-brand-50 text-brand-800 hover:bg-brand-100'
             }`}
           >
             ✓ Verified ({catalogueItems.length - pendingCount})
@@ -86,7 +86,7 @@ export const CatalogueAdminPage: React.FC<CatalogueAdminPageProps> = ({
           value={searchTerm}
           onChange={e => setSearchTerm(e.target.value)}
           placeholder="Search by title or category..."
-          className="w-full sm:w-64 bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5 text-xs font-semibold focus:outline-none focus:border-brand-navy"
+          className="w-full sm:w-64 bg-neutral-50 border border-neutral-200 rounded-xl px-3 py-1.5 text-xs font-semibold focus:outline-none focus:border-ink"
         />
       </div>
 
@@ -98,54 +98,54 @@ export const CatalogueAdminPage: React.FC<CatalogueAdminPageProps> = ({
             <div 
               key={item.id} 
               className={`bg-white p-3.5 rounded-2xl border shadow-2xs space-y-3 flex flex-col justify-between transition-all ${
-                !item.isVerified ? 'border-amber-300 ring-1 ring-amber-200' : 'border-gray-200'
+                !item.isVerified ? 'border-amber-300 ring-1 ring-amber-200' : 'border-neutral-200'
               }`}
             >
               <div className="flex gap-3 items-start">
                 <img
                   src={item.imageUrls?.[0] || 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=300'}
                   alt={item.title}
-                  className="w-20 h-20 rounded-xl object-cover border border-gray-100 bg-gray-50 flex-shrink-0"
+                  className="w-20 h-20 rounded-xl object-cover border border-neutral-100 bg-neutral-50 flex-shrink-0"
                 />
                 <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex items-center justify-between gap-1">
-                    <span className="bg-brand-navy/10 text-brand-navy text-[9px] font-extrabold px-2 py-0.5 rounded-md uppercase">
+                    <span className="bg-ink/10 text-ink text-3xs font-extrabold px-2 py-0.5 rounded-md uppercase">
                       {item.category}
                     </span>
                     {item.isVerified ? (
-                      <span className="bg-emerald-100 text-emerald-800 text-[8px] font-black px-2 py-0.5 rounded-md">
+                      <span className="bg-brand-100 text-brand-800 text-3xs font-black px-2 py-0.5 rounded-md">
                         ✓ Verified
                       </span>
                     ) : (
-                      <span className="bg-amber-100 text-amber-800 text-[8px] font-black px-2 py-0.5 rounded-md animate-pulse">
+                      <span className="bg-amber-100 text-amber-800 text-3xs font-black px-2 py-0.5 rounded-md animate-pulse">
                         ⏳ Pending Admin Verification
                       </span>
                     )}
                   </div>
 
-                  <h3 className="font-extrabold text-xs text-gray-900 leading-snug truncate">
+                  <h3 className="font-extrabold text-xs text-neutral-900 leading-snug truncate">
                     {item.title}
                   </h3>
 
-                  <p className="text-xs font-black text-brand-navy">
+                  <p className="text-xs font-black text-ink">
                     {item.price}
                   </p>
 
                   {provider && (
                     <div className="flex items-center gap-1.5 pt-0.5">
                       <img src={provider.avatarUrl} alt="" className="w-4 h-4 rounded-full object-cover" />
-                      <span className="text-[10px] text-gray-600 font-semibold truncate">{provider.name}</span>
+                      <span className="text-2xs text-neutral-600 font-semibold truncate">{provider.name}</span>
                     </div>
                   )}
                 </div>
               </div>
 
-              <p className="text-[10px] text-gray-600 font-medium bg-gray-50 p-2 rounded-xl line-clamp-2">
+              <p className="text-2xs text-neutral-600 font-medium bg-neutral-50 p-2 rounded-xl line-clamp-2">
                 {item.description}
               </p>
 
               {/* Action Buttons */}
-              <div className="flex items-center gap-2 pt-1 border-t border-gray-100">
+              <div className="flex items-center gap-2 pt-1 border-t border-neutral-100">
                 {item.isVerified ? (
                   <button
                     onClick={() => onVerifyItem(item.id, false)}
@@ -156,7 +156,7 @@ export const CatalogueAdminPage: React.FC<CatalogueAdminPageProps> = ({
                 ) : (
                   <button
                     onClick={() => onVerifyItem(item.id, true)}
-                    className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black py-1.5 rounded-xl shadow-xs transition-colors uppercase tracking-wider"
+                    className="flex-1 bg-brand-600 hover:bg-brand-700 text-white text-xs font-black py-1.5 rounded-xl shadow-xs transition-colors uppercase tracking-wider"
                   >
                     ✓ Approve & Verify Service
                   </button>
@@ -180,9 +180,9 @@ export const CatalogueAdminPage: React.FC<CatalogueAdminPageProps> = ({
         })}
 
         {filteredItems.length === 0 && (
-          <div className="col-span-full py-12 text-center bg-gray-50 rounded-2xl border border-dashed border-gray-200 p-6">
+          <div className="col-span-full py-12 text-center bg-neutral-50 rounded-2xl border border-dashed border-neutral-200 p-6">
             <span className="text-3xl">📦</span>
-            <p className="text-xs font-bold text-gray-700 mt-2">No service catalogue items match your filter</p>
+            <p className="text-xs font-bold text-neutral-700 mt-2">No service catalogue items match your filter</p>
           </div>
         )}
       </div>

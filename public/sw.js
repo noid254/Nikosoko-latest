@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nikosoko-pwa-v3';
+const CACHE_NAME = 'nikosoko-pwa-v4';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -7,7 +7,8 @@ const STATIC_ASSETS = [
   '/icon-512.png',
   '/icon.svg',
   '/apple-touch-icon.png',
-  '/splash-logo.png'
+  '/splash-logo.png',
+  '/fonts/figtree-latin-wght-normal.woff2'
 ];
 
 // Installation: Cache core shell assets resiliently

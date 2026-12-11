@@ -199,8 +199,8 @@ const BrandKitForm: React.FC<BrandKitFormProps> = ({ initial, onSaved, onCancel 
   };
 
   const row = (label: string, value: string) => (
-    <div className="flex justify-between gap-4 p-3 bg-gray-50 rounded-lg text-sm">
-      <span className="text-gray-600">{label}</span>
+    <div className="flex justify-between gap-4 p-3 bg-neutral-50 rounded-lg text-sm">
+      <span className="text-neutral-600">{label}</span>
       <span className="font-semibold text-right whitespace-pre-line break-words">{value || '—'}</span>
     </div>
   );
@@ -208,11 +208,11 @@ const BrandKitForm: React.FC<BrandKitFormProps> = ({ initial, onSaved, onCancel 
   return (
     <div data-testid="brand-kit-form" className="bg-white rounded-xl shadow p-5 space-y-4">
       <div>
-        <p className="text-xs uppercase tracking-wide text-gray-500">Step {step + 1} of {STEPS.length}</p>
-        <h2 className="text-lg font-bold text-brand-navy">{STEPS[step]}</h2>
+        <p className="text-xs uppercase tracking-wide text-neutral-500">Step {step + 1} of {STEPS.length}</p>
+        <h2 className="text-lg font-bold text-ink">{STEPS[step]}</h2>
         <div className="flex gap-1 mt-2" aria-hidden="true">
           {STEPS.map((_, i) => (
-            <div key={i} className={`h-1 flex-1 rounded ${i <= step ? 'bg-brand-gold' : 'bg-gray-200'}`} />
+            <div key={i} className={`h-1 flex-1 rounded ${i <= step ? 'bg-brand' : 'bg-neutral-200'}`} />
           ))}
         </div>
       </div>
@@ -222,20 +222,20 @@ const BrandKitForm: React.FC<BrandKitFormProps> = ({ initial, onSaved, onCancel 
       {step === 0 && (
         <form onSubmit={next} className="space-y-4">
           <div>
-            <label htmlFor="bkName" className="block text-sm font-medium text-gray-700">Business name</label>
+            <label htmlFor="bkName" className="block text-sm font-medium text-neutral-700">Business name</label>
             <input id="bkName" value={businessName} onChange={(e) => setBusinessName(e.target.value)} required minLength={2} maxLength={80} placeholder="Mama Mboga Fresh" className={fieldClass} />
           </div>
           <div>
-            <label htmlFor="bkAddress" className="block text-sm font-medium text-gray-700">Address</label>
+            <label htmlFor="bkAddress" className="block text-sm font-medium text-neutral-700">Address</label>
             <textarea id="bkAddress" value={address} onChange={(e) => setAddress(e.target.value)} required minLength={3} maxLength={160} rows={2} placeholder="Stall 4, Gikomba Market, Nairobi" className={fieldClass} />
           </div>
           <div>
-            <label htmlFor="bkTagline" className="block text-sm font-medium text-gray-700">One line about you <span className="text-gray-400">(optional)</span></label>
+            <label htmlFor="bkTagline" className="block text-sm font-medium text-neutral-700">One line about you <span className="text-neutral-400">(optional)</span></label>
             <input id="bkTagline" value={tagline} onChange={(e) => setTagline(e.target.value)} maxLength={80} placeholder="Fresh vegetables daily" className={fieldClass} />
           </div>
           <div className="flex gap-2">
             {onCancel && (
-              <button type="button" onClick={onCancel} className="shrink-0 border border-gray-300 text-gray-700 font-semibold py-3 px-4 rounded-lg">Cancel</button>
+              <button type="button" onClick={onCancel} className="shrink-0 border border-neutral-300 text-neutral-700 font-semibold py-3 px-4 rounded-lg">Cancel</button>
             )}
             <button type="submit" className={primaryButton}>Next</button>
           </div>
@@ -245,9 +245,9 @@ const BrandKitForm: React.FC<BrandKitFormProps> = ({ initial, onSaved, onCancel 
       {step === 1 && (
         <form onSubmit={next} className="space-y-4">
           <div>
-            <label htmlFor="bkPhone" className="block text-sm font-medium text-gray-700">Business phone</label>
-            <div className="flex items-center mt-1 bg-gray-100 rounded-lg shadow-inner focus-within:ring-2 focus-within:ring-brand-gold">
-              <span className="px-3 text-gray-500 border-r border-gray-300">+254</span>
+            <label htmlFor="bkPhone" className="block text-sm font-medium text-neutral-700">Business phone</label>
+            <div className="flex items-center mt-1 bg-neutral-100 rounded-lg shadow-inner focus-within:ring-2 focus-within:ring-brand">
+              <span className="px-3 text-neutral-500 border-r border-neutral-300">+254</span>
               <input
                 id="bkPhone"
                 type="tel"
@@ -259,15 +259,15 @@ const BrandKitForm: React.FC<BrandKitFormProps> = ({ initial, onSaved, onCancel 
             </div>
           </div>
           <div>
-            <label htmlFor="bkEmail" className="block text-sm font-medium text-gray-700">Email <span className="text-gray-400">(optional)</span></label>
+            <label htmlFor="bkEmail" className="block text-sm font-medium text-neutral-700">Email <span className="text-neutral-400">(optional)</span></label>
             <input id="bkEmail" type="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={120} className={fieldClass} />
           </div>
           <div>
-            <label htmlFor="bkPin" className="block text-sm font-medium text-gray-700">KRA PIN <span className="text-gray-400">(optional)</span></label>
+            <label htmlFor="bkPin" className="block text-sm font-medium text-neutral-700">KRA PIN <span className="text-neutral-400">(optional)</span></label>
             <input id="bkPin" value={taxPin} onChange={(e) => setTaxPin(e.target.value.toUpperCase())} maxLength={11} placeholder="A123456789B" className={fieldClass} />
           </div>
           <div className="flex gap-2">
-            <button type="button" onClick={back} className="shrink-0 border border-gray-300 text-gray-700 font-semibold py-3 px-4 rounded-lg">Back</button>
+            <button type="button" onClick={back} className="shrink-0 border border-neutral-300 text-neutral-700 font-semibold py-3 px-4 rounded-lg">Back</button>
             <button type="submit" className={primaryButton}>Next</button>
           </div>
         </form>
@@ -276,7 +276,7 @@ const BrandKitForm: React.FC<BrandKitFormProps> = ({ initial, onSaved, onCancel 
       {step === 2 && (
         <form onSubmit={next} className="space-y-4">
           <div>
-            <label htmlFor="bkPay" className="block text-sm font-medium text-gray-700">How you get paid <span className="text-gray-400">(optional)</span></label>
+            <label htmlFor="bkPay" className="block text-sm font-medium text-neutral-700">How you get paid <span className="text-neutral-400">(optional)</span></label>
             <textarea
               id="bkPay"
               value={paymentDetails}
@@ -286,15 +286,15 @@ const BrandKitForm: React.FC<BrandKitFormProps> = ({ initial, onSaved, onCancel 
               placeholder={'M-Pesa Till: 123456\nBank: ABC Bank, Acc 0123456789'}
               className={fieldClass}
             />
-            <p className="text-xs text-gray-500 mt-1">Printed on your invoices and quotes, exactly as you write it.</p>
+            <p className="text-xs text-neutral-500 mt-1">Printed on your invoices and quotes, exactly as you write it.</p>
           </div>
           <div>
-            <label htmlFor="bkNote" className="block text-sm font-medium text-gray-700">Note at the bottom of your receipts <span className="text-gray-400">(optional)</span></label>
+            <label htmlFor="bkNote" className="block text-sm font-medium text-neutral-700">Note at the bottom of your receipts <span className="text-neutral-400">(optional)</span></label>
             <input id="bkNote" value={receiptNote} onChange={(e) => setReceiptNote(e.target.value)} maxLength={160} className={fieldClass} />
-            <p className="text-xs text-gray-500 mt-1">For example your returns policy. Change it to suit your shop.</p>
+            <p className="text-xs text-neutral-500 mt-1">For example your returns policy. Change it to suit your shop.</p>
           </div>
           <div className="flex gap-2">
-            <button type="button" onClick={back} className="shrink-0 border border-gray-300 text-gray-700 font-semibold py-3 px-4 rounded-lg">Back</button>
+            <button type="button" onClick={back} className="shrink-0 border border-neutral-300 text-neutral-700 font-semibold py-3 px-4 rounded-lg">Back</button>
             <button type="submit" className={primaryButton}>Next</button>
           </div>
         </form>
@@ -302,12 +302,12 @@ const BrandKitForm: React.FC<BrandKitFormProps> = ({ initial, onSaved, onCancel 
 
       {step === 3 && (
         <form onSubmit={next} className="space-y-4">
-          <p className="text-xs text-gray-500">How your receipts, invoices and quotes look. All optional: leave it and they use Qaribu's own look. A document keeps the look it was made with.</p>
+          <p className="text-xs text-neutral-500">How your receipts, invoices and quotes look. All optional: leave it and they use Qaribu's own look. A document keeps the look it was made with.</p>
           <div>
-            <p className="block text-sm font-medium text-gray-700">Logo <span className="text-gray-400">(PNG or JPEG, under 100 KB)</span></p>
+            <p className="block text-sm font-medium text-neutral-700">Logo <span className="text-neutral-400">(PNG or JPEG, under 100 KB)</span></p>
             <div className="flex items-center gap-3 mt-1">
-              {logoUrl ? <img src={logoUrl} alt="Your logo" className="h-14 w-14 object-contain bg-gray-50 rounded border" /> : <div className="h-14 w-14 rounded border border-dashed border-gray-300 flex items-center justify-center text-xs text-gray-400">None</div>}
-              <label className={`text-sm font-semibold border border-gray-300 rounded-lg px-3 py-2 cursor-pointer ${logoBusy ? 'opacity-50' : ''}`}>
+              {logoUrl ? <img src={logoUrl} alt="Your logo" className="h-14 w-14 object-contain bg-neutral-50 rounded border" /> : <div className="h-14 w-14 rounded border border-dashed border-neutral-300 flex items-center justify-center text-xs text-neutral-400">None</div>}
+              <label className={`text-sm font-semibold border border-neutral-300 rounded-lg px-3 py-2 cursor-pointer ${logoBusy ? 'opacity-50' : ''}`}>
                 {hasLogo ? 'Change' : 'Choose picture'}
                 <input type="file" accept="image/png,image/jpeg" onChange={pickLogo} disabled={logoBusy} className="hidden" data-testid="brand-kit-logo" />
               </label>
@@ -317,40 +317,40 @@ const BrandKitForm: React.FC<BrandKitFormProps> = ({ initial, onSaved, onCancel 
           <div className="grid grid-cols-2 gap-3">
             {([['Main colour', color, setColor], ['Second colour', color2, setColor2]] as const).map(([label, value, set]) => (
               <div key={label}>
-                <label className="block text-sm font-medium text-gray-700">{label}</label>
+                <label className="block text-sm font-medium text-neutral-700">{label}</label>
                 <div className="flex items-center gap-2 mt-1">
                   <input type="color" value={value || '#0b4f3a'} onChange={(e) => set(e.target.value)} className="h-10 w-12 p-0 border rounded" aria-label={label} />
-                  {value ? <button type="button" onClick={() => set('')} className="text-xs text-gray-500 underline">Clear</button> : <span className="text-xs text-gray-400">Qaribu's</span>}
+                  {value ? <button type="button" onClick={() => set('')} className="text-xs text-neutral-500 underline">Clear</button> : <span className="text-xs text-neutral-400">Qaribu's</span>}
                 </div>
               </div>
             ))}
           </div>
           {fonts.length > 0 && (
             <div>
-              <p className="block text-sm font-medium text-gray-700">Font</p>
+              <p className="block text-sm font-medium text-neutral-700">Font</p>
               <div className="grid grid-cols-2 gap-2 mt-1">
                 {fonts.map((f) => (
-                  <button key={f.key} type="button" onClick={() => setFont(font === f.key ? '' : f.key)} style={{ fontFamily: f.stack }} className={`py-2 rounded-lg border text-sm ${font === f.key ? 'border-brand-gold bg-yellow-50 font-bold' : 'border-gray-300'}`}>{f.label}</button>
+                  <button key={f.key} type="button" onClick={() => setFont(font === f.key ? '' : f.key)} style={{ fontFamily: f.stack }} className={`py-2 rounded-lg border text-sm ${font === f.key ? 'border-brand bg-yellow-50 font-bold' : 'border-neutral-300'}`}>{f.label}</button>
                 ))}
               </div>
             </div>
           )}
           {designs.length > 0 && (
             <div>
-              <p className="block text-sm font-medium text-gray-700">Design</p>
+              <p className="block text-sm font-medium text-neutral-700">Design</p>
               <div className="grid grid-cols-2 gap-2 mt-1">
                 {designs.map((d) => (
-                  <button key={d.key} type="button" onClick={() => setDesign(d.key === 'band' ? '' : d.key)} disabled={d.key === 'letterhead' && !hasLetterhead} className={`py-2 rounded-lg border text-sm disabled:opacity-40 ${(design || 'band') === d.key ? 'border-brand-gold bg-yellow-50 font-bold' : 'border-gray-300'}`} data-testid={`brand-kit-design-${d.key}`}>{d.label}</button>
+                  <button key={d.key} type="button" onClick={() => setDesign(d.key === 'band' ? '' : d.key)} disabled={d.key === 'letterhead' && !hasLetterhead} className={`py-2 rounded-lg border text-sm disabled:opacity-40 ${(design || 'band') === d.key ? 'border-brand bg-yellow-50 font-bold' : 'border-neutral-300'}`} data-testid={`brand-kit-design-${d.key}`}>{d.label}</button>
                 ))}
               </div>
             </div>
           )}
           <div>
-            <p className="block text-sm font-medium text-gray-700">Your own letterhead <span className="text-gray-400">(PNG or JPEG, under 250 KB)</span></p>
-            <p className="text-xs text-gray-500">A wide, short picture of your letterhead. It goes across the top of your documents, with your details and the items below it.</p>
+            <p className="block text-sm font-medium text-neutral-700">Your own letterhead <span className="text-neutral-400">(PNG or JPEG, under 250 KB)</span></p>
+            <p className="text-xs text-neutral-500">A wide, short picture of your letterhead. It goes across the top of your documents, with your details and the items below it.</p>
             <div className="flex items-center gap-3 mt-1">
-              {letterheadUrl && <img src={letterheadUrl} alt="Your letterhead" className="h-12 max-w-[10rem] object-contain bg-gray-50 rounded border" />}
-              <label className={`text-sm font-semibold border border-gray-300 rounded-lg px-3 py-2 cursor-pointer ${letterheadBusy ? 'opacity-50' : ''}`}>
+              {letterheadUrl && <img src={letterheadUrl} alt="Your letterhead" className="h-12 max-w-[10rem] object-contain bg-neutral-50 rounded border" />}
+              <label className={`text-sm font-semibold border border-neutral-300 rounded-lg px-3 py-2 cursor-pointer ${letterheadBusy ? 'opacity-50' : ''}`}>
                 {hasLetterhead ? 'Change' : 'Choose picture'}
                 <input type="file" accept="image/png,image/jpeg" onChange={pickLetterhead} disabled={letterheadBusy} className="hidden" data-testid="brand-kit-letterhead" />
               </label>
@@ -368,7 +368,7 @@ const BrandKitForm: React.FC<BrandKitFormProps> = ({ initial, onSaved, onCancel 
             </div>
           </div>
           <div className="flex gap-2">
-            <button type="button" onClick={back} className="shrink-0 border border-gray-300 text-gray-700 font-semibold py-3 px-4 rounded-lg">Back</button>
+            <button type="button" onClick={back} className="shrink-0 border border-neutral-300 text-neutral-700 font-semibold py-3 px-4 rounded-lg">Back</button>
             <button type="submit" className={primaryButton}>Review</button>
           </div>
         </form>
@@ -388,24 +388,24 @@ const BrandKitForm: React.FC<BrandKitFormProps> = ({ initial, onSaved, onCancel 
             {row('Look', [hasLogo && 'logo', design && `${designs.find((d) => d.key === design)?.label ?? design} design`, color && `colours ${color}${color2 ? ` and ${color2}` : ''}`, font && `${fonts.find((f) => f.key === font)?.label ?? font} font`].filter(Boolean).join(', ') || "Qaribu's own")}
           </div>
           {termsDone ? (
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-neutral-500">
               Terms accepted on {new Date(initial!.terms_accepted_at).toLocaleDateString('en-GB', { dateStyle: 'medium' })}.
             </p>
           ) : (
             <>
-              <div className="text-xs p-3 border rounded-lg bg-gray-50 text-gray-600 h-24 overflow-y-auto">
+              <div className="text-xs p-3 border rounded-lg bg-neutral-50 text-neutral-600 h-24 overflow-y-auto">
                 By using this service you agree to make documents that are accurate and lawful. The receipts, invoices and
                 other documents you make carry your name, address and phone number, and anyone you send them to can see
                 those. You are responsible for what you issue.
               </div>
-              <label className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg cursor-pointer">
+              <label className="flex items-center gap-3 p-3 bg-neutral-50 rounded-lg cursor-pointer">
                 <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="h-5 w-5" data-testid="brand-kit-terms" />
                 <span className="font-semibold text-sm">I agree to the terms</span>
               </label>
             </>
           )}
           <div className="flex gap-2">
-            <button type="button" onClick={back} className="shrink-0 border border-gray-300 text-gray-700 font-semibold py-3 px-4 rounded-lg">Back</button>
+            <button type="button" onClick={back} className="shrink-0 border border-neutral-300 text-neutral-700 font-semibold py-3 px-4 rounded-lg">Back</button>
             <button type="button" onClick={save} disabled={saving || (!termsDone && !agreed)} className={primaryButton} data-testid="brand-kit-save">
               {saving ? 'Saving…' : termsDone ? 'Save' : 'Complete set-up'}
             </button>

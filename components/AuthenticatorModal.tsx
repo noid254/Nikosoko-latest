@@ -81,7 +81,7 @@ const AuthenticatorModal: React.FC<Props> = ({ isOpen, onClose, required = false
               {setup ? (
                 <div className="rounded-xl bg-black text-white p-4 space-y-3">
                   <p className="text-xs text-white/60">Setup key</p>
-                  <p className="font-mono text-lg font-bold tracking-wider text-emerald-400 break-all select-all">{group(setup.secret)}</p>
+                  <p className="font-mono text-lg font-bold tracking-wider text-brand-400 break-all select-all">{group(setup.secret)}</p>
                   <div className="flex gap-2">
                     <button type="button" onClick={() => copy(setup.secret, 'key')} className="text-xs font-bold bg-white text-black rounded-full px-3 py-1.5">{copied === 'key' ? 'Copied' : 'Copy key'}</button>
                     <a href={setup.otpauthUrl} className="text-xs font-bold border border-white/40 rounded-full px-3 py-1.5">Open in app</a>

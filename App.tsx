@@ -927,8 +927,8 @@ function App() {
     // SUSPENDED USER BLOCK SCREEN
     if (currentUser && (currentUser.isSuspended || (currentUser.flagCount || 0) > 0)) {
       return (
-        <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-4 font-sans">
-          <div className="bg-slate-900 border-2 border-rose-500 rounded-2xl max-w-lg w-full p-6 text-center space-y-5 shadow-2xl">
+        <div className="min-h-screen bg-neutral-950 text-white flex items-center justify-center p-4 font-sans">
+          <div className="bg-neutral-900 border-2 border-rose-500 rounded-2xl max-w-lg w-full p-6 text-center space-y-5 shadow-2xl">
             <div className="w-16 h-16 bg-rose-500/20 text-rose-500 border-2 border-rose-500 rounded-full flex items-center justify-center mx-auto text-3xl font-black">
               🛑
             </div>
@@ -936,17 +936,17 @@ function App() {
             <div className="space-y-2">
               <h1 className="text-xl font-black uppercase text-white tracking-wide">Account Suspended</h1>
               <div className="bg-rose-950/70 border border-rose-800 p-3 rounded-xl text-left text-xs text-rose-200">
-                <span className="font-bold uppercase block text-rose-400 text-[10px]">Reason for Suspension:</span>
+                <span className="font-bold uppercase block text-rose-400 text-2xs">Reason for Suspension:</span>
                 <p className="mt-0.5 font-medium italic">"{currentUser.suspendedReason || 'Account flagged by system administration'}"</p>
               </div>
             </div>
 
-            <p className="text-xs text-slate-300 leading-relaxed font-medium">
+            <p className="text-xs text-neutral-300 leading-relaxed font-medium">
               Your account has been suspended by system administration. Suspended accounts are hidden from public view and cannot access platform services.
             </p>
 
-            <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 text-left text-[11px] font-mono text-slate-400 space-y-1">
-              <p className="text-slate-200 font-bold uppercase">To appeal or request unsuspension:</p>
+            <div className="bg-neutral-950 p-3 rounded-xl border border-neutral-800 text-left text-2xs font-mono text-neutral-400 space-y-1">
+              <p className="text-neutral-200 font-bold uppercase">To appeal or request unsuspension:</p>
               <p>📞 Phone: {brandingConfig.supportPhone || '+254 723 119 356'}</p>
               <p>✉️ Email: {brandingConfig.supportEmail || 'support@nikosoko.com'}</p>
             </div>
@@ -964,11 +964,11 @@ function App() {
 
     switch (currentPage) {
       case 'qaribu_gate':
-        return <Suspense fallback={<p className="p-6 text-center text-gray-500">Loading…</p>}><VisitorsHub isAuthenticated={isAuthenticated} onSignIn={() => setIsAuthModalOpen(true)} onBack={() => setCurrentPage('home')} /></Suspense>;
+        return <Suspense fallback={<p className="p-6 text-center text-neutral-500">Loading…</p>}><VisitorsHub isAuthenticated={isAuthenticated} onSignIn={() => setIsAuthModalOpen(true)} onBack={() => setCurrentPage('home')} /></Suspense>;
       case 'my_invoice':
-        return <Suspense fallback={<p className="p-6 text-center text-gray-500">Loading…</p>}><DocumentsHub start="received" isAuthenticated={isAuthenticated} onSignIn={() => setIsAuthModalOpen(true)} onBack={() => setCurrentPage('home')} onOpenAssets={() => setCurrentPage('my_assets')} /></Suspense>;
+        return <Suspense fallback={<p className="p-6 text-center text-neutral-500">Loading…</p>}><DocumentsHub start="received" isAuthenticated={isAuthenticated} onSignIn={() => setIsAuthModalOpen(true)} onBack={() => setCurrentPage('home')} onOpenAssets={() => setCurrentPage('my_assets')} /></Suspense>;
       case 'my_assets':
-        return <Suspense fallback={<p className="p-6 text-center text-gray-500">Loading…</p>}><AssetsHub isAuthenticated={isAuthenticated} onSignIn={() => setIsAuthModalOpen(true)} onBack={() => setCurrentPage('home')} /></Suspense>;
+        return <Suspense fallback={<p className="p-6 text-center text-neutral-500">Loading…</p>}><AssetsHub isAuthenticated={isAuthenticated} onSignIn={() => setIsAuthModalOpen(true)} onBack={() => setCurrentPage('home')} /></Suspense>;
       case 'service_centers':
         return (
           <ServiceCenters
@@ -1346,10 +1346,10 @@ function App() {
                 if (!ctaToast.show) setCtaToast(null);
               }}
             >
-              <div className="bg-slate-900 text-white p-3.5 rounded-2xl shadow-2xl border-2 border-amber-400 flex items-center justify-between gap-3 text-xs">
+              <div className="bg-neutral-900 text-white p-3.5 rounded-2xl shadow-2xl border-2 border-amber-400 flex items-center justify-between gap-3 text-xs">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <span className="text-xl shrink-0">🔔</span>
-                  <p className="text-slate-100 font-bold text-xs leading-tight truncate">
+                  <p className="text-neutral-100 font-bold text-xs leading-tight truncate">
                     {ctaToast.text}
                   </p>
                 </div>
@@ -1358,7 +1358,7 @@ function App() {
                     if (ctaToastTimerRef.current) clearTimeout(ctaToastTimerRef.current);
                     setCtaToast(null);
                   }}
-                  className="bg-amber-400 text-slate-950 font-black px-3 py-1.5 rounded-xl hover:bg-amber-300 transition-all uppercase text-[10px] tracking-wider shrink-0 cursor-pointer"
+                  className="bg-amber-400 text-neutral-950 font-black px-3 py-1.5 rounded-xl hover:bg-amber-300 transition-all uppercase text-2xs tracking-wider shrink-0 cursor-pointer"
                 >
                   OK
                 </button>
@@ -1369,20 +1369,20 @@ function App() {
           {/* 6-Hour Post-Service Notification Reminder */}
           {active6HourProvider && active6HourItem && (
             <div className="pointer-events-auto animate-fade-in">
-              <div className="bg-gray-900 text-white p-3.5 rounded-2xl shadow-2xl border-2 border-amber-400 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+              <div className="bg-neutral-900 text-white p-3.5 rounded-2xl shadow-2xl border-2 border-amber-400 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
                 <div className="flex items-center gap-2.5 w-full sm:w-auto min-w-0">
                   <span className="text-xl shrink-0 p-1.5 bg-amber-400/20 rounded-xl">📱</span>
                   <div className="min-w-0 flex-1">
-                    <div className="font-black text-amber-300 text-[9.5px] uppercase tracking-wider flex items-center gap-1.5">
+                    <div className="font-black text-amber-300 text-3xs uppercase tracking-wider flex items-center gap-1.5">
                       <span>Post-Service Reminder</span>
-                      <span className="bg-amber-400/20 text-amber-300 text-[8px] px-1.5 py-0.5 rounded-md font-bold">Asks again in 6h</span>
+                      <span className="bg-amber-400/20 text-amber-300 text-3xs px-1.5 py-0.5 rounded-md font-bold">Asks again in 6h</span>
                     </div>
-                    <p className="text-gray-100 font-bold text-xs leading-tight truncate">
+                    <p className="text-neutral-100 font-bold text-xs leading-tight truncate">
                       Rate your service with <span className="text-amber-400 font-extrabold">{active6HourProvider.name}</span>?
                     </p>
                   </div>
                 </div>
-                <div className="flex items-center gap-1.5 shrink-0 w-full sm:w-auto justify-end border-t sm:border-t-0 border-gray-800 pt-2 sm:pt-0">
+                <div className="flex items-center gap-1.5 shrink-0 w-full sm:w-auto justify-end border-t sm:border-t-0 border-neutral-800 pt-2 sm:pt-0">
                   <button
                     onClick={() => {
                       snoozeRatingPrompt(active6HourProvider.id, 6);
@@ -1392,20 +1392,20 @@ function App() {
                       setIsForcedReview(false);
                       setShowReviewModal(true);
                     }}
-                    className="bg-amber-400 text-black font-black px-3 py-1.5 rounded-xl hover:bg-amber-300 transition-all active:scale-95 uppercase text-[10px] tracking-wider cursor-pointer"
+                    className="bg-amber-400 text-black font-black px-3 py-1.5 rounded-xl hover:bg-amber-300 transition-all active:scale-95 uppercase text-2xs tracking-wider cursor-pointer"
                   >
                     Rate
                   </button>
                   <button
                     onClick={() => handleNeverHappened(active6HourProvider.id)}
-                    className="bg-white/10 text-gray-200 hover:text-white font-bold px-2.5 py-1.5 rounded-xl hover:bg-white/20 text-[10px] uppercase tracking-wide cursor-pointer"
+                    className="bg-white/10 text-neutral-200 hover:text-white font-bold px-2.5 py-1.5 rounded-xl hover:bg-white/20 text-2xs uppercase tracking-wide cursor-pointer"
                     title="Service did not take place"
                   >
                     Never Happened
                   </button>
                   <button
                     onClick={() => handleSmsPostpone(active6HourProvider.id)}
-                    className="bg-white/10 text-gray-300 hover:text-white font-bold px-2.5 py-1.5 rounded-xl hover:bg-white/20 text-[10px] uppercase tracking-wide cursor-pointer"
+                    className="bg-white/10 text-neutral-300 hover:text-white font-bold px-2.5 py-1.5 rounded-xl hover:bg-white/20 text-2xs uppercase tracking-wide cursor-pointer"
                     title="Snooze prompt for 6 hours"
                   >
                     Later (6h)

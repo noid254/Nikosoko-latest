@@ -118,24 +118,24 @@ export const LocationPromptModal: React.FC<LocationPromptModalProps> = ({
     return (
         <div className="fixed inset-0 z-[130] flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs animate-fade-in font-sans">
             <div className="bg-white border-2 border-black p-5 w-full max-w-md rounded-2xl shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
-                <div className="flex items-start justify-between border-b border-gray-200 pb-3">
+                <div className="flex items-start justify-between border-b border-neutral-200 pb-3">
                     <div className="flex items-center gap-2">
                         <span className="text-xl">📍</span>
                         <div>
                             <h2 className="text-xs font-black uppercase tracking-wider text-black">Location Check-In & Distance Sync</h2>
-                            <p className="text-[10px] font-extrabold text-neutral-600 uppercase tracking-tight">Accurate GPS & Kenyan Estate Proximity</p>
+                            <p className="text-2xs font-extrabold text-neutral-600 uppercase tracking-tight">Accurate GPS & Kenyan Estate Proximity</p>
                         </div>
                     </div>
                     <button 
                         onClick={onClose}
-                        className="text-gray-400 hover:text-black font-mono font-bold text-lg p-1 cursor-pointer"
+                        className="text-neutral-400 hover:text-black font-mono font-bold text-lg p-1 cursor-pointer"
                         title="Cancel"
                     >
                         ✕
                     </button>
                 </div>
 
-                <p className="text-xs text-gray-700 leading-relaxed font-medium">
+                <p className="text-xs text-neutral-700 leading-relaxed font-medium">
                     Select or detect your current neighborhood check-in location (e.g. <strong className="text-black font-bold">Ruaka</strong> or <strong className="text-black font-bold">Kasarani</strong>). Distances between service providers and clients are precisely calculated and logged.
                 </p>
 
@@ -143,7 +143,7 @@ export const LocationPromptModal: React.FC<LocationPromptModalProps> = ({
                 <button
                     onClick={handleDetectGps}
                     disabled={isLocating}
-                    className="w-full py-2.5 px-3 bg-gray-100 hover:bg-gray-200 border border-gray-300 text-black font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
+                    className="w-full py-2.5 px-3 bg-neutral-100 hover:bg-neutral-200 border border-neutral-300 text-black font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
                 >
                     {isLocating ? (
                         <>
@@ -159,14 +159,14 @@ export const LocationPromptModal: React.FC<LocationPromptModalProps> = ({
                 </button>
 
                 {gpsError && (
-                    <p className="text-[10px] text-red-600 font-bold bg-red-50 p-2 rounded-lg border border-red-200">
+                    <p className="text-2xs text-red-600 font-bold bg-red-50 p-2 rounded-lg border border-red-200">
                         {gpsError}
                     </p>
                 )}
 
                 {/* MANUAL LOCATION INPUT */}
                 <div className="space-y-1.5">
-                    <label className="text-[10px] font-black uppercase tracking-wider text-black block">
+                    <label className="text-2xs font-black uppercase tracking-wider text-black block">
                         Selected Estate / Neighborhood *
                     </label>
                     <input
@@ -177,32 +177,32 @@ export const LocationPromptModal: React.FC<LocationPromptModalProps> = ({
                             setCustomCoords(undefined);
                         }}
                         placeholder="e.g. Ruaka, Kiambu or Kasarani, Nairobi"
-                        className="w-full px-3 py-2 border-2 border-black rounded-xl text-xs font-bold text-black focus:outline-none focus:ring-2 focus:ring-neutral-400 bg-gray-50 placeholder-gray-400"
+                        className="w-full px-3 py-2 border-2 border-black rounded-xl text-xs font-bold text-black focus:outline-none focus:ring-2 focus:ring-neutral-400 bg-neutral-50 placeholder-neutral-400"
                     />
                 </div>
 
                 {/* RESOLVED COORDINATES & DISTANCE VERIFICATION CARD */}
                 <div className="p-3 bg-neutral-900 text-white rounded-xl space-y-2 border border-neutral-700">
-                    <div className="flex items-center justify-between text-[10px]">
-                        <span className="font-mono text-emerald-400 font-bold uppercase tracking-wider">
+                    <div className="flex items-center justify-between text-2xs">
+                        <span className="font-mono text-brand-400 font-bold uppercase tracking-wider">
                             ● Verified Hub: {resolved.estateName}
                         </span>
-                        <span className="text-gray-400 font-mono text-[9px]">
+                        <span className="text-neutral-400 font-mono text-3xs">
                             [{resolved.lat.toFixed(4)}, {resolved.lng.toFixed(4)}]
                         </span>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-1.5 pt-1 text-[9.5px]">
+                    <div className="grid grid-cols-3 gap-1.5 pt-1 text-3xs">
                         <div className="bg-black/60 p-1.5 rounded-lg border border-neutral-800 text-center">
-                            <span className="text-gray-400 block text-[8px] uppercase">To Ruaka</span>
+                            <span className="text-neutral-400 block text-3xs uppercase">To Ruaka</span>
                             <span className="font-bold text-amber-400">{distToRuaka} km</span>
                         </div>
                         <div className="bg-black/60 p-1.5 rounded-lg border border-neutral-800 text-center">
-                            <span className="text-gray-400 block text-[8px] uppercase">To Kasarani</span>
-                            <span className="font-bold text-emerald-400">{distToKasarani} km</span>
+                            <span className="text-neutral-400 block text-3xs uppercase">To Kasarani</span>
+                            <span className="font-bold text-brand-400">{distToKasarani} km</span>
                         </div>
                         <div className="bg-black/60 p-1.5 rounded-lg border border-neutral-800 text-center">
-                            <span className="text-gray-400 block text-[8px] uppercase">To Westlands</span>
+                            <span className="text-neutral-400 block text-3xs uppercase">To Westlands</span>
                             <span className="font-bold text-blue-400">{distToWestlands} km</span>
                         </div>
                     </div>
@@ -210,7 +210,7 @@ export const LocationPromptModal: React.FC<LocationPromptModalProps> = ({
 
                 {/* POPULAR NEIGHBORHOOD PILLS */}
                 <div className="space-y-1">
-                    <span className="text-[9px] font-extrabold uppercase tracking-widest text-gray-400 block">
+                    <span className="text-3xs font-extrabold uppercase tracking-widest text-neutral-400 block">
                         Quick Hub Check-In:
                     </span>
                     <div className="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto pt-1">
@@ -224,10 +224,10 @@ export const LocationPromptModal: React.FC<LocationPromptModalProps> = ({
                                         setSelectedLocation(estate.text);
                                         setCustomCoords(undefined);
                                     }}
-                                    className={`px-2.5 py-1 text-[10px] font-bold rounded-lg border transition-all cursor-pointer ${
+                                    className={`px-2.5 py-1 text-2xs font-bold rounded-lg border transition-all cursor-pointer ${
                                         isSelected
                                             ? 'bg-black text-white border-black shadow-xs'
-                                            : 'bg-white text-gray-700 border-gray-200 hover:border-black'
+                                            : 'bg-white text-neutral-700 border-neutral-200 hover:border-black'
                                     }`}
                                 >
                                     {estate.name}
@@ -238,18 +238,18 @@ export const LocationPromptModal: React.FC<LocationPromptModalProps> = ({
                 </div>
 
                 {/* ACTION BUTTONS */}
-                <div className="pt-2 border-t border-dashed border-gray-200 flex items-center gap-2">
+                <div className="pt-2 border-t border-dashed border-neutral-200 flex items-center gap-2">
                     <button
                         type="button"
                         onClick={onClose}
-                        className="flex-1 py-2.5 bg-white text-gray-600 hover:text-black border border-gray-300 font-extrabold text-[10px] uppercase tracking-wider rounded-xl transition-all cursor-pointer"
+                        className="flex-1 py-2.5 bg-white text-neutral-600 hover:text-black border border-neutral-300 font-extrabold text-2xs uppercase tracking-wider rounded-xl transition-all cursor-pointer"
                     >
                         Stay Offline
                     </button>
                     <button
                         type="button"
                         onClick={handleConfirm}
-                        className="flex-1 py-2.5 bg-black text-white hover:bg-gray-800 font-black text-[10px] uppercase tracking-wider rounded-xl transition-all shadow-md active:scale-95 cursor-pointer flex items-center justify-center gap-1.5"
+                        className="flex-1 py-2.5 bg-black text-white hover:bg-neutral-800 font-black text-2xs uppercase tracking-wider rounded-xl transition-all shadow-md active:scale-95 cursor-pointer flex items-center justify-center gap-1.5"
                     >
                         <span>Check In & Go Live</span>
                         <span>⚡</span>

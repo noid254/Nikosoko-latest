@@ -30,13 +30,13 @@ const CalendarIcon = () => (
 );
 
 const CheckCircleIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
     </svg>
 );
 
 const MpesaIcon = () => (
-    <span className="font-extrabold text-xs tracking-wider text-emerald-600 bg-emerald-100 px-1.5 py-0.5 rounded border border-emerald-300">
+    <span className="font-extrabold text-xs tracking-wider text-brand-600 bg-brand-100 px-1.5 py-0.5 rounded border border-brand-300">
         M-PESA
     </span>
 );
@@ -461,7 +461,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                                 {step === 2 && 'Confirm Slot & M-Pesa Deposit'}
                                 {step === 3 && (REQUEST_ONLY ? 'Booking Requested' : 'Booking Confirmed')}
                             </h3>
-                            <p className="text-[10px] text-neutral-400 font-normal">
+                            <p className="text-2xs text-neutral-400 font-normal">
                                 {step === 1 && 'Google Calendar Availability Sync'}
                                 {step === 2 && `Minimum Booking Fee: KES ${minBookingFee.toLocaleString()}`}
                                 {step === 3 && (REQUEST_ONLY ? 'Waiting for the professional to confirm' : 'Calendar & M-Pesa Verified')}
@@ -480,10 +480,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 <div className="p-4 overflow-y-auto space-y-3.5 flex-1">
 
                     {/* Step Indicator */}
-                    <div className="flex items-center justify-between text-[10px] font-semibold text-neutral-500 border-b border-neutral-100 pb-2">
+                    <div className="flex items-center justify-between text-2xs font-semibold text-neutral-500 border-b border-neutral-100 pb-2">
                         <span className={step >= 1 ? 'text-black font-bold' : ''}>1. Schedule & Calendar</span>
                         <span>→</span>
-                        {!REQUEST_ONLY && <span className={step >= 2 ? 'text-emerald-700 font-bold' : ''}>2. M-Pesa Minimum Fee</span>}
+                        {!REQUEST_ONLY && <span className={step >= 2 ? 'text-brand-700 font-bold' : ''}>2. M-Pesa Minimum Fee</span>}
                         {!REQUEST_ONLY && <span>→</span>}
                         <span className={step === 3 ? 'text-black font-bold' : ''}>{REQUEST_ONLY ? '2. Requested' : '3. Confirmed'}</span>
                     </div>
@@ -508,13 +508,13 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                                 <div className="flex-1 min-w-0">
                                     <div className="flex items-center justify-between">
                                         <h4 className="font-semibold text-xs text-neutral-900 truncate">{provider.name}</h4>
-                                        <span className="text-[10.5px] font-mono font-bold text-neutral-900">
+                                        <span className="text-2xs font-mono font-bold text-neutral-900">
                                             KES {provider.hourlyRate?.toLocaleString() || '1,000'}/session
                                         </span>
                                     </div>
-                                    <p className="text-[11px] text-neutral-500 truncate">{provider.service}</p>
+                                    <p className="text-2xs text-neutral-500 truncate">{provider.service}</p>
                                     {!REQUEST_ONLY && (
-                                        <p className="text-[10px] text-emerald-700 font-semibold mt-0.5">
+                                        <p className="text-2xs text-brand-700 font-semibold mt-0.5">
                                             Required Minimum Deposit: KES {minBookingFee.toLocaleString()}
                                         </p>
                                     )}
@@ -523,12 +523,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
                             {/* Google Calendar Sync Status & Sign-in */}
                             <div className="bg-neutral-50 p-3 rounded-xl border border-neutral-200 space-y-2">
-                                <div className="flex items-center justify-between text-[11px]">
+                                <div className="flex items-center justify-between text-2xs">
                                     <div className="flex items-center gap-1.5 font-semibold text-neutral-800">
                                         <span>📅 Google Calendar Sync</span>
                                     </div>
                                     {googleUser ? (
-                                        <span className="text-[9.5px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                                        <span className="text-3xs font-bold text-brand-700 bg-brand-50 px-2 py-0.5 rounded-full border border-brand-200">
                                             ✓ Connected ({googleUser.email?.split('@')[0]})
                                         </span>
                                     ) : (
@@ -536,7 +536,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                                             type="button"
                                             onClick={handleGoogleAuth}
                                             disabled={isAuthenticating}
-                                            className="text-[10px] font-bold text-black underline hover:text-neutral-700 cursor-pointer"
+                                            className="text-2xs font-bold text-black underline hover:text-neutral-700 cursor-pointer"
                                         >
                                             {isAuthenticating ? 'Connecting...' : 'Connect Calendar'}
                                         </button>
@@ -544,19 +544,19 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                                 </div>
 
                                 {googleUser && (
-                                    <div className="text-[10.5px] text-neutral-600 space-y-1">
+                                    <div className="text-2xs text-neutral-600 space-y-1">
                                         <p className="text-neutral-500">Checking your live calendar for {date} at {time}...</p>
                                         {isCheckingAvailability ? (
-                                            <div className="flex items-center gap-1.5 text-neutral-500 text-[10px]">
+                                            <div className="flex items-center gap-1.5 text-neutral-500 text-2xs">
                                                 <div className="w-2.5 h-2.5 border-2 border-black border-t-transparent rounded-full animate-spin" />
                                                 <span>Querying Google Calendar free/busy slots...</span>
                                             </div>
                                         ) : hasCalendarConflict ? (
-                                            <div className="p-2 bg-amber-50 border border-amber-200 rounded-lg text-amber-800 text-[11px] font-medium">
+                                            <div className="p-2 bg-amber-50 border border-amber-200 rounded-lg text-amber-800 text-2xs font-medium">
                                                 ⚠️ <strong>Calendar Conflict:</strong> You have an existing event: {conflictDetails}. Consider choosing another time slot.
                                             </div>
                                         ) : (
-                                            <div className="p-1.5 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-800 text-[11px] font-medium flex items-center gap-1.5">
+                                            <div className="p-1.5 bg-brand-50 border border-brand-200 rounded-lg text-brand-800 text-2xs font-medium flex items-center gap-1.5">
                                                 <span>✓</span>
                                                 <span>Slot {time} is <strong>Free & Available</strong> on your Google Calendar.</span>
                                             </div>
@@ -569,7 +569,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                             <div className="space-y-2.5">
                                 <div className="grid grid-cols-2 gap-2.5">
                                     <div>
-                                        <label className="block text-[10px] font-bold uppercase tracking-wider text-neutral-600 mb-1">
+                                        <label className="block text-2xs font-bold uppercase tracking-wider text-neutral-600 mb-1">
                                             Date
                                         </label>
                                         <input 
@@ -581,7 +581,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-[10px] font-bold uppercase tracking-wider text-neutral-600 mb-1">
+                                        <label className="block text-2xs font-bold uppercase tracking-wider text-neutral-600 mb-1">
                                             Time Slot
                                         </label>
                                         <input 
@@ -595,7 +595,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
                                 {/* Suggested Slots */}
                                 <div>
-                                    <span className="text-[10px] text-neutral-500 font-medium block mb-1">
+                                    <span className="text-2xs text-neutral-500 font-medium block mb-1">
                                         Quick Available Slots:
                                     </span>
                                     <div className="flex flex-wrap gap-1.5">
@@ -604,7 +604,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                                                 key={slot}
                                                 type="button"
                                                 onClick={() => setTime(slot)}
-                                                className={`px-2 py-1 rounded-lg text-[10.5px] font-mono font-semibold transition-colors cursor-pointer ${
+                                                className={`px-2 py-1 rounded-lg text-2xs font-mono font-semibold transition-colors cursor-pointer ${
                                                     time === slot 
                                                         ? 'bg-black text-white' 
                                                         : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
@@ -621,7 +621,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                             <div className="space-y-2 pt-1 border-t border-neutral-100">
                                 <div className="grid grid-cols-2 gap-2.5">
                                     <div>
-                                        <label className="block text-[10px] font-bold uppercase tracking-wider text-neutral-600 mb-1">
+                                        <label className="block text-2xs font-bold uppercase tracking-wider text-neutral-600 mb-1">
                                             Your Name
                                         </label>
                                         <input 
@@ -633,7 +633,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-[10px] font-bold uppercase tracking-wider text-neutral-600 mb-1">
+                                        <label className="block text-2xs font-bold uppercase tracking-wider text-neutral-600 mb-1">
                                             Phone Number
                                         </label>
                                         <input 
@@ -647,7 +647,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                                 </div>
 
                                 <div>
-                                    <label className="block text-[10px] font-bold uppercase tracking-wider text-neutral-600 mb-1">
+                                    <label className="block text-2xs font-bold uppercase tracking-wider text-neutral-600 mb-1">
                                         Job Notes & Specific Instructions
                                     </label>
                                     <textarea 
@@ -676,17 +676,17 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     {step === 2 && (
                         <div className="space-y-3.5">
                             {/* Deposit Summary Box */}
-                            <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 space-y-2">
+                            <div className="bg-brand-50/70 border border-brand-200 rounded-xl p-3 space-y-2">
                                 <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-1.5">
                                         <MpesaIcon />
-                                        <span className="text-xs font-bold text-emerald-950">Minimum Booking Fee</span>
+                                        <span className="text-xs font-bold text-brand-950">Minimum Booking Fee</span>
                                     </div>
-                                    <span className="text-sm font-mono font-extrabold text-emerald-900">
+                                    <span className="text-sm font-mono font-extrabold text-brand-900">
                                         KES {minBookingFee.toLocaleString()}
                                     </span>
                                 </div>
-                                <p className="text-[11px] text-emerald-800 leading-relaxed font-normal">
+                                <p className="text-2xs text-brand-800 leading-relaxed font-normal">
                                     This commitment deposit is set by <strong>{provider.name}</strong> to guarantee and reserve your slot on <strong>{date} at {time}</strong>. The amount will be deducted from your final bill.
                                 </p>
                             </div>
@@ -719,7 +719,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                                     {stkStatus === 'idle' && (
                                         <div className="space-y-2.5">
                                             <div>
-                                                <label className="block text-[10px] font-bold uppercase tracking-wider text-neutral-600 mb-1">
+                                                <label className="block text-2xs font-bold uppercase tracking-wider text-neutral-600 mb-1">
                                                     M-Pesa Mobile Number
                                                 </label>
                                                 <input 
@@ -729,7 +729,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                                                     placeholder="07XX XXX XXX or 2547XX XXX XXX"
                                                     className="w-full p-2.5 bg-white border border-neutral-300 rounded-xl text-xs font-semibold text-black focus:outline-none focus:border-black"
                                                 />
-                                                <span className="text-[10px] text-neutral-400 mt-1 block">
+                                                <span className="text-2xs text-neutral-400 mt-1 block">
                                                     An instant prompt will appear on your phone asking for your M-Pesa PIN.
                                                 </span>
                                             </div>
@@ -738,7 +738,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                                                 type="button"
                                                 onClick={handleTriggerStkPush}
                                                 disabled={isSubmitting}
-                                                className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-xs transition-transform active:scale-95 cursor-pointer flex items-center justify-center gap-2"
+                                                className="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-xs transition-transform active:scale-95 cursor-pointer flex items-center justify-center gap-2"
                                             >
                                                 {isSubmitting ? 'Sending Prompt to Phone...' : `Pay KES ${minBookingFee.toLocaleString()} via M-Pesa STK`}
                                             </button>
@@ -747,12 +747,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
                                     {stkStatus === 'prompted' && (
                                         <div className="p-4 bg-neutral-900 text-white rounded-2xl text-center space-y-3 animate-fade-in border border-neutral-700">
-                                            <div className="w-9 h-9 border-3 border-emerald-400 border-t-transparent rounded-full animate-spin mx-auto" />
+                                            <div className="w-9 h-9 border-3 border-brand-400 border-t-transparent rounded-full animate-spin mx-auto" />
                                             <div>
-                                                <h4 className="font-bold text-xs uppercase tracking-wide text-emerald-400">
+                                                <h4 className="font-bold text-xs uppercase tracking-wide text-brand-400">
                                                     Check Your Phone Now
                                                 </h4>
-                                                <p className="text-[11px] text-neutral-300 mt-1">
+                                                <p className="text-2xs text-neutral-300 mt-1">
                                                     Enter your M-Pesa PIN on <strong>{mpesaPhone || clientPhone}</strong> to complete KES {minBookingFee.toLocaleString()} deposit.
                                                 </p>
                                             </div>
@@ -763,7 +763,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                                                 <button
                                                     type="button"
                                                     onClick={() => handleMpesaSuccess(generatedReceipt)}
-                                                    className="flex-1 py-2 bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs rounded-xl cursor-pointer"
+                                                    className="flex-1 py-2 bg-brand-500 hover:bg-brand-400 text-black font-bold text-xs rounded-xl cursor-pointer"
                                                 >
                                                     ✓ I Have Entered PIN
                                                 </button>
@@ -794,12 +794,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                                         </div>
                                         <div className="flex justify-between">
                                             <span className="text-neutral-500 font-sans">Amount:</span>
-                                            <span className="font-bold text-emerald-700">KES {minBookingFee.toLocaleString()}</span>
+                                            <span className="font-bold text-brand-700">KES {minBookingFee.toLocaleString()}</span>
                                         </div>
                                     </div>
 
                                     <div>
-                                        <label className="block text-[10px] font-bold uppercase tracking-wider text-neutral-600 mb-1">
+                                        <label className="block text-2xs font-bold uppercase tracking-wider text-neutral-600 mb-1">
                                             Enter M-Pesa Confirmation Code
                                         </label>
                                         <input 
@@ -825,7 +825,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                             <button
                                 type="button"
                                 onClick={() => setStep(1)}
-                                className="text-[11px] text-neutral-500 hover:text-black font-semibold cursor-pointer block mx-auto pt-1"
+                                className="text-2xs text-neutral-500 hover:text-black font-semibold cursor-pointer block mx-auto pt-1"
                             >
                                 &larr; Back to Appointment Details
                             </button>
@@ -851,18 +851,18 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                             <div className="bg-neutral-50 border border-neutral-200 rounded-xl p-3.5 text-left text-xs space-y-2">
                                 <div className="flex items-center justify-between border-b border-neutral-200 pb-2">
                                     <span className="font-bold text-neutral-900">{confirmedBookingData.serviceTitle}</span>
-                                    <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-200">
+                                    <span className="bg-brand-100 text-brand-800 text-2xs font-bold px-2 py-0.5 rounded-full border border-brand-200">
                                         {REQUEST_ONLY ? 'Pending' : 'Confirmed'}
                                     </span>
                                 </div>
 
-                                <div className="space-y-1 text-neutral-600 text-[11px]">
+                                <div className="space-y-1 text-neutral-600 text-2xs">
                                     <p><strong>Provider:</strong> {confirmedBookingData.providerName}</p>
                                     <p><strong>Date & Time:</strong> 📅 {confirmedBookingData.date} @ {confirmedBookingData.time}</p>
                                     {!REQUEST_ONLY && <p><strong>M-Pesa Receipt:</strong> <span className="font-mono font-bold text-neutral-900">{confirmedBookingData.mpesaReceiptNumber}</span></p>}
-                                    {!REQUEST_ONLY && <p><strong>Deposit Paid:</strong> <span className="font-mono font-bold text-emerald-700">KES {confirmedBookingData.paidDepositAmount.toLocaleString()}</span></p>}
+                                    {!REQUEST_ONLY && <p><strong>Deposit Paid:</strong> <span className="font-mono font-bold text-brand-700">KES {confirmedBookingData.paidDepositAmount.toLocaleString()}</span></p>}
                                     {confirmedBookingData.isCalendarSynced && (
-                                        <p className="text-emerald-700 font-semibold">✓ Synced to Google Calendar</p>
+                                        <p className="text-brand-700 font-semibold">✓ Synced to Google Calendar</p>
                                     )}
                                 </div>
                             </div>
@@ -888,7 +888,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                                             onClose();
                                             onNavigateToBookings();
                                         }}
-                                        className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                                        className="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
                                     >
                                         View in My Bookings
                                     </button>
@@ -919,7 +919,7 @@ export const BookingComingSoon: React.FC<{ provider: ServiceProvider; onClose: (
     <div className="fixed inset-0 bg-black/75 backdrop-blur-xs z-[150] flex items-center justify-center p-3.5 font-sans animate-fade-in" role="dialog" aria-modal="true" aria-labelledby="booking-soon-title">
         <div className="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-neutral-200 p-6 text-center space-y-3">
             <div className="mx-auto w-11 h-11 rounded-xl bg-black text-white flex items-center justify-center"><CalendarIcon /></div>
-            <span className="inline-block text-[10px] font-bold uppercase tracking-widest bg-neutral-100 text-neutral-700 border border-neutral-200 rounded-full px-2.5 py-0.5">Coming soon</span>
+            <span className="inline-block text-2xs font-bold uppercase tracking-widest bg-neutral-100 text-neutral-700 border border-neutral-200 rounded-full px-2.5 py-0.5">Coming soon</span>
             <h3 id="booking-soon-title" className="text-base font-bold text-neutral-900">Booking on NikoSoko is almost here</h3>
             <p className="text-xs text-neutral-600 leading-relaxed">
                 We are adding secure M-Pesa payments first, so your deposit is protected. Until then, call or message {provider.name || 'this professional'} directly from their profile.

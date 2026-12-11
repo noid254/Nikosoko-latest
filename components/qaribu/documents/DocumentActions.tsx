@@ -71,15 +71,15 @@ const DocumentActions: React.FC<DocumentActionsProps> = ({ id, kind, canInvoice,
   return (
     <div data-testid="document-actions" className="bg-white border-t p-3 max-w-md w-full mx-auto space-y-2 max-h-72 overflow-y-auto">
       {made && (
-        <div data-testid="invoice-made" className="bg-green-50 text-green-800 text-sm rounded-lg p-3 space-y-2">
+        <div data-testid="invoice-made" className="bg-brand-50 text-brand-800 text-sm rounded-lg p-3 space-y-2">
           <p>
             Invoice {made.number} made for {formatKsh(made.amount)}
             {made.balance_due !== made.amount ? `, ${formatKsh(made.balance_due)} to pay` : ''}.
           </p>
           <div className="grid grid-cols-3 gap-2">
-            <a href={made.sms_link} className="text-center bg-brand-gold text-brand-navy font-bold text-xs py-2 rounded-lg">SMS the invoice</a>
-            <a href={made.whatsapp_link} target="_blank" rel="noopener noreferrer" className="text-center bg-green-600 text-white font-bold text-xs py-2 rounded-lg">WhatsApp</a>
-            <button onClick={() => setShowMade(true)} className="text-center border border-green-700 text-green-800 font-semibold text-xs py-2 rounded-lg">View invoice</button>
+            <a href={made.sms_link} className="text-center bg-brand text-ink font-bold text-xs py-2 rounded-lg">SMS the invoice</a>
+            <a href={made.whatsapp_link} target="_blank" rel="noopener noreferrer" className="text-center bg-brand-600 text-white font-bold text-xs py-2 rounded-lg">WhatsApp</a>
+            <button onClick={() => setShowMade(true)} className="text-center border border-brand-700 text-brand-800 font-semibold text-xs py-2 rounded-lg">View invoice</button>
           </div>
         </div>
       )}
@@ -99,21 +99,21 @@ const DocumentActions: React.FC<DocumentActionsProps> = ({ id, kind, canInvoice,
 
       {panel === 'invoice' && (
         <form onSubmit={makeInvoice} className="space-y-2">
-          <p className="text-sm font-semibold text-gray-900">Make an invoice from this quote</p>
+          <p className="text-sm font-semibold text-neutral-900">Make an invoice from this quote</p>
           {error && <p data-testid="document-error" className="text-red-500 text-xs">{error}</p>}
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label htmlFor="invDue" className="block text-xs text-gray-500">Due date <span className="text-gray-400">(optional)</span></label>
+              <label htmlFor="invDue" className="block text-xs text-neutral-500">Due date <span className="text-neutral-400">(optional)</span></label>
               <input id="invDue" type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} className={fieldClass} />
             </div>
             <div>
-              <label htmlFor="invDeposit" className="block text-xs text-gray-500">Deposit paid <span className="text-gray-400">(optional)</span></label>
+              <label htmlFor="invDeposit" className="block text-xs text-neutral-500">Deposit paid <span className="text-neutral-400">(optional)</span></label>
               <input id="invDeposit" inputMode="decimal" value={deposit} onChange={(e) => setDeposit(e.target.value)} className={fieldClass} />
             </div>
           </div>
-          <p className="text-xs text-gray-500">The customer, items, discount, tax, shipping and note are copied from the quote. With no due date it is due in 30 days. A quote becomes one invoice, and this cannot be undone.</p>
+          <p className="text-xs text-neutral-500">The customer, items, discount, tax, shipping and note are copied from the quote. With no due date it is due in 30 days. A quote becomes one invoice, and this cannot be undone.</p>
           <div className="flex gap-2">
-            <button type="button" onClick={close} className="shrink-0 border border-gray-300 text-gray-700 font-semibold py-3 px-4 rounded-lg">Back</button>
+            <button type="button" onClick={close} className="shrink-0 border border-neutral-300 text-neutral-700 font-semibold py-3 px-4 rounded-lg">Back</button>
             <button type="submit" disabled={saving} className={primaryButton} data-testid="make-invoice-save">{saving ? 'Making…' : 'Make invoice'}</button>
           </div>
         </form>
@@ -121,15 +121,15 @@ const DocumentActions: React.FC<DocumentActionsProps> = ({ id, kind, canInvoice,
 
       {panel === 'cancel' && (
         <form onSubmit={cancel} className="space-y-2">
-          <p className="text-sm font-semibold text-gray-900">Cancel this {kind}</p>
+          <p className="text-sm font-semibold text-neutral-900">Cancel this {kind}</p>
           {error && <p data-testid="document-error" className="text-red-500 text-xs">{error}</p>}
           <div>
-            <label htmlFor="cancelReason" className="block text-xs text-gray-500">Why is it being cancelled?</label>
+            <label htmlFor="cancelReason" className="block text-xs text-neutral-500">Why is it being cancelled?</label>
             <input id="cancelReason" value={reason} onChange={(e) => setReason(e.target.value)} maxLength={200} className={fieldClass} />
           </div>
-          <p className="text-xs text-gray-500">It stays on record, marked cancelled with this reason, and your customer will see that. It cannot be undone. {kind === 'invoice' ? 'An invoice that has payments against it cannot be cancelled.' : ''}</p>
+          <p className="text-xs text-neutral-500">It stays on record, marked cancelled with this reason, and your customer will see that. It cannot be undone. {kind === 'invoice' ? 'An invoice that has payments against it cannot be cancelled.' : ''}</p>
           <div className="flex gap-2">
-            <button type="button" onClick={close} className="shrink-0 border border-gray-300 text-gray-700 font-semibold py-3 px-4 rounded-lg">Back</button>
+            <button type="button" onClick={close} className="shrink-0 border border-neutral-300 text-neutral-700 font-semibold py-3 px-4 rounded-lg">Back</button>
             <button type="submit" disabled={saving} className="flex-1 bg-red-600 text-white font-bold py-3 rounded-lg disabled:opacity-60" data-testid="cancel-save">{saving ? 'Cancelling…' : 'Cancel it'}</button>
           </div>
         </form>

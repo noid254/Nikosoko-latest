@@ -48,27 +48,27 @@ const CatalogueItemDetailModal: React.FC<CatalogueItemDetailModalProps> = ({ ite
   return (
     <div className="fixed inset-0 bg-black/75 backdrop-blur-xs flex justify-center items-end sm:items-center z-50 animate-fade-in p-0 sm:p-4" onClick={onClose}>
       <div 
-        className="bg-gray-50 rounded-t-3xl sm:rounded-3xl shadow-2xl w-full max-w-md h-[92vh] sm:h-[88vh] flex flex-col animate-slide-in-up overflow-hidden relative border border-gray-200" 
+        className="bg-neutral-50 rounded-t-3xl sm:rounded-3xl shadow-2xl w-full max-w-md h-[92vh] sm:h-[88vh] flex flex-col animate-slide-in-up overflow-hidden relative border border-neutral-200" 
         onClick={e => e.stopPropagation()}
       >
         {/* STICKY TOP HEADER WITH BACK & CANCEL VIEW BUTTONS */}
-        <div className="bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between shrink-0 z-30 shadow-2xs">
+        <div className="bg-white border-b border-neutral-200 px-4 py-3 flex items-center justify-between shrink-0 z-30 shadow-2xs">
           <button 
             onClick={onClose}
-            className="flex items-center gap-1.5 text-xs font-black text-gray-900 bg-gray-100 hover:bg-black hover:text-white px-3 py-2 rounded-xl transition-all cursor-pointer active:scale-95"
+            className="flex items-center gap-1.5 text-xs font-black text-neutral-900 bg-neutral-100 hover:bg-black hover:text-white px-3 py-2 rounded-xl transition-all cursor-pointer active:scale-95"
             title="Go Back"
           >
             <span className="text-sm">←</span>
             <span>Back</span>
           </button>
           
-          <span className="text-[10px] font-black uppercase text-gray-500 tracking-wider">
+          <span className="text-2xs font-black uppercase text-neutral-500 tracking-wider">
             Product Description
           </span>
 
           <button 
             onClick={onClose}
-            className="text-xs font-bold text-gray-600 hover:text-black bg-gray-100 hover:bg-gray-200 px-3 py-2 rounded-xl transition-all cursor-pointer active:scale-95"
+            className="text-xs font-bold text-neutral-600 hover:text-black bg-neutral-100 hover:bg-neutral-200 px-3 py-2 rounded-xl transition-all cursor-pointer active:scale-95"
             title="Close"
           >
             Close ✕
@@ -77,7 +77,7 @@ const CatalogueItemDetailModal: React.FC<CatalogueItemDetailModalProps> = ({ ite
 
         <div className="flex-1 overflow-y-auto no-scrollbar pb-24">
             {/* MAIN WORK PHOTO DISPLAY WITH BADGE */}
-            <div className="relative w-full h-72 bg-gray-900 group">
+            <div className="relative w-full h-72 bg-neutral-900 group">
                 <img 
                     src={images[activeImageIndex] || images[0]} 
                     alt={`${item.title} work photo ${activeImageIndex + 1}`} 
@@ -89,7 +89,7 @@ const CatalogueItemDetailModal: React.FC<CatalogueItemDetailModalProps> = ({ ite
                 />
                 
                 {/* PHOTO COUNTER BADGE */}
-                <div className="absolute top-3 left-3 bg-black/80 backdrop-blur-md text-white px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 border border-white/20 shadow-md">
+                <div className="absolute top-3 left-3 bg-black/80 backdrop-blur-md text-white px-3 py-1 rounded-full text-2xs font-black uppercase tracking-wider flex items-center gap-1.5 border border-white/20 shadow-md">
                     <span>📷</span>
                     <span>Photo {activeImageIndex + 1} of {images.length}</span>
                 </div>
@@ -115,7 +115,7 @@ const CatalogueItemDetailModal: React.FC<CatalogueItemDetailModalProps> = ({ ite
 
             {/* UP TO 6 THUMBNAIL STRIP */}
             {images.length > 1 && (
-                <div className="bg-gray-900 px-4 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-gray-800">
+                <div className="bg-neutral-900 px-4 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-neutral-800">
                     {images.map((imgUrl, idx) => (
                         <button
                             key={idx}
@@ -132,7 +132,7 @@ const CatalogueItemDetailModal: React.FC<CatalogueItemDetailModalProps> = ({ ite
                             )}
                         </button>
                     ))}
-                    <span className="text-[9px] font-bold text-gray-400 uppercase tracking-widest ml-auto flex-shrink-0">
+                    <span className="text-3xs font-bold text-neutral-400 uppercase tracking-widest ml-auto flex-shrink-0">
                         Gallery ({images.length}/6)
                     </span>
                 </div>
@@ -142,16 +142,16 @@ const CatalogueItemDetailModal: React.FC<CatalogueItemDetailModalProps> = ({ ite
             <div className="p-4 space-y-4">
               {/* Category & Badge Row */}
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[10px] font-black text-brand-gold uppercase tracking-widest bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
+                <span className="text-2xs font-black text-brand uppercase tracking-widest bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
                   {item.category || 'Service Listing'}
                 </span>
 
                 {item.isVerified ? (
-                  <span className="bg-emerald-100 text-emerald-800 text-[9.5px] font-black px-2.5 py-1 rounded-md flex items-center gap-1 border border-emerald-300">
+                  <span className="bg-brand-100 text-brand-800 text-3xs font-black px-2.5 py-1 rounded-md flex items-center gap-1 border border-brand-300">
                     <span>✓</span> Verified Listing
                   </span>
                 ) : (
-                  <span className="bg-yellow-100 text-yellow-800 text-[9.5px] font-black px-2.5 py-1 rounded-md border border-yellow-300">
+                  <span className="bg-yellow-100 text-yellow-800 text-3xs font-black px-2.5 py-1 rounded-md border border-yellow-300">
                     Neighborhood Verified
                   </span>
                 )}
@@ -159,11 +159,11 @@ const CatalogueItemDetailModal: React.FC<CatalogueItemDetailModalProps> = ({ ite
 
               {/* Title & Price PDP Banner */}
               <div className="space-y-1">
-                <h1 className="text-xl font-extrabold text-gray-900 leading-snug">{item.title}</h1>
+                <h1 className="text-xl font-extrabold text-neutral-900 leading-snug">{item.title}</h1>
                 <div className="flex items-baseline gap-2 pt-1">
-                  <span className="text-2xl font-black text-brand-navy font-mono">{item.price}</span>
+                  <span className="text-2xl font-black text-ink font-mono">{item.price}</span>
                   {item.discountInfo && (
-                    <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    <span className="text-xs font-bold text-brand-700 bg-brand-50 px-2 py-0.5 rounded border border-brand-200">
                       {item.discountInfo}
                     </span>
                   )}
@@ -173,42 +173,42 @@ const CatalogueItemDetailModal: React.FC<CatalogueItemDetailModalProps> = ({ ite
               {/* Product Spec Highlights Grid */}
               <div className="grid grid-cols-2 gap-2 text-xs">
                 {item.duration && (
-                  <div className="p-2.5 bg-white rounded-xl border border-gray-200 flex items-center gap-2">
+                  <div className="p-2.5 bg-white rounded-xl border border-neutral-200 flex items-center gap-2">
                     <div className="p-1.5 bg-blue-50 text-blue-600 rounded-lg shrink-0">
                       <ClockIcon />
                     </div>
                     <div>
-                      <p className="text-[9px] font-bold text-gray-400 uppercase">Turnaround / Duration</p>
-                      <p className="font-extrabold text-gray-900 text-[11px]">{item.duration}</p>
+                      <p className="text-3xs font-bold text-neutral-400 uppercase">Turnaround / Duration</p>
+                      <p className="font-extrabold text-neutral-900 text-2xs">{item.duration}</p>
                     </div>
                   </div>
                 )}
 
                 {item.serialNumber && (
-                  <div className="p-2.5 bg-white rounded-xl border border-gray-200 flex items-center gap-2">
+                  <div className="p-2.5 bg-white rounded-xl border border-neutral-200 flex items-center gap-2">
                     <div className="p-1.5 bg-purple-50 text-purple-600 rounded-lg shrink-0 text-xs font-mono font-bold">
                       #
                     </div>
                     <div>
-                      <p className="text-[9px] font-bold text-gray-400 uppercase">Serial Ref</p>
-                      <p className="font-mono text-gray-900 text-[11px] font-bold">{item.serialNumber}</p>
+                      <p className="text-3xs font-bold text-neutral-400 uppercase">Serial Ref</p>
+                      <p className="font-mono text-neutral-900 text-2xs font-bold">{item.serialNumber}</p>
                     </div>
                   </div>
                 )}
 
-                <div className="p-2.5 bg-white rounded-xl border border-gray-200 flex items-center gap-2">
+                <div className="p-2.5 bg-white rounded-xl border border-neutral-200 flex items-center gap-2">
                   <div className="p-1.5 bg-amber-50 text-amber-600 rounded-lg shrink-0 text-xs font-bold">
                     ⚡
                   </div>
                   <div>
-                    <p className="text-[9px] font-bold text-gray-400 uppercase">Availability</p>
-                    <p className="font-extrabold text-gray-900 text-[11px]">In Stock / Direct Hire</p>
+                    <p className="text-3xs font-bold text-neutral-400 uppercase">Availability</p>
+                    <p className="font-extrabold text-neutral-900 text-2xs">In Stock / Direct Hire</p>
                   </div>
                 </div>
               </div>
 
               {/* Service Verification Banner */}
-              <div className={`p-3 rounded-xl text-xs ${item.isVerified ? 'bg-emerald-50/90 border border-emerald-200 text-emerald-900' : 'bg-amber-50/90 border border-amber-200 text-amber-900'}`}>
+              <div className={`p-3 rounded-xl text-xs ${item.isVerified ? 'bg-brand-50/90 border border-brand-200 text-brand-900' : 'bg-amber-50/90 border border-amber-200 text-amber-900'}`}>
                 <p className="font-bold flex items-center gap-1.5">
                   <span>{item.isVerified ? '✓' : 'ℹ️'}</span>
                   <span>
@@ -223,13 +223,13 @@ const CatalogueItemDetailModal: React.FC<CatalogueItemDetailModalProps> = ({ ite
               {/* Seller / Provider Card */}
               {provider && (
                   <div className="pt-2">
-                      <p className="text-[10px] font-extrabold text-gray-400 uppercase tracking-wider mb-1.5">Sold & Fulfilled By</p>
+                      <p className="text-2xs font-extrabold text-neutral-400 uppercase tracking-wider mb-1.5">Sold & Fulfilled By</p>
                       <div
-                          className={`flex items-center justify-between bg-white p-3 rounded-xl border border-gray-200 shadow-2xs ${onViewProfile ? 'cursor-pointer hover:border-black transition-colors' : ''}`}
+                          className={`flex items-center justify-between bg-white p-3 rounded-xl border border-neutral-200 shadow-2xs ${onViewProfile ? 'cursor-pointer hover:border-black transition-colors' : ''}`}
                           onClick={onViewProfile ? () => onViewProfile(provider) : undefined}
                       >
                           <div className="flex items-center gap-2.5">
-                              <img src={provider.avatarUrl} alt={provider.name} className="w-10 h-10 rounded-full object-cover border border-gray-200" />
+                              <img src={provider.avatarUrl} alt={provider.name} className="w-10 h-10 rounded-full object-cover border border-neutral-200" />
                               <div>
                                   <p className="text-xs font-black text-black flex items-center gap-1">
                                       <span>{provider.name}</span>
@@ -241,13 +241,13 @@ const CatalogueItemDetailModal: React.FC<CatalogueItemDetailModalProps> = ({ ite
                                       {(() => {
                                           const displayRating = getDisplayRating(provider);
                                           return displayRating.show ? (
-                                              <span className="text-gray-700 font-mono text-xs font-bold">⭐ {displayRating.value.toFixed(1)}</span>
+                                              <span className="text-neutral-700 font-mono text-xs font-bold">⭐ {displayRating.value.toFixed(1)}</span>
                                           ) : (
-                                              <span className="text-gray-700 font-mono text-xs font-bold">New</span>
+                                              <span className="text-neutral-700 font-mono text-xs font-bold">New</span>
                                           );
                                       })()}
                                   </p>
-                                  <p className="text-[10.5px] text-gray-500 font-medium">{provider.service} • {provider.location}</p>
+                                  <p className="text-2xs text-neutral-500 font-medium">{provider.service} • {provider.location}</p>
                               </div>
                           </div>
                       </div>
@@ -255,16 +255,16 @@ const CatalogueItemDetailModal: React.FC<CatalogueItemDetailModalProps> = ({ ite
               )}
 
               {/* Detailed Description */}
-              <div className="pt-3 border-t border-gray-200 space-y-1.5">
-                  <h2 className="text-xs font-black uppercase text-gray-500 tracking-wider">Product / Service Overview</h2>
-                  <p className="text-xs text-gray-800 leading-relaxed bg-white p-3.5 rounded-xl border border-gray-200 whitespace-pre-line font-medium">
+              <div className="pt-3 border-t border-neutral-200 space-y-1.5">
+                  <h2 className="text-xs font-black uppercase text-neutral-500 tracking-wider">Product / Service Overview</h2>
+                  <p className="text-xs text-neutral-800 leading-relaxed bg-white p-3.5 rounded-xl border border-neutral-200 whitespace-pre-line font-medium">
                     {item.description}
                   </p>
               </div>
 
               {item.externalLink && (
                   <div className="pt-2">
-                      <a href={item.externalLink} target="_blank" rel="noopener noreferrer" className="block w-full bg-emerald-600 text-white font-extrabold py-3 px-4 rounded-xl text-center text-xs uppercase tracking-wider transition-colors hover:bg-emerald-700 active-scale shadow-md">
+                      <a href={item.externalLink} target="_blank" rel="noopener noreferrer" className="block w-full bg-brand-600 text-white font-extrabold py-3 px-4 rounded-xl text-center text-xs uppercase tracking-wider transition-colors hover:bg-brand-700 active-scale shadow-md">
                           Visit External Resource / Course Page &rarr;
                       </a>
                   </div>
@@ -273,22 +273,22 @@ const CatalogueItemDetailModal: React.FC<CatalogueItemDetailModalProps> = ({ ite
         </div>
 
         {/* E-COMMERCE STICKY BOTTOM BAR WITH CALL / WHATSAPP / CLOSE */}
-        <div className="absolute bottom-0 left-0 right-0 p-3 bg-white border-t border-gray-200 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] flex items-center gap-2 z-30">
+        <div className="absolute bottom-0 left-0 right-0 p-3 bg-white border-t border-neutral-200 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] flex items-center gap-2 z-30">
           <button 
             onClick={onClose} 
-            className="py-3.5 px-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs rounded-xl transition-colors cursor-pointer active:scale-95 shrink-0"
+            className="py-3.5 px-3 bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-bold text-xs rounded-xl transition-colors cursor-pointer active:scale-95 shrink-0"
             title="Close"
           >
             Close
           </button>
           
           {provider?.phone && (
-              <button onClick={handleCall} className="flex-1 bg-gray-900 text-white font-black py-3.5 px-3 rounded-xl hover:bg-black transition-colors flex items-center justify-center gap-1.5 text-xs uppercase tracking-wider active-scale cursor-pointer shadow-md">
+              <button onClick={handleCall} className="flex-1 bg-neutral-900 text-white font-black py-3.5 px-3 rounded-xl hover:bg-black transition-colors flex items-center justify-center gap-1.5 text-xs uppercase tracking-wider active-scale cursor-pointer shadow-md">
                   <CallIcon /> Call
               </button>
           )}
           {provider?.whatsapp && (
-              <button onClick={handleWhatsApp} className="flex-1 bg-brand-navy text-white font-black py-3.5 px-3 rounded-xl hover:opacity-90 transition-colors flex items-center justify-center gap-1.5 text-xs uppercase tracking-wider active-scale cursor-pointer shadow-md">
+              <button onClick={handleWhatsApp} className="flex-1 bg-ink text-white font-black py-3.5 px-3 rounded-xl hover:opacity-90 transition-colors flex items-center justify-center gap-1.5 text-xs uppercase tracking-wider active-scale cursor-pointer shadow-md">
                   <WhatsAppIcon /> WhatsApp
               </button>
           )}

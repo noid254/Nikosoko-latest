@@ -109,11 +109,11 @@ const Camera: React.FC<CameraProps> = ({ title, hint, needed, alreadyHave = 0, s
   const enough = needed !== undefined && taken >= needed;
   return (
     <div data-testid="camera" className="fixed inset-0 z-50 bg-black flex flex-col" role="dialog" aria-label={title}>
-      <div className="bg-brand-navy text-white px-4 py-3 flex items-center">
+      <div className="bg-ink text-white px-4 py-3 flex items-center">
         <button onClick={onClose} className="mr-3 text-xl" aria-label="Close camera" data-testid="camera-done">&larr;</button>
         <h2 className="text-lg font-bold flex-1">{title}</h2>
         {needed !== undefined && (
-          <span className={`text-xs font-semibold px-2 py-1 rounded-full ${enough ? 'bg-green-500 text-white' : 'bg-white/20'}`}>{Math.min(taken, needed)} of {needed}</span>
+          <span className={`text-xs font-semibold px-2 py-1 rounded-full ${enough ? 'bg-brand-500 text-white' : 'bg-white/20'}`}>{Math.min(taken, needed)} of {needed}</span>
         )}
       </div>
 
@@ -134,14 +134,14 @@ const Camera: React.FC<CameraProps> = ({ title, hint, needed, alreadyHave = 0, s
           </div>
         )}
         <div className="flex gap-3">
-          <button onClick={take} disabled={!live || busy} data-testid="camera-take" className="flex-1 bg-brand-gold text-brand-navy font-bold py-3 rounded-lg active-scale disabled:opacity-50">
+          <button onClick={take} disabled={!live || busy} data-testid="camera-take" className="flex-1 bg-brand text-ink font-bold py-3 rounded-lg active-scale disabled:opacity-50">
             {busy ? 'Saving…' : single ? 'Take photo' : thumbs.length ? 'Take another' : 'Take photo'}
           </button>
           {!single && thumbs.length > 0 && (
-            <button onClick={onClose} className="px-5 font-bold rounded-lg border border-gray-300 text-gray-800 active-scale">Done</button>
+            <button onClick={onClose} className="px-5 font-bold rounded-lg border border-neutral-300 text-neutral-800 active-scale">Done</button>
           )}
         </div>
-        <p className="text-xs text-gray-400">Photos come from the camera only. Take them in good light, and keep people and number plates out of the picture.</p>
+        <p className="text-xs text-neutral-400">Photos come from the camera only. Take them in good light, and keep people and number plates out of the picture.</p>
       </div>
     </div>
   );

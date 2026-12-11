@@ -850,7 +850,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
   return (
     <div className="fixed inset-0 z-[200] bg-neutral-950/95 overflow-y-auto animate-fade-in font-sans flex flex-col">
       {/* FULL PAGE CONTAINER - LEAN, SOPHISTICATED, RHYTHMIC LAYOUT */}
-      <div className="w-full min-h-screen bg-slate-50 text-neutral-900 flex flex-col max-w-6xl mx-auto shadow-2xl relative">
+      <div className="w-full min-h-screen bg-neutral-50 text-neutral-900 flex flex-col max-w-6xl mx-auto shadow-2xl relative">
         
         {/* TOP EXECUTIVE NAVIGATION HEADER BAR */}
         <header className="sticky top-0 z-50 bg-neutral-900 text-white px-4 sm:px-8 py-3.5 border-b border-neutral-800 flex items-center justify-between shadow-md">
@@ -869,7 +869,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
               <span>{selectedCourse ? 'Back to Organization Catalog' : 'Close Profile'}</span>
             </button>
 
-            <div className="hidden sm:flex items-center gap-2 text-[10px] font-mono text-neutral-400">
+            <div className="hidden sm:flex items-center gap-2 text-2xs font-mono text-neutral-400">
               <span>ACCREDITED INSTITUTION</span>
               <span>•</span>
               <span className="text-amber-400 font-bold uppercase">{profile.category}</span>
@@ -906,16 +906,16 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
 
         {/* VERIFIED SKILL CREDENTIAL BANNER (IF OPENED FROM WORKER PROFILE) */}
         {fullSkillCert && (
-          <div className="bg-emerald-900 text-emerald-50 border-b border-emerald-700 px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 shadow-inner">
+          <div className="bg-brand-900 text-brand-50 border-b border-brand-700 px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 shadow-inner">
             <div className="flex items-center gap-3">
               <span className="text-2xl">📜</span>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="bg-emerald-400 text-black text-[8px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider">
+                  <span className="bg-brand-400 text-black text-3xs font-black px-1.5 py-0.5 rounded uppercase tracking-wider">
                     VERIFIED WORKER CREDENTIAL
                   </span>
                   {fullSkillCert.licenseNumber && (
-                    <span className="text-[10px] font-mono text-emerald-300 font-bold">
+                    <span className="text-2xs font-mono text-brand-300 font-bold">
                       Lic/Reg #: {fullSkillCert.licenseNumber}
                     </span>
                   )}
@@ -926,7 +926,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <span className="bg-emerald-950 text-emerald-200 border border-emerald-700 text-[10px] font-mono px-3 py-1 rounded-md font-bold">
+              <span className="bg-brand-950 text-brand-200 border border-brand-700 text-2xs font-mono px-3 py-1 rounded-md font-bold">
                 Issued {fullSkillCert.yearObtained || '2024'} • Verified by {profile.shortName}
               </span>
             </div>
@@ -935,7 +935,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
 
         {/* IF A SPECIFIC COURSE IS SELECTED: FULL COURSE PAGE PROSPECTUS */}
         {selectedCourse ? (
-          <div className="flex-1 flex flex-col p-4 sm:p-8 space-y-6 animate-fade-in bg-slate-50">
+          <div className="flex-1 flex flex-col p-4 sm:p-8 space-y-6 animate-fade-in bg-neutral-50">
             {/* COURSE HERO BANNER */}
             <div className="relative rounded-2xl border border-neutral-800 overflow-hidden bg-neutral-900 text-white shadow-xl">
               <div className="relative h-56 sm:h-72 w-full overflow-hidden">
@@ -953,7 +953,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                     <span className="bg-black/90 backdrop-blur-md text-white border border-neutral-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
                       🏛️ {profile.fullName}
                     </span>
-                    <span className="bg-emerald-400 text-black text-xs font-black px-2.5 py-1 rounded-full uppercase">
+                    <span className="bg-brand-400 text-black text-xs font-black px-2.5 py-1 rounded-full uppercase">
                       ★ {selectedCourse.rating.toFixed(1)} TVET Accredited
                     </span>
                   </div>
@@ -976,32 +976,32 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
               </div>
 
               {/* PDF Header Strip */}
-              <div className="bg-black px-4 sm:px-6 py-2.5 border-t border-neutral-800 flex items-center justify-between text-[10px] font-mono text-neutral-400">
+              <div className="bg-black px-4 sm:px-6 py-2.5 border-t border-neutral-800 flex items-center justify-between text-2xs font-mono text-neutral-400">
                 <span>✓ OFFICIAL TVETA / REGULATORY SYLLABUS DIRECTORY</span>
-                <span className="text-emerald-400 font-bold">VERIFIED #{profile.id.toUpperCase()}-2026</span>
+                <span className="text-brand-400 font-bold">VERIFIED #{profile.id.toUpperCase()}-2026</span>
               </div>
             </div>
 
             {/* QUICK FACTSHEET GRID */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
               <div className="p-4 bg-white rounded-xl border border-neutral-200 shadow-xs space-y-1">
-                <span className="text-[9px] font-black text-neutral-400 uppercase tracking-widest block font-mono">⏱️ DURATION</span>
+                <span className="text-3xs font-black text-neutral-400 uppercase tracking-widest block font-mono">⏱️ DURATION</span>
                 <p className="font-black text-neutral-900 text-sm sm:text-base">{selectedCourse.duration || '1 - 2 Weeks'}</p>
               </div>
 
               <div className="p-4 bg-white rounded-xl border border-neutral-200 shadow-xs space-y-1">
-                <span className="text-[9px] font-black text-neutral-400 uppercase tracking-widest block font-mono">💰 TUITION / ESTIMATED FEE</span>
+                <span className="text-3xs font-black text-neutral-400 uppercase tracking-widest block font-mono">💰 TUITION / ESTIMATED FEE</span>
                 <p className="font-black text-neutral-900 text-sm sm:text-base font-mono">{selectedCourse.estimatedFee || 'KES 3,500'}</p>
               </div>
 
               <div className="p-4 bg-white rounded-xl border border-neutral-200 shadow-xs space-y-1">
-                <span className="text-[9px] font-black text-amber-800 uppercase tracking-widest block font-mono">💼 MARKET EARNING</span>
+                <span className="text-3xs font-black text-amber-800 uppercase tracking-widest block font-mono">💼 MARKET EARNING</span>
                 <p className="font-black text-neutral-900 text-sm sm:text-base font-mono">{selectedCourse.marketPay}</p>
               </div>
 
               <div className="p-4 bg-white rounded-xl border border-neutral-200 shadow-xs space-y-1">
-                <span className="text-[9px] font-black text-emerald-800 uppercase tracking-widest block font-mono">📈 INDUSTRY RATING</span>
-                <p className="font-black text-emerald-700 text-sm sm:text-base font-mono">{selectedCourse.demandPercentage}% Hiring Rate</p>
+                <span className="text-3xs font-black text-brand-800 uppercase tracking-widest block font-mono">📈 INDUSTRY RATING</span>
+                <p className="font-black text-brand-700 text-sm sm:text-base font-mono">{selectedCourse.demandPercentage}% Hiring Rate</p>
               </div>
             </div>
 
@@ -1021,9 +1021,9 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                   </p>
 
                   {selectedCourse.certificationAwarded && (
-                    <div className="mt-3 p-3.5 bg-emerald-50 border border-emerald-300 rounded-xl flex items-center justify-between text-emerald-950">
+                    <div className="mt-3 p-3.5 bg-brand-50 border border-brand-300 rounded-xl flex items-center justify-between text-brand-950">
                       <div>
-                        <span className="text-[9px] font-black text-emerald-800 uppercase tracking-wider block">Awarded Credential</span>
+                        <span className="text-3xs font-black text-brand-800 uppercase tracking-wider block">Awarded Credential</span>
                         <span className="font-black text-xs sm:text-sm">{selectedCourse.certificationAwarded}</span>
                       </div>
                       <span className="text-2xl">📜</span>
@@ -1039,18 +1039,18 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                         <h3 className="text-xs font-black text-neutral-500 uppercase tracking-widest">
                           Course Curriculum & Practical Modules ({selectedCourse.syllabus.length})
                         </h3>
-                        <p className="text-[11px] text-neutral-600 font-medium">Comprehensive practical & theoretical training modules</p>
+                        <p className="text-2xs text-neutral-600 font-medium">Comprehensive practical & theoretical training modules</p>
                       </div>
-                      <span className="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md font-bold border border-emerald-200">
+                      <span className="text-2xs font-mono text-brand-700 bg-brand-50 px-2.5 py-1 rounded-md font-bold border border-brand-200">
                         TVETA / Regulatory Approved
                       </span>
                     </div>
 
                     <div className="space-y-3">
                       {selectedCourse.syllabus.map((mod) => (
-                        <div key={mod.moduleNumber} className="p-4 bg-slate-50 rounded-xl border border-neutral-200 space-y-2">
+                        <div key={mod.moduleNumber} className="p-4 bg-neutral-50 rounded-xl border border-neutral-200 space-y-2">
                           <div className="flex items-center gap-2.5">
-                            <span className="bg-black text-white text-[9px] font-mono font-black px-2.5 py-1 rounded-md uppercase">
+                            <span className="bg-black text-white text-3xs font-mono font-black px-2.5 py-1 rounded-md uppercase">
                               MODULE {mod.moduleNumber}
                             </span>
                             <h4 className="font-extrabold text-xs sm:text-sm text-neutral-900">{mod.title}</h4>
@@ -1074,7 +1074,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                     </h3>
                     <div className="flex flex-wrap gap-2 pt-1">
                       {selectedCourse.careerRoles.map((role, idx) => (
-                        <span key={idx} className="bg-slate-100 text-neutral-900 border border-neutral-300 text-xs font-bold px-3 py-1.5 rounded-full">
+                        <span key={idx} className="bg-neutral-100 text-neutral-900 border border-neutral-300 text-xs font-bold px-3 py-1.5 rounded-full">
                           💼 {role}
                         </span>
                       ))}
@@ -1087,7 +1087,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                   <h3 className="text-xs font-black text-neutral-500 uppercase tracking-widest">
                     Admission Entry Requirements
                   </h3>
-                  <div className="p-3.5 bg-slate-100 rounded-xl border border-neutral-200 text-xs font-bold text-neutral-800">
+                  <div className="p-3.5 bg-neutral-100 rounded-xl border border-neutral-200 text-xs font-bold text-neutral-800">
                     📋 {selectedCourse.prerequisites || 'Valid National ID & basic literacy in English or Swahili.'}
                   </div>
                 </div>
@@ -1101,27 +1101,27 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                 <div className="bg-neutral-900 text-white p-5 sm:p-6 rounded-2xl shadow-xl space-y-4 border border-neutral-800 sticky top-20">
                   <div className="flex justify-between items-start border-b border-neutral-800 pb-3">
                     <div>
-                      <span className="text-[9px] font-black uppercase tracking-widest text-amber-400 block font-mono">
+                      <span className="text-3xs font-black uppercase tracking-widest text-amber-400 block font-mono">
                         DIRECT ADMISSIONS PORTAL
                       </span>
                       <h3 className="text-sm sm:text-base font-black text-white uppercase mt-0.5">
                         Apply for Next Intake
                       </h3>
                     </div>
-                    <span className="bg-emerald-400 text-black text-[9px] font-mono font-bold px-2.5 py-1 rounded-md uppercase">
+                    <span className="bg-brand-400 text-black text-3xs font-mono font-bold px-2.5 py-1 rounded-md uppercase">
                       Open 2026
                     </span>
                   </div>
 
                   {inquirySuccess ? (
-                    <div className="p-4 bg-emerald-100 border border-emerald-400 text-emerald-950 rounded-xl text-center space-y-2">
+                    <div className="p-4 bg-brand-100 border border-brand-400 text-brand-950 rounded-xl text-center space-y-2">
                       <span className="text-2xl">✅</span>
                       <p className="font-black text-xs sm:text-sm">{inquirySuccess}</p>
                     </div>
                   ) : (
                     <form onSubmit={submitEnrollmentForm} className="space-y-3 text-xs">
                       <div>
-                        <label className="text-[9px] font-bold text-neutral-400 uppercase block mb-1">Full Applicant Name</label>
+                        <label className="text-3xs font-bold text-neutral-400 uppercase block mb-1">Full Applicant Name</label>
                         <input
                           type="text"
                           required
@@ -1133,7 +1133,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                       </div>
 
                       <div>
-                        <label className="text-[9px] font-bold text-neutral-400 uppercase block mb-1">Phone Number (Calls / M-Pesa)</label>
+                        <label className="text-3xs font-bold text-neutral-400 uppercase block mb-1">Phone Number (Calls / M-Pesa)</label>
                         <input
                           type="tel"
                           required
@@ -1145,7 +1145,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                       </div>
 
                       <div>
-                        <label className="text-[9px] font-bold text-neutral-400 uppercase block mb-1">National ID / Passport #</label>
+                        <label className="text-3xs font-bold text-neutral-400 uppercase block mb-1">National ID / Passport #</label>
                         <input
                           type="text"
                           required
@@ -1157,7 +1157,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                       </div>
 
                       <div>
-                        <label className="text-[9px] font-bold text-neutral-400 uppercase block mb-1">Preferred Intake Date</label>
+                        <label className="text-3xs font-bold text-neutral-400 uppercase block mb-1">Preferred Intake Date</label>
                         <select
                           value={applicantForm.intake}
                           onChange={e => setApplicantForm({ ...applicantForm, intake: e.target.value })}
@@ -1214,13 +1214,13 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
               <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div className="space-y-3 max-w-2xl">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="bg-amber-400 text-black font-black text-[9px] px-2.5 py-0.5 rounded-md uppercase tracking-widest">
+                    <span className="bg-amber-400 text-black font-black text-3xs px-2.5 py-0.5 rounded-md uppercase tracking-widest">
                       ACCREDITED ORGANIZATIONAL PROFILE
                     </span>
                     <span className="text-xs font-mono text-neutral-400 uppercase tracking-widest">
                       ID: #{profile.id.toUpperCase()}-KENYA
                     </span>
-                    <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[9px] font-bold px-2 py-0.5 rounded-md">
+                    <span className="bg-brand-500/20 text-brand-300 border border-brand-500/40 text-3xs font-bold px-2 py-0.5 rounded-md">
                       ✓ {profile.accreditationStatus}
                     </span>
                   </div>
@@ -1239,7 +1239,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                   <div className="flex items-center gap-2.5">
                     <span className="text-lg">📍</span>
                     <div>
-                      <span className="text-[9px] font-mono text-neutral-400 uppercase block">Main Campus / HQ</span>
+                      <span className="text-3xs font-mono text-neutral-400 uppercase block">Main Campus / HQ</span>
                       <span className="text-xs font-bold text-white">{profile.location}</span>
                     </div>
                   </div>
@@ -1247,7 +1247,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                   <div className="flex items-center gap-2.5 pt-2 border-t border-neutral-800">
                     <span className="text-lg">🏛️</span>
                     <div>
-                      <span className="text-[9px] font-mono text-neutral-400 uppercase block">Established</span>
+                      <span className="text-3xs font-mono text-neutral-400 uppercase block">Established</span>
                       <span className="text-xs font-bold text-amber-400">Year {profile.established}</span>
                     </div>
                   </div>
@@ -1255,8 +1255,8 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                   <div className="flex items-center gap-2.5 pt-2 border-t border-neutral-800">
                     <span className="text-lg">🎓</span>
                     <div>
-                      <span className="text-[9px] font-mono text-neutral-400 uppercase block">Verified Graduates</span>
-                      <span className="text-xs font-bold text-emerald-400">{(profile.verifiedGraduatesCount || 0).toLocaleString()}+ Members</span>
+                      <span className="text-3xs font-mono text-neutral-400 uppercase block">Verified Graduates</span>
+                      <span className="text-xs font-bold text-brand-400">{(profile.verifiedGraduatesCount || 0).toLocaleString()}+ Members</span>
                     </div>
                   </div>
                 </div>
@@ -1315,7 +1315,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                       placeholder="Search courses or skills..."
                       value={courseSearch}
                       onChange={e => setCourseSearch(e.target.value)}
-                      className="w-full bg-slate-50 border border-neutral-300 text-neutral-900 px-3.5 py-2 rounded-xl text-xs focus:outline-none focus:border-black font-medium"
+                      className="w-full bg-neutral-50 border border-neutral-300 text-neutral-900 px-3.5 py-2 rounded-xl text-xs focus:outline-none focus:border-black font-medium"
                     />
                     {courseSearch && (
                       <button
@@ -1351,16 +1351,16 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                             <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/20 to-transparent" />
 
                             <div className="absolute top-3 left-3 right-3 flex justify-between items-start gap-2">
-                              <span className="bg-amber-400 text-black font-black text-[9px] px-2.5 py-1 rounded-md uppercase tracking-wider shadow-sm">
+                              <span className="bg-amber-400 text-black font-black text-3xs px-2.5 py-1 rounded-md uppercase tracking-wider shadow-sm">
                                 🔥 {course.demandTag}
                               </span>
-                              <span className="bg-black/80 backdrop-blur-xs text-white border border-neutral-700 text-[9px] font-mono font-bold px-2.5 py-1 rounded-md">
+                              <span className="bg-black/80 backdrop-blur-xs text-white border border-neutral-700 text-3xs font-mono font-bold px-2.5 py-1 rounded-md">
                                 ★ {course.rating.toFixed(1)}
                               </span>
                             </div>
 
                             <div className="absolute bottom-3 left-3 right-3">
-                              <span className="text-[10px] font-mono text-emerald-400 font-bold block mb-0.5">
+                              <span className="text-2xs font-mono text-brand-400 font-bold block mb-0.5">
                                 Market Demand: {course.demandPercentage}% Rating
                               </span>
                               <h3 className="text-base font-black text-white leading-tight uppercase group-hover:text-amber-300 transition-colors">
@@ -1375,7 +1375,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                               {course.description}
                             </p>
 
-                            <div className="grid grid-cols-3 gap-2 bg-slate-50 p-2.5 rounded-xl border border-neutral-200 text-[10px]">
+                            <div className="grid grid-cols-3 gap-2 bg-neutral-50 p-2.5 rounded-xl border border-neutral-200 text-2xs">
                               <div>
                                 <span className="text-neutral-400 font-bold block uppercase font-mono">Duration</span>
                                 <span className="font-extrabold text-neutral-900">{course.duration || '1 - 2 Wks'}</span>
@@ -1419,10 +1419,10 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                   {profile.publicOffers.map((offer, idx) => (
                     <div key={idx} className="bg-white p-6 rounded-2xl border border-neutral-200 space-y-3 shadow-xs hover:border-black transition-all">
                       <div className="flex justify-between items-start">
-                        <span className="bg-black text-white text-[9px] font-mono font-black px-2.5 py-1 rounded-md uppercase">
+                        <span className="bg-black text-white text-3xs font-mono font-black px-2.5 py-1 rounded-md uppercase">
                           {offer.tag}
                         </span>
-                        <span className="text-emerald-600 font-black text-xs">✓ Active Portal</span>
+                        <span className="text-brand-600 font-black text-xs">✓ Active Portal</span>
                       </div>
 
                       <h3 className="text-base font-black text-neutral-900 uppercase">{offer.title}</h3>
@@ -1430,7 +1430,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
 
                       <button
                         onClick={() => alert(`Launching ${offer.title} verification desk...`)}
-                        className="w-full py-2.5 bg-slate-100 hover:bg-neutral-900 hover:text-white text-neutral-900 font-bold text-xs uppercase rounded-xl transition-all cursor-pointer text-center"
+                        className="w-full py-2.5 bg-neutral-100 hover:bg-neutral-900 hover:text-white text-neutral-900 font-bold text-xs uppercase rounded-xl transition-all cursor-pointer text-center"
                       >
                         Access Portal / Verify Now →
                       </button>
@@ -1455,7 +1455,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                     <h3 className="text-xs font-black text-neutral-500 uppercase tracking-widest">
                       Quality Standards & Regulatory Compliance
                     </h3>
-                    <div className="p-4 bg-slate-50 rounded-xl border border-neutral-200 text-xs font-medium text-neutral-800 space-y-2">
+                    <div className="p-4 bg-neutral-50 rounded-xl border border-neutral-200 text-xs font-medium text-neutral-800 space-y-2">
                       <p>✓ All certifications issued by {profile.shortName} comply with national TVET, NTSA, EPRA, and ministry frameworks in Kenya.</p>
                       <p>✓ Employers and digital transport platforms can verify badge credentials instantly using the worker's license number.</p>
                     </div>
@@ -1470,28 +1470,28 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
 
                   <div className="space-y-3 text-xs">
                     <div>
-                      <span className="text-[9px] font-mono text-neutral-400 uppercase block">Phone / Helpline</span>
+                      <span className="text-3xs font-mono text-neutral-400 uppercase block">Phone / Helpline</span>
                       <a href={`tel:${profile.contactPhone}`} className="font-extrabold text-white text-sm hover:text-amber-400">
                         {profile.contactPhone}
                       </a>
                     </div>
 
                     <div>
-                      <span className="text-[9px] font-mono text-neutral-400 uppercase block">Email Address</span>
+                      <span className="text-3xs font-mono text-neutral-400 uppercase block">Email Address</span>
                       <a href={`mailto:${profile.contactEmail}`} className="font-extrabold text-white text-sm hover:text-amber-400">
                         {profile.contactEmail}
                       </a>
                     </div>
 
                     <div>
-                      <span className="text-[9px] font-mono text-neutral-400 uppercase block">Official Website</span>
+                      <span className="text-3xs font-mono text-neutral-400 uppercase block">Official Website</span>
                       <a href={`https://${profile.website}`} target="_blank" rel="noopener noreferrer" className="font-extrabold text-amber-400 text-sm hover:underline">
                         {profile.website}
                       </a>
                     </div>
 
                     <div>
-                      <span className="text-[9px] font-mono text-neutral-400 uppercase block">Physical Location</span>
+                      <span className="text-3xs font-mono text-neutral-400 uppercase block">Physical Location</span>
                       <span className="font-bold text-neutral-200">{profile.location}</span>
                     </div>
                   </div>

@@ -155,7 +155,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
                 />
                 <span 
                   className={`absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full border-2 border-black ${
-                    isOnline ? 'bg-emerald-400' : 'bg-neutral-500'
+                    isOnline ? 'bg-brand-400' : 'bg-neutral-500'
                   }`}
                   title={isOnline ? 'Live' : 'Offline'}
                 />
@@ -164,7 +164,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
                 <h2 className="font-semibold text-xs text-white truncate group-hover:text-neutral-300 transition-colors">
                   {currentUser.name}
                 </h2>
-                <p className="text-[10px] text-neutral-400 font-normal truncate">
+                <p className="text-2xs text-neutral-400 font-normal truncate">
                   {currentUser.service || currentUser.phone || 'Provider'}
                 </p>
               </div>
@@ -180,18 +180,18 @@ const SideMenu: React.FC<SideMenuProps> = ({
           </div>
 
           {/* Status & Toggle Pill */}
-          <div className="flex items-center justify-between text-[10.5px] pt-2 border-t border-neutral-800/80 w-full">
+          <div className="flex items-center justify-between text-2xs pt-2 border-t border-neutral-800/80 w-full">
             <span className="text-neutral-300 font-normal flex items-center gap-1.5 truncate pr-2">
-              <span className={`w-1.5 h-1.5 rounded-full ${isOnline ? 'bg-emerald-400 animate-pulse' : 'bg-neutral-500'}`} />
+              <span className={`w-1.5 h-1.5 rounded-full ${isOnline ? 'bg-brand-400 animate-pulse' : 'bg-neutral-500'}`} />
               <span className="truncate">{isOnline ? (currentUser.location || 'Ruaka, Kiambu') : 'Offline'}</span>
             </span>
             <button
               type="button"
               onClick={handleToggleAvailability}
-              className={`text-[10px] font-bold px-2.5 py-1 rounded-full transition-all cursor-pointer shrink-0 ${
+              className={`text-2xs font-bold px-2.5 py-1 rounded-full transition-all cursor-pointer shrink-0 ${
                 isOnline 
                   ? 'bg-neutral-800 text-neutral-300 hover:bg-neutral-700 hover:text-white border border-neutral-700' 
-                  : 'bg-emerald-500 text-black hover:bg-emerald-400 shadow-xs'
+                  : 'bg-brand-500 text-black hover:bg-brand-400 shadow-xs'
               }`}
             >
               {isOnline ? 'Go offline' : 'Go live!'}
@@ -247,7 +247,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
               </span>
               <span className="text-xs font-semibold leading-none">Bookings</span>
             </div>
-            <span className="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[9.5px] font-semibold px-2 py-0.5 rounded-full">
+            <span className="bg-brand-50 text-brand-700 border border-brand-200 text-3xs font-semibold px-2 py-0.5 rounded-full">
               Calendar & M-Pesa
             </span>
           </button>
@@ -267,7 +267,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
               </span>
               <span className="text-xs font-semibold leading-none">Assets</span>
             </div>
-            <span className="bg-neutral-100 text-neutral-600 border border-neutral-200 text-[9.5px] font-semibold px-2 py-0.5 rounded-full">
+            <span className="bg-neutral-100 text-neutral-600 border border-neutral-200 text-3xs font-semibold px-2 py-0.5 rounded-full">
               Bikes, vans & tools
             </span>
           </button>
@@ -288,7 +288,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
                 </span>
                 <div>
                   <span className="text-xs font-semibold block leading-none">Complete Skill Profile</span>
-                  <span className="text-[9.5px] text-neutral-500 font-normal">Setup rates & details</span>
+                  <span className="text-3xs text-neutral-500 font-normal">Setup rates & details</span>
                 </div>
               </div>
               <span className="w-1.5 h-1.5 rounded-full bg-black animate-ping" />
@@ -300,7 +300,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
             <>
               <div className="my-2 border-t border-neutral-100" />
               <div className="px-3 pt-1 pb-0.5">
-                <span className="text-[9.5px] font-bold uppercase tracking-wider text-neutral-400">
+                <span className="text-3xs font-bold uppercase tracking-wider text-neutral-400">
                   Management
                 </span>
               </div>

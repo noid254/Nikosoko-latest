@@ -70,8 +70,8 @@ const VisitorsHub: React.FC<VisitorsHubProps> = ({ isAuthenticated, onSignIn, on
   const activeTab: TabKey | '' = tabs.some((t) => t.key === tab) ? tab : tabs[0]?.key ?? '';
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="bg-brand-navy text-white px-4 py-4 flex items-center">
+    <div className="min-h-screen bg-neutral-50">
+      <div className="bg-ink text-white px-4 py-4 flex items-center">
         <button onClick={onBack} className="mr-3 text-xl" aria-label="Back">&larr;</button>
         <h1 className="text-lg font-bold">Visitors</h1>
       </div>
@@ -79,8 +79,8 @@ const VisitorsHub: React.FC<VisitorsHubProps> = ({ isAuthenticated, onSignIn, on
       <div className="max-w-md mx-auto p-4 space-y-4">
         {!isAuthenticated && (
           <div className="bg-white rounded-xl shadow p-6 text-center">
-            <p className="text-gray-700 mb-4">Sign in to invite visitors, run the gate, or manage your premise.</p>
-            <button onClick={onSignIn} className="w-full bg-brand-gold text-brand-navy font-bold py-2 px-4 rounded-lg active-scale">
+            <p className="text-neutral-700 mb-4">Sign in to invite visitors, run the gate, or manage your premise.</p>
+            <button onClick={onSignIn} className="w-full bg-brand text-ink font-bold py-2 px-4 rounded-lg active-scale">
               Sign in
             </button>
           </div>
@@ -88,7 +88,7 @@ const VisitorsHub: React.FC<VisitorsHubProps> = ({ isAuthenticated, onSignIn, on
 
         {isAuthenticated && account && !isLoading && <MyDetails account={account} onSaved={(a) => setAccount(a)} />}
 
-        {isAuthenticated && isLoading && <p className="text-center text-gray-500">Loading…</p>}
+        {isAuthenticated && isLoading && <p className="text-center text-neutral-500">Loading…</p>}
         {isAuthenticated && loadError && <p className="text-center text-red-500">{loadError}</p>}
 
         {isAuthenticated && !isLoading && !loadError && registering && (
@@ -103,12 +103,12 @@ const VisitorsHub: React.FC<VisitorsHubProps> = ({ isAuthenticated, onSignIn, on
         )}
 
         {isAuthenticated && !isLoading && !loadError && !registering && memberships.length === 0 && (
-          <div className="bg-white rounded-xl shadow p-6 text-center text-gray-700 space-y-4">
+          <div className="bg-white rounded-xl shadow p-6 text-center text-neutral-700 space-y-4">
             <p>This account is not on a premise yet.</p>
-            <button onClick={() => setRegistering(true)} data-testid="register-premise" className="w-full bg-brand-gold text-brand-navy font-bold py-3 px-4 rounded-lg active-scale">
+            <button onClick={() => setRegistering(true)} data-testid="register-premise" className="w-full bg-brand text-ink font-bold py-3 px-4 rounded-lg active-scale">
               Register a premise
             </button>
-            <p className="text-xs text-gray-500">Or ask the owner or manager of your building to add your phone number.</p>
+            <p className="text-xs text-neutral-500">Or ask the owner or manager of your building to add your phone number.</p>
           </div>
         )}
 
@@ -116,7 +116,7 @@ const VisitorsHub: React.FC<VisitorsHubProps> = ({ isAuthenticated, onSignIn, on
           <>
             {memberships.length > 1 ? (
               <div>
-                <label htmlFor="premise" className="block text-sm font-medium text-gray-700">Premise</label>
+                <label htmlFor="premise" className="block text-sm font-medium text-neutral-700">Premise</label>
                 <select id="premise" value={slug} onChange={(e) => setSlug(e.target.value)} className={fieldClass}>
                   {memberships.map((m) => (
                     <option key={m.slug} value={m.slug}>{m.name}</option>
@@ -124,26 +124,26 @@ const VisitorsHub: React.FC<VisitorsHubProps> = ({ isAuthenticated, onSignIn, on
                 </select>
               </div>
             ) : (
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-neutral-600">
                 <span className="font-semibold">{premise.name}</span> · {premise.roles.map(roleLabel).join(', ')}
               </p>
             )}
 
             {tabs.length === 0 ? (
-              <div data-testid="no-actions" className="bg-white rounded-xl shadow p-6 text-center text-gray-700">
+              <div data-testid="no-actions" className="bg-white rounded-xl shadow p-6 text-center text-neutral-700">
                 {premise.gate_pass_enabled
                   ? 'Your role on this premise has nothing to do here yet.'
                   : 'Gate pass is switched off for this premise. Ask the owner or manager to turn it on.'}
               </div>
             ) : (
-              <div className="flex bg-gray-200 rounded-lg p-1 overflow-x-auto no-scrollbar" role="tablist">
+              <div className="flex bg-neutral-200 rounded-lg p-1 overflow-x-auto no-scrollbar" role="tablist">
                 {tabs.map((t) => (
                   <button
                     key={t.key}
                     role="tab"
                     aria-selected={activeTab === t.key}
                     onClick={() => setTab(t.key)}
-                    className={`flex-1 whitespace-nowrap px-3 py-2 rounded-md text-sm font-semibold ${activeTab === t.key ? 'bg-white shadow text-brand-navy' : 'text-gray-600'}`}
+                    className={`flex-1 whitespace-nowrap px-3 py-2 rounded-md text-sm font-semibold ${activeTab === t.key ? 'bg-white shadow text-ink' : 'text-neutral-600'}`}
                   >
                     {t.label}
                   </button>

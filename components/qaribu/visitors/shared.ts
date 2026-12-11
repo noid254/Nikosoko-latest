@@ -25,7 +25,7 @@ export const isKenyanMobile = (nineDigits: string) => /^[17]\d{8}$/.test(nineDig
 export const PHONE_HELP = 'Enter a Kenyan mobile number: 9 digits starting with 7 or 1, for example 722123456.';
 
 export const fieldClass =
-  'mt-1 block w-full px-3 py-3 bg-gray-100 rounded-lg shadow-inner focus:outline-none focus:ring-2 focus:ring-brand-gold sm:text-sm';
+  'mt-1 block w-full px-3 py-3 bg-neutral-100 rounded-lg shadow-inner focus:outline-none focus:ring-2 focus:ring-brand sm:text-sm';
 
 export const primaryButton =
-  'w-full bg-brand-gold text-brand-navy font-bold py-3 px-4 rounded-lg disabled:bg-gray-400 active-scale';
+  'w-full bg-brand text-ink font-bold py-3 px-4 rounded-lg disabled:bg-neutral-400 active-scale';

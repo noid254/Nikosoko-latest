@@ -44,7 +44,7 @@ const HomeTiles: React.FC<{ onNavigate: (p: CurrentPage) => void }> = ({ onNavig
           className="rounded-xl bg-black text-white py-2.5 px-1 flex flex-col items-center gap-1.5 active:scale-[0.97] transition cursor-pointer"
         >
           <span className="text-[#22C27A]">{t.icon}</span>
-          <span className="text-[10px] font-bold leading-tight text-center">{t.label}</span>
+          <span className="text-2xs font-bold leading-tight text-center">{t.label}</span>
         </button>
       ))}
     </div>

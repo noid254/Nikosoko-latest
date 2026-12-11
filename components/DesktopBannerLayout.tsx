@@ -15,7 +15,7 @@ const LOGO_DARK = 'https://i.imgur.com/xHseJe9.jpeg'; // white wordmark on black
 
 // Palette: black and white, with one green reserved for things that matter (verification, codes).
 const GREEN = '#22C27A';
-const FONT = "'Geist', 'Inter', system-ui, sans-serif";
+const FONT = "'Figtree', system-ui, sans-serif";
 
 /** True once mounted and above the desktop breakpoint. Starts false so the first paint
  * matches the mobile app, then syncs to the real viewport. */
@@ -427,7 +427,7 @@ const DesktopBannerLayout: React.FC<DesktopBannerLayoutProps> = ({
   }
 
   return (
-    <div className="min-h-screen bg-slate-900 flex justify-center items-start overflow-y-auto">
+    <div className="min-h-screen bg-neutral-900 flex justify-center items-start overflow-y-auto">
       <div className="w-full max-w-md min-h-screen bg-white shadow-2xl relative flex flex-col">
         {children}
       </div>
