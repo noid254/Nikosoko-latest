@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { Star, MapPin, Coins, BadgeCheck, Settings, Phone, Bookmark, Calendar, Camera, SquarePen, Trash2, ChevronLeft, ArrowLeft, FileText, Flag, X, Check, Pencil, Zap, Heart, Scale, Building2, Hourglass, ShoppingBag, Rocket, Target } from 'lucide-react';
 import type { ServiceProvider, Document, CurrentPage, Coordinates } from '../types';
 import { normalizeSkills, withProfessionTitles } from '../utils/skills';
 import { uploadImageToStorage } from '../services/firebase';
@@ -42,19 +43,19 @@ interface ProfileViewProps {
   onResolveDispute?: (saccoId: string, disputeId: string, action: 'resolve' | 'dismiss') => void;
 }
 
-const StarIcon = ({ className = "w-5 h-5" }) => <svg className={className} fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>;
-const LocationIcon = ({ className = "w-5 h-5" }) => <svg className={className} fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd"></path></svg>;
-const RateIcon = ({ className = "w-5 h-5" }) => <svg className={className} fill="currentColor" viewBox="0 0 20 20"><path d="M8.433 7.418c.155-.103.346-.196.567-.267v1.698a2.5 2.5 0 004 0V7.151c.22.071.412.164.567.267l1.11-1.11a.5.5 0 00-1.11-1.11l-1.11 1.11a2.5 2.5 0 00-3.476 0l-1.11-1.11a.5.5 0 00-1.11 1.11l1.11 1.11zM11 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"></path></svg>;
-const VerifiedIcon = ({ className = "w-5 h-5", onClick }: any) => <svg onClick={onClick} className={`${className} ${onClick ? 'cursor-pointer' : ''}`} fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"></path></svg>;
-const SettingsIcon = ({ onClick }: any) => <svg onClick={onClick} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-neutral-600 cursor-pointer"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.09a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l-.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.72v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>;
+const StarIcon = ({ className = "w-5 h-5" }) => <Star className={`${className} fill-current`} aria-hidden="true" />;
+const LocationIcon = ({ className = "w-5 h-5" }) => <MapPin className={className} aria-hidden="true" />;
+const RateIcon = ({ className = "w-5 h-5" }) => <Coins className={className} aria-hidden="true" />;
+const VerifiedIcon = ({ className = "w-5 h-5", onClick }: any) => <BadgeCheck onClick={onClick} className={`${className} ${onClick ? 'cursor-pointer' : ''}`} aria-hidden={onClick ? undefined : true} />;
+const SettingsIcon = ({ onClick }: any) => <Settings onClick={onClick} className="w-6 h-6 text-neutral-600 cursor-pointer" aria-hidden="true" />;
 
-const CallIcon = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>;
+const CallIcon = () => <Phone className="h-4 w-4" aria-hidden="true" />;
 const WhatsAppIcon = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.894 11.892-1.99 0-3.903-.52-5.586-1.456l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 4.315 1.731 6.086l.474 1.039-1.04 3.833 3.855-1.017z" /></svg>;
-const BookmarkIcon = ({ filled }: { filled: boolean }) => <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill={filled ? "currentColor" : "none"} viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>;
-const CalendarIcon = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>;
-const CameraIcon = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /><path strokeLinecap="round" strokeLinejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" /></svg>;
-const EditIcon = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>;
-const TrashIcon = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>;
+const BookmarkIcon = ({ filled }: { filled: boolean }) => <Bookmark className={`h-4 w-4 ${filled ? 'fill-current' : ''}`} aria-hidden="true" />;
+const CalendarIcon = () => <Calendar className="h-4 w-4" aria-hidden="true" />;
+const CameraIcon = () => <Camera className="h-6 w-6" aria-hidden="true" />;
+const EditIcon = () => <SquarePen className="h-3.5 w-3.5" aria-hidden="true" />;
+const TrashIcon = () => <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />;
 
 const rateSuffix: Record<ServiceProvider['rateType'], string> = {
     'per hour': 'hr', 'per day': 'day', 'per task': 'task', 'per month': 'mo', 'per piece work': 'item', 'per km': 'km', 'per sqm': 'm²', 'per cbm': 'm³', 'per appearance': 'show'
@@ -374,12 +375,12 @@ const ProfileView: React.FC<ProfileViewProps> = ({
         whatsapp: { label: 'WhatsApp', icon: <WhatsAppIcon />, action: handleWhatsApp },
         location: {
             label: 'Location',
-            icon: <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>,
+            icon: <MapPin className="h-3.5 w-3.5" aria-hidden="true" />,
             action: () => alert(`Location: ${profileData.location}`)
         },
         document: {
             label: 'Doc',
-            icon: <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>,
+            icon: <FileText className="h-3.5 w-3.5" aria-hidden="true" />,
             action: () => {
                 if (allDocuments && allDocuments.length > 0 && onViewDocument) {
                     onViewDocument(allDocuments[0]);
@@ -410,10 +411,10 @@ const ProfileView: React.FC<ProfileViewProps> = ({
             {/* Flag / Report Modal */}
             {showFlagModal && (
                 <div className="fixed inset-0 bg-black/85 z-[120] flex items-center justify-center p-4 backdrop-blur-sm animate-fade-in">
-                    <div className="bg-white w-full max-w-sm rounded-2xl p-6 shadow-2xl space-y-4 border border-neutral-100">
+                    <div className="bg-white w-full max-w-sm rounded-2xl p-6 shadow-raised space-y-4 border border-neutral-100">
                         <div className="text-center">
                             <h2 className="text-lg font-black text-red-600 uppercase tracking-tight flex items-center justify-center gap-2">
-                                <span>🚩</span> Flag Profile
+                                <Flag className="w-5 h-5" aria-hidden="true" /> Flag Profile
                             </h2>
                             <p className="text-2xs text-neutral-400 mt-1 font-bold uppercase tracking-widest">
                                 Report inappropriate profile or inaccurate info
@@ -476,7 +477,7 @@ const ProfileView: React.FC<ProfileViewProps> = ({
             {/* Batch Update Modal (Camera Only) */}
             {showBatchModal && (
                 <div className="fixed inset-0 bg-black/85 z-[120] flex items-center justify-center p-4">
-                    <div className="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl space-y-4">
+                    <div className="bg-white w-full max-w-sm rounded-2xl p-6 shadow-raised space-y-4">
                         <div className="text-center">
                             <h2 className="text-lg font-black text-ink uppercase tracking-tight">Update Works</h2>
                             <p className="text-2xs text-neutral-400 mt-1 font-bold uppercase tracking-widest">Camera Capture Only</p>
@@ -487,14 +488,14 @@ const ProfileView: React.FC<ProfileViewProps> = ({
                                 {batchImages.map((img, i) => (
                                     <div key={i} className="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 border border-neutral-100 relative">
                                         <img src={img} className="w-full h-full object-cover" alt="" />
-                                        <button onClick={() => setBatchImages(prev => prev.filter((_, idx) => idx !== i))} className="absolute top-1 right-1 bg-black/50 text-white rounded-full w-4 h-4 flex items-center justify-center text-2xs">&times;</button>
+                                        <button onClick={() => setBatchImages(prev => prev.filter((_, idx) => idx !== i))} className="absolute top-1 right-1 bg-black/50 text-white rounded-full w-4 h-4 flex items-center justify-center text-2xs" aria-label="Remove photo"><X className="w-3 h-3" aria-hidden="true" /></button>
                                     </div>
                                 ))}
                                 <button 
                                     onClick={() => cameraInputRef.current?.click()}
                                     className="w-16 h-16 bg-neutral-50 rounded-xl border-2 border-dashed border-neutral-200 flex flex-col items-center justify-center text-neutral-400 hover:bg-white transition-all flex-shrink-0"
                                 >
-                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /></svg>
+                                    <Camera className="h-5 w-5" aria-hidden="true" />
                                     <span className="text-3xs font-black uppercase mt-1">Capture</span>
                                 </button>
                                 <input ref={cameraInputRef} type="file" accept="image/*" capture="environment" multiple className="hidden" onChange={handleBatchCameraCapture} />
@@ -544,7 +545,7 @@ const ProfileView: React.FC<ProfileViewProps> = ({
                         className="flex items-center gap-1.5 text-xs font-black text-neutral-900 bg-neutral-100 hover:bg-black hover:text-white px-3 py-1.5 rounded-xl transition-all active:scale-95 cursor-pointer shadow-2xs"
                         title="Back to Service Listings"
                     >
-                        <span className="text-sm font-bold">←</span>
+                        <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                         <span>Back to Services</span>
                     </button>
                     <div className="flex items-center gap-1.5">
@@ -553,7 +554,7 @@ const ProfileView: React.FC<ProfileViewProps> = ({
                             className="text-2xs font-bold text-neutral-600 hover:text-black bg-neutral-100 hover:bg-neutral-200 border border-neutral-200 px-2.5 py-1.5 rounded-xl transition-all cursor-pointer active:scale-95"
                             title="Close View"
                         >
-                            Close ✕
+                            <span className="inline-flex items-center gap-1">Close <X className="w-3.5 h-3.5" aria-hidden="true" /></span>
                         </button>
                     </div>
                 </div>
@@ -596,7 +597,7 @@ const ProfileView: React.FC<ProfileViewProps> = ({
                                     className="font-black px-2.5 py-1.5 rounded-full shadow-md transition-all flex items-center gap-1 text-2xs uppercase tracking-wider bg-red-600/90 text-white hover:bg-red-700 border border-red-500 backdrop-blur-md active:scale-95 cursor-pointer"
                                     title="Flag or Report Profile"
                                 >
-                                    <span>🚩</span>
+                                    <Flag className="w-3.5 h-3.5" aria-hidden="true" />
                                 </button>
                             </div>
                         )}
@@ -614,7 +615,7 @@ const ProfileView: React.FC<ProfileViewProps> = ({
                                 </button>
                                 <button onClick={() => setShowMenu(p => !p)} className="bg-white/90 rounded-full p-2 text-black hover:bg-white shadow-md"><SettingsIcon /></button>
                                 {showMenu && (
-                                    <div className="absolute right-0 top-11 mt-1 w-40 bg-white rounded-xl shadow-xl z-[60] border border-neutral-100 overflow-hidden">
+                                    <div className="absolute right-0 top-11 mt-1 w-40 bg-white rounded-xl shadow-raised z-[60] border border-neutral-100 overflow-hidden">
                                         <button onClick={onLogout} className="block px-4 py-3 text-xs text-red-600 w-full text-left font-black uppercase tracking-wider hover:bg-red-50">Logout</button>
                                     </div>
                                 )}
@@ -662,7 +663,7 @@ const ProfileView: React.FC<ProfileViewProps> = ({
                             <div>
                                 <label className="flex items-center justify-between text-3xs font-black text-neutral-500 uppercase tracking-widest mb-1">
                                     <span>Your Name / Display Title</span>
-                                    <span className="text-neutral-400">✏️</span>
+                                    <Pencil className="w-3.5 h-3.5 text-neutral-400" aria-hidden="true" />
                                 </label>
                                 <input 
                                     value={editName} 
@@ -674,7 +675,7 @@ const ProfileView: React.FC<ProfileViewProps> = ({
                             <div>
                                 <label className="flex items-center justify-between text-3xs font-black text-neutral-500 uppercase tracking-widest mb-1">
                                     <span>Service Title / Profession</span>
-                                    <span className="text-neutral-400">✏️</span>
+                                    <Pencil className="w-3.5 h-3.5 text-neutral-400" aria-hidden="true" />
                                 </label>
                                 <input 
                                     value={editService} 
@@ -731,7 +732,7 @@ const ProfileView: React.FC<ProfileViewProps> = ({
                                             </div>
                                         ) : profileData.isVerified ? (
                                             <span className="bg-brand-600 text-white text-3xs font-bold px-2.5 py-0.5 uppercase tracking-wider flex items-center gap-1 border border-brand-500 shadow-2xs">
-                                                <span>✓</span>
+                                                <Check className="w-3.5 h-3.5" strokeWidth={2.5} aria-hidden="true" />
                                                 <span>VERIFIED</span>
                                             </span>
                                         ) : profileData.saccoMember?.status === 'Pending' ? (
@@ -769,7 +770,7 @@ const ProfileView: React.FC<ProfileViewProps> = ({
                                         className="w-full bg-black text-white p-3 rounded-2xl flex items-center justify-between shadow-md hover:bg-neutral-900 transition-all active:scale-95"
                                     >
                                         <div className="flex items-center gap-2.5 text-left">
-                                            <span className="text-xl p-1 bg-white/20 rounded-xl">⚡</span>
+                                            <span className="p-1.5 bg-white/20 rounded-xl"><Zap className="w-5 h-5" aria-hidden="true" /></span>
                                             <div>
                                                 <span className="text-xs font-black uppercase tracking-wider block leading-tight">$kill Dashboard</span>
                                                 <span className="text-3xs text-neutral-300 font-semibold block">Manage certifications, daily rates & PDPs</span>
@@ -785,7 +786,7 @@ const ProfileView: React.FC<ProfileViewProps> = ({
 
                 {/* Quick stats / Rating Row */}
                 <div className="mt-3 flex justify-around items-center text-neutral-600 border-t border-b border-neutral-100 py-2 bg-white shadow-xs">
-                    <div className="text-center"><div className="flex items-center justify-center gap-0.5"><StarIcon className="w-3.5 h-3.5 text-yellow-500" /><span className="font-bold text-xs text-ink">{(profileData.reviewsCount || 0) > 0 ? Number(profileData.rating).toFixed(1) : 'New'}</span></div><p className="text-3xs uppercase font-black text-neutral-400 mt-0.5">Rating</p></div>
+                    <div className="text-center"><div className="flex items-center justify-center gap-0.5"><StarIcon className="w-3.5 h-3.5 text-amber-500" /><span className="font-bold text-xs text-ink">{(profileData.reviewsCount || 0) > 0 ? Number(profileData.rating).toFixed(1) : 'New'}</span></div><p className="text-3xs uppercase font-black text-neutral-400 mt-0.5">Rating</p></div>
                     <div className="text-center"><div className="flex items-center justify-center gap-0.5"><LocationIcon className="w-3.5 h-3.5 text-red-500" /><span className="font-bold text-xs text-ink">{typeof profileData.distanceKm === 'number' ? `${profileData.distanceKm.toFixed(1)}km` : 'N/A'}</span></div><p className="text-3xs uppercase font-black text-neutral-400 mt-0.5">Dist.</p></div>
                     <div className="text-center"><div className="flex items-center justify-center gap-0.5"><RateIcon className="w-3.5 h-3.5 text-brand-500" /><span className="font-bold text-xs text-ink">{profileData.currency}{profileData.hourlyRate}/{rateSuffix[profileData.rateType]}</span></div><p className="text-3xs uppercase font-black text-neutral-400 mt-0.5">Rate</p></div>
                 </div>
@@ -797,7 +798,7 @@ const ProfileView: React.FC<ProfileViewProps> = ({
                     return (
                         <div className="mx-4 mt-3 bg-blue-50/90 border border-blue-200 rounded-2xl p-3 flex items-center justify-between gap-2 shadow-2xs">
                             <div className="flex items-center gap-2.5 text-left">
-                                <span className="text-xl p-1.5 bg-blue-600 text-white rounded-xl shadow-xs">💙</span>
+                                <span className="p-1.5 bg-blue-600 text-white rounded-xl shadow-xs"><Heart className="w-5 h-5" aria-hidden="true" /></span>
                                 <div>
                                     <span className="text-xs font-black text-blue-950 uppercase tracking-wider block leading-tight">Sacco Member (+0.3 Rating Boost)</span>
                                     <span className="text-3xs text-blue-800 font-semibold block mt-0.5">Confirmed member of {profileData.saccoMember?.saccoName || 'Registered Sacco'}. Rating disputes audited by Sacco.</span>
@@ -806,9 +807,9 @@ const ProfileView: React.FC<ProfileViewProps> = ({
                             {!isOwner && onDisputeRating && (
                                 <button
                                     onClick={() => setShowDisputeModal(true)}
-                                    className="bg-blue-600 hover:bg-blue-700 text-white font-black text-3xs uppercase px-3 py-2 rounded-xl shadow-sm transition-colors flex-shrink-0"
+                                    className="bg-blue-600 hover:bg-blue-700 text-white font-black text-3xs uppercase px-3 py-2 rounded-xl shadow-sm transition-colors flex-shrink-0 inline-flex items-center gap-1"
                                 >
-                                    ⚖️ Dispute Rating
+                                    <Scale className="w-3.5 h-3.5" aria-hidden="true" /> Dispute Rating
                                 </button>
                             )}
                         </div>
@@ -817,9 +818,9 @@ const ProfileView: React.FC<ProfileViewProps> = ({
 
                 {/* Sacco Organization Shortcut (Only for profile owner) */}
                 {isOwner && profileData.accountType === 'organization' && onNavigate && (
-                    <div className="mx-4 mt-4 p-4 bg-gradient-to-r from-blue-900 to-indigo-900 text-white rounded-3xl shadow-lg border border-blue-500/30 flex items-center justify-between gap-3">
+                    <div className="mx-4 mt-4 p-4 bg-gradient-to-r from-blue-900 to-blue-950 text-white rounded-3xl shadow-lg border border-blue-500/30 flex items-center justify-between gap-3">
                         <div className="flex items-center gap-3">
-                            <span className="text-2xl p-2 bg-white/10 rounded-2xl">🏢</span>
+                            <span className="p-2 bg-white/10 rounded-2xl"><Building2 className="w-6 h-6" aria-hidden="true" /></span>
                             <div>
                                 <h3 className="text-xs font-black uppercase tracking-wider text-blue-200">
                                     Sacco & Organization Portal
@@ -844,7 +845,7 @@ const ProfileView: React.FC<ProfileViewProps> = ({
                         <div className="bg-white p-3 rounded-2xl border border-neutral-200 shadow-xs space-y-2">
                             <label className="flex items-center justify-between text-3xs font-black text-neutral-500 uppercase tracking-widest">
                                 <span>Profile CTA Buttons (Select up to 3)</span>
-                                <span className="text-neutral-400">✏️</span>
+                                <Pencil className="w-3.5 h-3.5 text-neutral-400" aria-hidden="true" />
                             </label>
                             <div className="grid grid-cols-3 gap-1.5">
                                 {['call', 'book', 'chat', 'whatsapp', 'location', 'document'].map((btn) => {
@@ -1028,7 +1029,7 @@ const ProfileView: React.FC<ProfileViewProps> = ({
                                                             className="text-3xs font-black uppercase text-black bg-neutral-100 hover:bg-black hover:text-white px-1.5 py-0.5 rounded border border-neutral-300 transition-colors flex items-center gap-0.5 cursor-pointer"
                                                             title="Click to view certifying organization profile & offers"
                                                         >
-                                                            <span>🏢 {sk.issuingSchool || 'NITA'} ({sk.yearObtained || '2024'})</span>
+                                                            <Building2 className="w-3 h-3" aria-hidden="true" /><span>{sk.issuingSchool || 'NITA'} ({sk.yearObtained || '2024'})</span>
                                                             <span>&rarr;</span>
                                                         </button>
                                                         {sk.licenseNumber && (
@@ -1052,7 +1053,7 @@ const ProfileView: React.FC<ProfileViewProps> = ({
                                         
                                         <div className="flex items-center justify-between pt-1 text-2xs font-bold text-black border-t border-dashed border-neutral-100">
                                             <span className="text-neutral-500 group-hover:text-black transition-colors flex items-center gap-1">
-                                                <span>⚡ Tap for certification, scope & work samples &rarr;</span>
+                                                <Zap className="w-3.5 h-3.5" aria-hidden="true" /><span>Tap for certification, scope & work samples &rarr;</span>
                                             </span>
                                             {isOwner && (
                                                 <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
@@ -1119,11 +1120,11 @@ const ProfileView: React.FC<ProfileViewProps> = ({
                                                         </span>
                                                         {item.isVerified ? (
                                                             <span className="bg-brand-100 text-brand-800 text-3xs font-black px-1.5 py-0.5 rounded-md flex items-center gap-0.5">
-                                                                ✓ Verified
+                                                                <Check className="w-3 h-3" strokeWidth={2.5} aria-hidden="true" /> Verified
                                                             </span>
                                                         ) : (
-                                                            <span className="bg-amber-100 text-amber-800 text-3xs font-black px-1.5 py-0.5 rounded-md">
-                                                                ⏳ Pending Admin
+                                                            <span className="bg-amber-100 text-amber-800 text-3xs font-black px-1.5 py-0.5 rounded-md flex items-center gap-0.5">
+                                                                <Hourglass className="w-3 h-3" aria-hidden="true" /> Pending Admin
                                                             </span>
                                                         )}
                                                     </div>
@@ -1160,7 +1161,7 @@ const ProfileView: React.FC<ProfileViewProps> = ({
 
                                     {(catalogueItems || []).length === 0 && (
                                         <div className="col-span-full py-8 text-center bg-neutral-50 rounded-2xl border border-dashed border-neutral-200 p-4 space-y-2">
-                                            <span className="text-2xl">🛍️</span>
+                                            <ShoppingBag className="w-6 h-6 mx-auto text-neutral-400" aria-hidden="true" />
                                             <p className="text-xs font-bold text-neutral-700">No active service listings published</p>
                                             <p className="text-2xs text-neutral-500 max-w-xs mx-auto">
                                                 {isOwner 
@@ -1170,9 +1171,9 @@ const ProfileView: React.FC<ProfileViewProps> = ({
                                             {isOwner && (
                                                 <button
                                                     onClick={() => onNavigate && onNavigate('sellService')}
-                                                    className="mt-2 bg-ink text-white text-xs font-black px-4 py-2 rounded-xl uppercase tracking-wider hover:bg-black transition-colors"
+                                                    className="mt-2 bg-ink text-white text-xs font-black px-4 py-2 rounded-xl uppercase tracking-wider hover:bg-black transition-colors inline-flex items-center gap-1.5"
                                                 >
-                                                    🚀 List Service for Sale
+                                                    <Rocket className="w-4 h-4" aria-hidden="true" /> List Service for Sale
                                                 </button>
                                             )}
                                         </div>
@@ -1206,7 +1207,7 @@ const ProfileView: React.FC<ProfileViewProps> = ({
 
             {/* Floating Action Bar when Editing is Active */}
             {isEditing && (
-                <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm bg-black/95 text-white backdrop-blur-md px-4 py-3 rounded-full shadow-2xl border border-white/20 flex items-center justify-between gap-3 animate-fade-in">
+                <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm bg-black/95 text-white backdrop-blur-md px-4 py-3 rounded-full shadow-raised border border-white/20 flex items-center justify-between gap-3 animate-fade-in">
                     <div className="flex items-center gap-2">
                         <span className="w-2.5 h-2.5 rounded-full bg-brand-400 animate-pulse"></span>
                         <span className="text-2xs font-black uppercase tracking-wider text-neutral-200">Editing Mode</span>
@@ -1232,7 +1233,7 @@ const ProfileView: React.FC<ProfileViewProps> = ({
                             onClick={handleUpdateProfile}
                             className="px-4 py-1.5 bg-brand-500 hover:bg-brand-600 text-black text-2xs font-black uppercase tracking-wider rounded-full transition-all shadow-md active:scale-95 flex items-center gap-1 font-bold"
                         >
-                            <span>✓ Save All</span>
+                            <Check className="w-3.5 h-3.5" strokeWidth={2.5} aria-hidden="true" /><span>Save All</span>
                         </button>
                     </div>
                 </div>
@@ -1241,17 +1242,17 @@ const ProfileView: React.FC<ProfileViewProps> = ({
             {/* Sacco Rating Dispute Modal */}
             {showDisputeModal && (
                 <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 backdrop-blur-xs animate-fade-in">
-                    <div className="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-neutral-100">
+                    <div className="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-raised border border-neutral-100">
                         <div className="flex justify-between items-center border-b border-neutral-100 pb-3">
                             <div>
                                 <h3 className="text-base font-black text-neutral-900 uppercase tracking-tight flex items-center gap-2">
-                                    <span>⚖️</span> File Rating Dispute via Sacco
+                                    <Scale className="w-5 h-5" aria-hidden="true" /> File Rating Dispute via Sacco
                                 </h3>
                                 <p className="text-2xs text-neutral-500 font-bold">
                                     Submit audit request to {profileData.saccoMember?.saccoName || 'Registered Sacco'}
                                 </p>
                             </div>
-                            <button onClick={() => setShowDisputeModal(false)} className="text-neutral-400 hover:text-black font-bold text-xl">&times;</button>
+                            <button onClick={() => setShowDisputeModal(false)} className="text-neutral-400 hover:text-black font-bold text-xl" aria-label="Close"><X className="w-5 h-5" aria-hidden="true" /></button>
                         </div>
                         <div className="space-y-2">
                             <label className="text-2xs font-black uppercase text-neutral-600 tracking-wider block">
@@ -1294,15 +1295,15 @@ const ProfileView: React.FC<ProfileViewProps> = ({
             {/* Edit Service Listing Modal */}
             {editingCatalogueItem && (
                 <div className="fixed inset-0 bg-black/80 z-[120] flex items-center justify-center p-4 backdrop-blur-xs animate-fade-in">
-                    <div className="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-neutral-100 max-h-[90vh] overflow-y-auto">
+                    <div className="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-raised border border-neutral-100 max-h-[90vh] overflow-y-auto">
                         <div className="flex justify-between items-center border-b border-neutral-100 pb-3">
                             <div>
                                 <h3 className="text-base font-black text-neutral-900 uppercase tracking-tight flex items-center gap-2">
-                                    <span>✏️</span> Edit Service Listing
+                                    <Pencil className="w-5 h-5" aria-hidden="true" /> Edit Service Listing
                                 </h3>
                                 <p className="text-2xs text-neutral-500 font-bold">Update service details listed on Tukosoko marketplace</p>
                             </div>
-                            <button onClick={() => setEditingCatalogueItem(null)} className="text-neutral-400 hover:text-black font-bold text-xl">&times;</button>
+                            <button onClick={() => setEditingCatalogueItem(null)} className="text-neutral-400 hover:text-black font-bold text-xl" aria-label="Close"><X className="w-5 h-5" aria-hidden="true" /></button>
                         </div>
 
                         <div className="space-y-3">
@@ -1378,15 +1379,15 @@ const ProfileView: React.FC<ProfileViewProps> = ({
             {/* Edit / Add Skill Rate Card Modal */}
             {editingSkillItem && (
                 <div className="fixed inset-0 bg-black/80 z-[120] flex items-center justify-center p-4 backdrop-blur-xs animate-fade-in">
-                    <div className="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-neutral-100 max-h-[90vh] overflow-y-auto">
+                    <div className="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-raised border border-neutral-100 max-h-[90vh] overflow-y-auto">
                         <div className="flex justify-between items-center border-b border-neutral-100 pb-3">
                             <div>
                                 <h3 className="text-base font-black text-neutral-900 uppercase tracking-tight flex items-center gap-2">
-                                    <span>🎯</span> {editingSkillItem.isNew ? 'Add Skill Rate Card' : 'Edit Skill Rate Card'}
+                                    <Target className="w-5 h-5" aria-hidden="true" /> {editingSkillItem.isNew ? 'Add Skill Rate Card' : 'Edit Skill Rate Card'}
                                 </h3>
                                 <p className="text-2xs text-neutral-500 font-bold">Configure skill details and pricing visible on your profile</p>
                             </div>
-                            <button onClick={() => setEditingSkillItem(null)} className="text-neutral-400 hover:text-black font-bold text-xl">&times;</button>
+                            <button onClick={() => setEditingSkillItem(null)} className="text-neutral-400 hover:text-black font-bold text-xl" aria-label="Close"><X className="w-5 h-5" aria-hidden="true" /></button>
                         </div>
 
                         <div className="space-y-3">
@@ -1521,6 +1522,6 @@ const ProfileView: React.FC<ProfileViewProps> = ({
     );
 };
 
-const BackIcon = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" /></svg>;
+const BackIcon = () => <ChevronLeft className="h-6 w-6" aria-hidden="true" />;
 
 export default ProfileView;

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { X, Star, Bike, Building2 } from 'lucide-react';
 import { OrgDetailModal } from './OrgDetailModal';
 
 export interface SkillDetailItem {
@@ -76,7 +77,7 @@ export const SkillDetailModal: React.FC<SkillDetailModalProps> = ({
   return (
     <>
       <div className="fixed inset-0 z-[140] flex items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-xs animate-fade-in font-sans">
-        <div className="bg-white border border-black rounded-xl shadow-xl w-full max-w-sm flex flex-col max-h-[85vh] overflow-hidden">
+        <div className="bg-white border border-black rounded-2xl shadow-raised w-full max-w-sm flex flex-col max-h-[85vh] overflow-hidden">
           
           {/* Minimal Black Header */}
           <div className="bg-black text-white px-3.5 py-2.5 flex items-center justify-between shrink-0 border-b border-neutral-800">
@@ -90,8 +91,9 @@ export const SkillDetailModal: React.FC<SkillDetailModalProps> = ({
               onClick={onClose}
               className="text-neutral-400 hover:text-white font-mono text-sm font-bold p-1 cursor-pointer shrink-0"
               title="Close"
+              aria-label="Close"
             >
-              ✕
+              <X className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
 
@@ -123,7 +125,7 @@ export const SkillDetailModal: React.FC<SkillDetailModalProps> = ({
               <div className="p-2.5 bg-neutral-50 border border-black rounded-lg space-y-1.5">
                 <div className="flex justify-between items-center text-3xs font-black text-neutral-500 uppercase tracking-wider">
                   <span>Customer Service Rating</span>
-                  <span className="text-black font-mono font-bold">{reviewsCount > 0 ? `★ ${Number(rating).toFixed(1)} / 5.0` : 'No ratings yet'}</span>
+                  <span className="text-black font-mono font-bold inline-flex items-center gap-0.5">{reviewsCount > 0 ? <><Star className="w-3 h-3 text-amber-500 fill-current" aria-hidden="true" />{`${Number(rating).toFixed(1)} / 5.0`}</> : 'No ratings yet'}</span>
                 </div>
 
                 <div className="flex items-center justify-between">
@@ -137,7 +139,7 @@ export const SkillDetailModal: React.FC<SkillDetailModalProps> = ({
                 </div>
 
                 <div className="p-1.5 bg-white rounded border border-dashed border-neutral-300 text-3xs text-neutral-700 flex items-center justify-between font-bold">
-                  <span>🚴 Smooth Dispatch & Rental Service</span>
+                  <span className="inline-flex items-center gap-1"><Bike className="w-3.5 h-3.5" aria-hidden="true" />Smooth Dispatch & Rental Service</span>
                 </div>
               </div>
             ) : (
@@ -165,7 +167,7 @@ export const SkillDetailModal: React.FC<SkillDetailModalProps> = ({
                   className="w-full mt-1 py-1.5 px-2 bg-black text-white hover:bg-neutral-800 rounded font-bold text-3xs uppercase tracking-wider flex items-center justify-between transition-all cursor-pointer group active:scale-98"
                 >
                   <span className="flex items-center gap-1">
-                    <span>🏢</span>
+                    <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Read About {school.split(' ')[0]} & See Offers</span>
                   </span>
                   <span className="text-xs font-mono group-hover:translate-x-0.5 transition-transform">&rarr;</span>

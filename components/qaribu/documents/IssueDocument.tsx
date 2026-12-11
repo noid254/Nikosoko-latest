@@ -121,7 +121,7 @@ const IssueDocument: React.FC<IssueDocumentProps> = ({ kind, taxDefault, onIssue
 
   if (doc) {
     return (
-      <div data-testid="document-issued" className="bg-white rounded-xl shadow p-5 space-y-4">
+      <div data-testid="document-issued" className="bg-white rounded-2xl shadow-card p-5 space-y-4">
         <p className="bg-brand-50 text-brand-800 text-sm rounded-lg p-3 text-center">
           {isInvoice ? 'Invoice' : 'Quote'} {doc.number} for {formatKsh(isInvoice ? doc.balance_due : doc.amount)} is ready for {doc.customer_phone}.
           <span className="block text-xs text-brand-700 mt-1">ID {doc.uid}. It cannot be edited or deleted.</span>
@@ -144,9 +144,9 @@ const IssueDocument: React.FC<IssueDocumentProps> = ({ kind, taxDefault, onIssue
 
   return (
     <form onSubmit={submit} className="space-y-4">
-      {error && <p data-testid="document-error" className="text-red-500 text-sm text-center bg-white rounded-xl shadow p-3">{error}</p>}
+      {error && <p data-testid="document-error" className="text-red-500 text-sm text-center bg-white rounded-2xl shadow-card p-3">{error}</p>}
 
-      <div className="bg-white rounded-xl shadow p-4 space-y-3">
+      <div className="bg-white rounded-2xl shadow-card p-4 space-y-3">
         <p className="text-xs uppercase tracking-wide text-neutral-500">{isInvoice ? 'Bill to' : 'Prepared for'}</p>
         <div>
           <label htmlFor="dcName" className="block text-sm font-medium text-neutral-700">Customer’s name</label>
@@ -179,7 +179,7 @@ const IssueDocument: React.FC<IssueDocumentProps> = ({ kind, taxDefault, onIssue
 
       <LineEditor lines={lines} setLines={setLines} />
 
-      <div className="bg-white rounded-xl shadow p-4 space-y-3">
+      <div className="bg-white rounded-2xl shadow-card p-4 space-y-3">
         <p className="text-xs uppercase tracking-wide text-neutral-500">Adjustments</p>
         <div className="grid grid-cols-2 gap-3">
           <div>
@@ -214,7 +214,7 @@ const IssueDocument: React.FC<IssueDocumentProps> = ({ kind, taxDefault, onIssue
         </div>
       </div>
 
-      <div className="bg-white rounded-xl shadow p-4 space-y-1 text-sm">
+      <div className="bg-white rounded-2xl shadow-card p-4 space-y-1 text-sm">
         <div className="flex justify-between text-neutral-600"><span>Subtotal</span><span>{formatKsh(subtotal / 100)}</span></div>
         {money(discount) > 0 && <div className="flex justify-between text-neutral-600"><span>Discount</span><span>- {formatKsh(cents(money(discount)) / 100)}</span></div>}
         {tax > 0 && <div className="flex justify-between text-neutral-600"><span>Tax ({rate}%)</span><span>{formatKsh(tax / 100)}</span></div>}

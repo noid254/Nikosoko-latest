@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { ArrowLeft, Building2, ShieldCheck, Heart, Users, GraduationCap, Pencil, Scale, Plus, Hourglass, Check, X, ShoppingCart, Save } from 'lucide-react';
 import type { ServiceProvider, RatingDispute, ReferralCode, OrgOffering } from '../types';
 import { ensureReferralCodes, getPendingSaccoRequests, decideSaccoRequest, type PendingSaccoRequest } from '../services/api';
 
@@ -245,23 +246,23 @@ const SaccoDashboard: React.FC<SaccoDashboardProps> = ({
     <div className="min-h-screen bg-neutral-100 font-sans pb-20">
       
       {/* Header */}
-      <div className="bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 text-white p-5 sticky top-0 z-30 shadow-md">
+      <div className="bg-gradient-to-r from-blue-900 via-blue-800 to-blue-900 text-white p-5 sticky top-0 z-30 shadow-md">
         <div className="max-w-3xl mx-auto">
           <div className="flex items-center justify-between mb-3">
             <button 
               onClick={onBack}
               className="flex items-center gap-1 text-xs font-black bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded-xl border border-white/10 transition-all active:scale-95"
             >
-              ← Back
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Back
             </button>
-            <span className="bg-blue-500/30 border border-blue-400/30 text-blue-200 px-2.5 py-0.5 rounded-full text-3xs font-black uppercase tracking-wider">
-              🏢 Executive Portal
+            <span className="bg-blue-500/30 border border-blue-400/30 text-blue-200 px-2.5 py-0.5 rounded-full text-3xs font-black uppercase tracking-wider inline-flex items-center gap-1">
+              <Building2 className="w-3.5 h-3.5" aria-hidden="true" /> Executive Portal
             </span>
           </div>
 
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-2xl bg-blue-600 border-2 border-blue-300 text-white font-black flex items-center justify-center text-xl shadow-inner flex-shrink-0">
-              🏢
+              <Building2 className="w-6 h-6" aria-hidden="true" />
             </div>
             <div>
               <h1 className="text-xl font-black uppercase tracking-wide leading-snug">
@@ -321,14 +322,14 @@ const SaccoDashboard: React.FC<SaccoDashboardProps> = ({
       <div className="max-w-3xl mx-auto p-4 space-y-4">
 
         {/* Primary Security Purpose Banner */}
-        <div className="bg-gradient-to-r from-blue-950 to-indigo-950 text-white p-3.5 rounded-2xl border border-blue-400/30 flex items-start gap-3 shadow-md">
-          <span className="text-xl p-1.5 bg-white/10 rounded-xl">🛡️</span>
+        <div className="bg-gradient-to-r from-blue-950 to-blue-900 text-white p-3.5 rounded-2xl border border-blue-400/30 flex items-start gap-3 shadow-card">
+          <span className="p-1.5 bg-white/10 rounded-xl flex-shrink-0"><ShieldCheck className="w-5 h-5" aria-hidden="true" /></span>
           <div className="text-xs">
             <h4 className="font-black uppercase tracking-wider text-blue-200">
               Primary Goal: Enhanced Multi-Layer Security & Member Vetting
             </h4>
             <p className="text-neutral-300 text-2xs leading-relaxed mt-0.5">
-              Strictly for accounts registered with a Sacco Registration No. and Organization account type (Saccos, Vocational Schools, Cooperatives). Professionals registering with your Sacco Code require manual verification here before receiving the <strong>💙 SACCO MEMBER</strong> badge.
+              Strictly for accounts registered with a Sacco Registration No. and Organization account type (Saccos, Vocational Schools, Cooperatives). Professionals registering with your Sacco Code require manual verification here before receiving the <strong className="inline-flex items-center gap-0.5 align-middle"><Heart className="w-3.5 h-3.5 fill-current text-blue-300" aria-hidden="true" /> SACCO MEMBER</strong> badge.
             </p>
           </div>
         </div>
@@ -343,7 +344,7 @@ const SaccoDashboard: React.FC<SaccoDashboardProps> = ({
                 : 'text-neutral-600 hover:text-black hover:bg-neutral-50'
             }`}
           >
-            <span>👥</span> Vetting ({activeMembers.length})
+            <Users className="w-4 h-4" aria-hidden="true" /> Vetting ({activeMembers.length})
           </button>
 
           <button
@@ -354,7 +355,7 @@ const SaccoDashboard: React.FC<SaccoDashboardProps> = ({
                 : 'text-neutral-600 hover:text-black hover:bg-neutral-50'
             }`}
           >
-            <span>🎓</span> Services & Courses
+            <GraduationCap className="w-4 h-4" aria-hidden="true" /> Services & Courses
           </button>
 
           <button
@@ -365,7 +366,7 @@ const SaccoDashboard: React.FC<SaccoDashboardProps> = ({
                 : 'text-neutral-600 hover:text-black hover:bg-neutral-50'
             }`}
           >
-            <span>✏️</span> Public Profile
+            <Pencil className="w-4 h-4" aria-hidden="true" /> Public Profile
           </button>
 
           <button
@@ -376,7 +377,7 @@ const SaccoDashboard: React.FC<SaccoDashboardProps> = ({
                 : 'text-neutral-600 hover:text-black hover:bg-neutral-50'
             }`}
           >
-            <span>⚖️</span> Disputes ({disputes.length})
+            <Scale className="w-4 h-4" aria-hidden="true" /> Disputes ({disputes.length})
           </button>
         </div>
 
@@ -388,7 +389,7 @@ const SaccoDashboard: React.FC<SaccoDashboardProps> = ({
             <div className="bg-white p-4 rounded-3xl border border-neutral-200 shadow-xs space-y-3">
               <div className="flex justify-between items-center">
                 <h3 className="font-black text-sm text-neutral-900 uppercase tracking-wide flex items-center gap-1.5">
-                  <span>➕</span> Add Member to {saccoName}
+                  <Plus className="w-4 h-4" aria-hidden="true" /> Add Member to {saccoName}
                 </h3>
                 <span className="text-2xs font-bold text-neutral-500 bg-neutral-100 px-2 py-0.5 rounded-full">
                   Quick Registration
@@ -441,7 +442,7 @@ const SaccoDashboard: React.FC<SaccoDashboardProps> = ({
             {pendingRequests.length > 0 && (
               <div className="bg-amber-50 border border-amber-200 p-4 rounded-3xl space-y-3">
                 <h3 className="font-black text-xs text-amber-950 uppercase tracking-wider flex items-center gap-1.5">
-                  <span>⏳</span> Pending Join Requests ({pendingRequests.length})
+                  <Hourglass className="w-4 h-4" aria-hidden="true" /> Pending Join Requests ({pendingRequests.length})
                 </h3>
                 
                 <div className="space-y-2">
@@ -454,15 +455,15 @@ const SaccoDashboard: React.FC<SaccoDashboardProps> = ({
                       <div className="flex items-center gap-1.5">
                         <button
                           onClick={() => void decide(req.userId, 'approve')}
-                          className="bg-brand-600 hover:bg-brand-700 text-white font-black text-2xs px-3 py-1.5 rounded-xl uppercase tracking-wider shadow-xs"
+                          className="bg-brand-600 hover:bg-brand-700 text-white font-black text-2xs px-3 py-1.5 rounded-xl uppercase tracking-wider shadow-xs inline-flex items-center gap-1"
                         >
-                          ✓ Confirm
+                          <Check className="w-3.5 h-3.5" strokeWidth={2.5} aria-hidden="true" /> Confirm
                         </button>
                         <button
                           onClick={() => void decide(req.userId, 'reject')}
-                          className="bg-neutral-200 hover:bg-neutral-300 text-neutral-800 font-black text-2xs px-2.5 py-1.5 rounded-xl uppercase tracking-wider"
+                          className="bg-neutral-200 hover:bg-neutral-300 text-neutral-800 font-black text-2xs px-2.5 py-1.5 rounded-xl uppercase tracking-wider inline-flex items-center gap-1"
                         >
-                          ✕ Reject
+                          <X className="w-3.5 h-3.5" aria-hidden="true" /> Reject
                         </button>
                       </div>
                     </div>
@@ -475,7 +476,7 @@ const SaccoDashboard: React.FC<SaccoDashboardProps> = ({
             <div className="bg-white p-4 rounded-3xl border border-neutral-200 shadow-xs space-y-3">
               <div className="flex justify-between items-center border-b border-neutral-100 pb-2">
                 <h3 className="font-black text-xs text-neutral-900 uppercase tracking-wider flex items-center gap-1.5">
-                  <span>💙</span> Verified Active Sacco Members ({activeMembers.length})
+                  <Heart className="w-4 h-4 fill-current text-blue-600" aria-hidden="true" /> Verified Active Sacco Members ({activeMembers.length})
                 </h3>
                 <span className="text-2xs text-blue-700 font-black bg-blue-50 px-2 py-0.5 rounded-md">
                   Code: {saccoCode}
@@ -549,7 +550,7 @@ const SaccoDashboard: React.FC<SaccoDashboardProps> = ({
             <form onSubmit={handleAddOffering} className="bg-white p-5 rounded-3xl border border-neutral-200 shadow-xs space-y-3">
               <div>
                 <h3 className="font-black text-sm text-neutral-900 uppercase tracking-wide flex items-center gap-1.5">
-                  <span>🎓</span> Publish Organization Offerings & Courses
+                  <GraduationCap className="w-4 h-4" aria-hidden="true" /> Publish Organization Offerings & Courses
                 </h3>
                 <p className="text-xs text-neutral-500 mt-0.5">
                   List services, equipment hires, or vocational training courses sold directly by {saccoName}.
@@ -619,14 +620,14 @@ const SaccoDashboard: React.FC<SaccoDashboardProps> = ({
                 type="submit"
                 className="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-2.5 rounded-2xl text-xs uppercase tracking-wider transition-all shadow-sm active:scale-98 cursor-pointer flex items-center justify-center gap-1.5"
               >
-                <span>➕</span> Add to your list
+                <Plus className="w-4 h-4" aria-hidden="true" /> Add to your list
               </button>
             </form>
 
             {/* Published Offerings List */}
             <div className="bg-white p-5 rounded-3xl border border-neutral-200 shadow-xs space-y-3">
               <h3 className="font-black text-xs text-neutral-900 uppercase tracking-wider flex items-center gap-1.5 border-b border-neutral-100 pb-2">
-                <span>🛒</span> Published Organization Catalogue ({orgOfferings.length})
+                <ShoppingCart className="w-4 h-4" aria-hidden="true" /> Published Organization Catalogue ({orgOfferings.length})
               </h3>
 
               <div className="space-y-2.5">
@@ -658,8 +659,8 @@ const SaccoDashboard: React.FC<SaccoDashboardProps> = ({
                     </div>
 
                     <div className="flex items-center gap-2 flex-shrink-0">
-                      <span className="text-3xs font-black text-brand-600 bg-brand-50 border border-brand-200 px-2 py-1 rounded-lg uppercase">
-                        ✓ Saved
+                      <span className="text-3xs font-black text-brand-600 bg-brand-50 border border-brand-200 px-2 py-1 rounded-lg uppercase inline-flex items-center gap-1">
+                        <Check className="w-3.5 h-3.5" strokeWidth={2.5} aria-hidden="true" /> Saved
                       </span>
                       <button 
                         onClick={() => {
@@ -667,8 +668,9 @@ const SaccoDashboard: React.FC<SaccoDashboardProps> = ({
                         }}
                         className="text-red-500 hover:text-red-700 text-xs p-1 cursor-pointer"
                         title="Delete offering"
+                        aria-label="Delete offering"
                       >
-                        ✕
+                        <X className="w-4 h-4" aria-hidden="true" />
                       </button>
                     </div>
                   </div>
@@ -684,7 +686,7 @@ const SaccoDashboard: React.FC<SaccoDashboardProps> = ({
             
             <div>
               <h3 className="font-black text-sm text-neutral-900 uppercase tracking-wide flex items-center gap-1.5">
-                <span>✏️</span> Public Sacco Profile Settings
+                <Pencil className="w-4 h-4" aria-hidden="true" /> Public Sacco Profile Settings
               </h3>
               <p className="text-xs text-neutral-500 mt-0.5">
                 These exact details appear when the public clicks the Sacco badge on service listings or provider profiles.
@@ -796,7 +798,7 @@ const SaccoDashboard: React.FC<SaccoDashboardProps> = ({
               type="submit"
               className="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-3 rounded-2xl text-xs uppercase tracking-wider transition-all shadow-md active:scale-98 flex items-center justify-center gap-2"
             >
-              <span>💾</span> Save & Publish Sacco Profile
+              <Save className="w-4 h-4" aria-hidden="true" /> Save & Publish Sacco Profile
             </button>
           </form>
         )}
@@ -806,7 +808,7 @@ const SaccoDashboard: React.FC<SaccoDashboardProps> = ({
           <div className="bg-white p-5 rounded-3xl border border-neutral-200 shadow-xs space-y-4">
             <div>
               <h3 className="font-black text-sm text-neutral-900 uppercase tracking-wide flex items-center gap-1.5">
-                <span>⚖️</span> Member Rating Disputes ({disputes.length})
+                <Scale className="w-4 h-4" aria-hidden="true" /> Member Rating Disputes ({disputes.length})
               </h3>
               <p className="text-xs text-neutral-500 mt-0.5">
                 Audit rating dispute tickets submitted by Sacco members against unfair reviews.
@@ -842,15 +844,15 @@ const SaccoDashboard: React.FC<SaccoDashboardProps> = ({
                       <div className="flex gap-2 pt-1">
                         <button
                           onClick={() => onResolveDispute(currentSaccoOrg.id, disp.id, 'resolve')}
-                          className="flex-1 bg-brand-600 text-white font-black py-1.5 rounded-xl text-2xs uppercase tracking-wider"
+                          className="flex-1 bg-brand-600 text-white font-black py-1.5 rounded-xl text-2xs uppercase tracking-wider flex items-center justify-center gap-1"
                         >
-                          ✓ Resolve Dispute
+                          <Check className="w-3.5 h-3.5" strokeWidth={2.5} aria-hidden="true" /> Resolve Dispute
                         </button>
                         <button
                           onClick={() => onResolveDispute(currentSaccoOrg.id, disp.id, 'dismiss')}
-                          className="flex-1 bg-neutral-200 text-neutral-800 font-black py-1.5 rounded-xl text-2xs uppercase tracking-wider"
+                          className="flex-1 bg-neutral-200 text-neutral-800 font-black py-1.5 rounded-xl text-2xs uppercase tracking-wider flex items-center justify-center gap-1"
                         >
-                          ✕ Dismiss Ticket
+                          <X className="w-3.5 h-3.5" aria-hidden="true" /> Dismiss Ticket
                         </button>
                       </div>
                     )}

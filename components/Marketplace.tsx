@@ -3,6 +3,7 @@ import type { CatalogueItem, ServiceProvider } from '../types';
 import { itemText, providerText, matches } from '../utils/taxonomy';
 import FilterBar from './FilterBar';
 import CatalogueItemDetailModal from './CatalogueItemDetailModal';
+import { ChevronLeft } from 'lucide-react';
 
 interface Props {
   providers: ServiceProvider[];
@@ -19,7 +20,6 @@ interface Tile {
   text: string; distance?: number; item?: CatalogueItem; provider?: ServiceProvider; tall: boolean;
 }
 
-const GREEN = '#22C27A';
 const hash = (s: string) => Array.from(s).reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 
 const Marketplace: React.FC<Props> = ({ providers, catalogueItems, isAuthenticated, onAuthClick, onInitiateContact, onSelectProvider, onBack }) => {
@@ -63,7 +63,7 @@ const Marketplace: React.FC<Props> = ({ providers, catalogueItems, isAuthenticat
     <div className="min-h-screen bg-white">
       <header className="bg-black text-white px-3 py-2.5 flex items-center gap-2 sticky top-0 z-30">
         <button onClick={onBack} aria-label="Back" className="p-1.5 cursor-pointer">
-          <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" /></svg>
+          <ChevronLeft className="h-5 w-5" aria-hidden="true" />
         </button>
         <input
           value={q} onChange={e => setQ(e.target.value)} placeholder="Search services and products"
@@ -89,7 +89,7 @@ const Marketplace: React.FC<Props> = ({ providers, catalogueItems, isAuthenticat
                 <div className="absolute inset-x-0 bottom-0 p-2 pt-8 bg-gradient-to-t from-black/80 to-transparent text-white">
                   <p className="text-[13px] font-bold leading-tight line-clamp-2">{t.title}</p>
                   <p className="text-2xs text-white/75 mt-0.5 truncate">{t.sub}{t.distance !== undefined ? ` · ${t.distance.toFixed(1)} km` : ''}</p>
-                  {t.price && <p className="text-2xs font-black mt-0.5" style={{ color: GREEN }}>{t.price}</p>}
+                  {t.price && <p className="text-2xs font-black mt-0.5 text-brand">{t.price}</p>}
                 </div>
               </button>
             ))}

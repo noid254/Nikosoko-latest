@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ArrowLeft, ArrowRight, Briefcase, Check, CircleCheck, ClipboardList, Clock, FileText, Flame, Globe, GraduationCap, Landmark, MapPin, Phone, ScrollText, Star, TrendingUp, Wallet, X } from 'lucide-react';
 
 export interface CourseOfferItem {
   id: string;
@@ -865,7 +866,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
               }}
               className="flex items-center gap-1.5 px-3 py-1.5 bg-neutral-800 hover:bg-neutral-700 text-neutral-200 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-neutral-700 active:scale-95"
             >
-              <span className="text-sm">←</span>
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               <span>{selectedCourse ? 'Back to Organization Catalog' : 'Close Profile'}</span>
             </button>
 
@@ -881,7 +882,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
               href={`tel:${profile.contactPhone}`}
               className="hidden md:flex items-center gap-1.5 px-3 py-1.5 bg-neutral-800 hover:bg-neutral-700 text-amber-300 rounded-lg text-xs font-bold border border-neutral-700 transition-colors"
             >
-              <span>📞</span>
+              <Phone className="w-4 h-4" aria-hidden="true" />
               <span>{profile.contactPhone}</span>
             </a>
 
@@ -891,15 +892,17 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
               rel="noopener noreferrer"
               className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 bg-amber-400 hover:bg-amber-300 text-black rounded-lg text-xs font-black transition-colors shadow-xs"
             >
-              <span>🌐 Visit Website</span>
+              <Globe className="w-4 h-4" aria-hidden="true" />
+              <span>Visit Website</span>
             </a>
 
             <button
               onClick={onClose}
               className="w-8 h-8 rounded-full bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 flex items-center justify-center text-neutral-300 hover:text-white text-sm font-bold cursor-pointer transition-all"
               title="Close Full Page View"
+              aria-label="Close Full Page View"
             >
-              ✕
+              <X className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>
         </header>
@@ -908,7 +911,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
         {fullSkillCert && (
           <div className="bg-brand-900 text-brand-50 border-b border-brand-700 px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 shadow-inner">
             <div className="flex items-center gap-3">
-              <span className="text-2xl">📜</span>
+              <ScrollText className="w-6 h-6 text-brand-300" aria-hidden="true" />
               <div>
                 <div className="flex items-center gap-2">
                   <span className="bg-brand-400 text-black text-3xs font-black px-1.5 py-0.5 rounded uppercase tracking-wider">
@@ -950,15 +953,18 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                 {/* Top Badges */}
                 <div className="absolute top-4 left-4 right-4 flex justify-between items-start gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="bg-black/90 backdrop-blur-md text-white border border-neutral-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                      🏛️ {profile.fullName}
+                    <span className="inline-flex items-center gap-1.5 bg-black/90 backdrop-blur-md text-white border border-neutral-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                      <Landmark className="w-3.5 h-3.5" aria-hidden="true" />
+                      {profile.fullName}
                     </span>
-                    <span className="bg-brand-400 text-black text-xs font-black px-2.5 py-1 rounded-full uppercase">
-                      ★ {selectedCourse.rating.toFixed(1)} TVET Accredited
+                    <span className="inline-flex items-center gap-1 bg-brand-400 text-black text-xs font-black px-2.5 py-1 rounded-full uppercase">
+                      <Star className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                      {selectedCourse.rating.toFixed(1)} TVET Accredited
                     </span>
                   </div>
-                  <span className="bg-amber-400 text-black font-black text-xs px-3 py-1 rounded-full uppercase tracking-wider shadow-md">
-                    🔥 {selectedCourse.demandTag}
+                  <span className="inline-flex items-center gap-1 bg-amber-400 text-black font-black text-xs px-3 py-1 rounded-full uppercase tracking-wider shadow-md">
+                    <Flame className="w-3.5 h-3.5" aria-hidden="true" />
+                    {selectedCourse.demandTag}
                   </span>
                 </div>
 
@@ -977,30 +983,30 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
 
               {/* PDF Header Strip */}
               <div className="bg-black px-4 sm:px-6 py-2.5 border-t border-neutral-800 flex items-center justify-between text-2xs font-mono text-neutral-400">
-                <span>✓ OFFICIAL TVETA / REGULATORY SYLLABUS DIRECTORY</span>
+                <span className="inline-flex items-center gap-1"><Check className="w-3.5 h-3.5" strokeWidth={2.5} aria-hidden="true" />OFFICIAL TVETA / REGULATORY SYLLABUS DIRECTORY</span>
                 <span className="text-brand-400 font-bold">VERIFIED #{profile.id.toUpperCase()}-2026</span>
               </div>
             </div>
 
             {/* QUICK FACTSHEET GRID */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-              <div className="p-4 bg-white rounded-xl border border-neutral-200 shadow-xs space-y-1">
-                <span className="text-3xs font-black text-neutral-400 uppercase tracking-widest block font-mono">⏱️ DURATION</span>
+              <div className="p-4 bg-white rounded-xl border border-neutral-200 shadow-card space-y-1">
+                <span className="text-3xs font-black text-neutral-400 uppercase tracking-widest flex items-center gap-1 font-mono"><Clock className="w-3.5 h-3.5" aria-hidden="true" />DURATION</span>
                 <p className="font-black text-neutral-900 text-sm sm:text-base">{selectedCourse.duration || '1 - 2 Weeks'}</p>
               </div>
 
-              <div className="p-4 bg-white rounded-xl border border-neutral-200 shadow-xs space-y-1">
-                <span className="text-3xs font-black text-neutral-400 uppercase tracking-widest block font-mono">💰 TUITION / ESTIMATED FEE</span>
+              <div className="p-4 bg-white rounded-xl border border-neutral-200 shadow-card space-y-1">
+                <span className="text-3xs font-black text-neutral-400 uppercase tracking-widest flex items-center gap-1 font-mono"><Wallet className="w-3.5 h-3.5" aria-hidden="true" />TUITION / ESTIMATED FEE</span>
                 <p className="font-black text-neutral-900 text-sm sm:text-base font-mono">{selectedCourse.estimatedFee || 'KES 3,500'}</p>
               </div>
 
-              <div className="p-4 bg-white rounded-xl border border-neutral-200 shadow-xs space-y-1">
-                <span className="text-3xs font-black text-amber-800 uppercase tracking-widest block font-mono">💼 MARKET EARNING</span>
+              <div className="p-4 bg-white rounded-xl border border-neutral-200 shadow-card space-y-1">
+                <span className="text-3xs font-black text-amber-800 uppercase tracking-widest flex items-center gap-1 font-mono"><Briefcase className="w-3.5 h-3.5" aria-hidden="true" />MARKET EARNING</span>
                 <p className="font-black text-neutral-900 text-sm sm:text-base font-mono">{selectedCourse.marketPay}</p>
               </div>
 
-              <div className="p-4 bg-white rounded-xl border border-neutral-200 shadow-xs space-y-1">
-                <span className="text-3xs font-black text-brand-800 uppercase tracking-widest block font-mono">📈 INDUSTRY RATING</span>
+              <div className="p-4 bg-white rounded-xl border border-neutral-200 shadow-card space-y-1">
+                <span className="text-3xs font-black text-brand-800 uppercase tracking-widest flex items-center gap-1 font-mono"><TrendingUp className="w-3.5 h-3.5" aria-hidden="true" />INDUSTRY RATING</span>
                 <p className="font-black text-brand-700 text-sm sm:text-base font-mono">{selectedCourse.demandPercentage}% Hiring Rate</p>
               </div>
             </div>
@@ -1012,7 +1018,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
               <div className="lg:col-span-2 space-y-6">
                 
                 {/* OBJECTIVE */}
-                <div className="bg-white p-5 sm:p-6 rounded-2xl border border-neutral-200 shadow-xs space-y-3">
+                <div className="bg-white p-5 sm:p-6 rounded-2xl border border-neutral-200 shadow-card space-y-3">
                   <h3 className="text-xs font-black text-neutral-500 uppercase tracking-widest">
                     Course Objective & Executive Overview
                   </h3>
@@ -1026,14 +1032,14 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                         <span className="text-3xs font-black text-brand-800 uppercase tracking-wider block">Awarded Credential</span>
                         <span className="font-black text-xs sm:text-sm">{selectedCourse.certificationAwarded}</span>
                       </div>
-                      <span className="text-2xl">📜</span>
+                      <ScrollText className="w-6 h-6 text-brand-700" aria-hidden="true" />
                     </div>
                   )}
                 </div>
 
                 {/* SYLLABUS MODULES */}
                 {selectedCourse.syllabus && selectedCourse.syllabus.length > 0 && (
-                  <div className="bg-white p-5 sm:p-6 rounded-2xl border border-neutral-200 shadow-xs space-y-4">
+                  <div className="bg-white p-5 sm:p-6 rounded-2xl border border-neutral-200 shadow-card space-y-4">
                     <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
                       <div>
                         <h3 className="text-xs font-black text-neutral-500 uppercase tracking-widest">
@@ -1068,14 +1074,15 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
 
                 {/* CAREER OPPORTUNITIES */}
                 {selectedCourse.careerRoles && selectedCourse.careerRoles.length > 0 && (
-                  <div className="bg-white p-5 sm:p-6 rounded-2xl border border-neutral-200 shadow-xs space-y-3">
+                  <div className="bg-white p-5 sm:p-6 rounded-2xl border border-neutral-200 shadow-card space-y-3">
                     <h3 className="text-xs font-black text-neutral-500 uppercase tracking-widest">
                       Target Job Roles & Career Opportunities
                     </h3>
                     <div className="flex flex-wrap gap-2 pt-1">
                       {selectedCourse.careerRoles.map((role, idx) => (
-                        <span key={idx} className="bg-neutral-100 text-neutral-900 border border-neutral-300 text-xs font-bold px-3 py-1.5 rounded-full">
-                          💼 {role}
+                        <span key={idx} className="inline-flex items-center gap-1.5 bg-neutral-100 text-neutral-900 border border-neutral-300 text-xs font-bold px-3 py-1.5 rounded-full">
+                          <Briefcase className="w-3.5 h-3.5 text-neutral-500" aria-hidden="true" />
+                          {role}
                         </span>
                       ))}
                     </div>
@@ -1083,12 +1090,13 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                 )}
 
                 {/* PREREQUISITES */}
-                <div className="bg-white p-5 sm:p-6 rounded-2xl border border-neutral-200 shadow-xs space-y-3">
+                <div className="bg-white p-5 sm:p-6 rounded-2xl border border-neutral-200 shadow-card space-y-3">
                   <h3 className="text-xs font-black text-neutral-500 uppercase tracking-widest">
                     Admission Entry Requirements
                   </h3>
-                  <div className="p-3.5 bg-neutral-100 rounded-xl border border-neutral-200 text-xs font-bold text-neutral-800">
-                    📋 {selectedCourse.prerequisites || 'Valid National ID & basic literacy in English or Swahili.'}
+                  <div className="p-3.5 bg-neutral-100 rounded-xl border border-neutral-200 text-xs font-bold text-neutral-800 flex items-start gap-2">
+                    <ClipboardList className="w-4 h-4 text-neutral-500" aria-hidden="true" />
+                    <span>{selectedCourse.prerequisites || 'Valid National ID & basic literacy in English or Swahili.'}</span>
                   </div>
                 </div>
 
@@ -1098,7 +1106,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
               <div className="space-y-6">
                 
                 {/* DIRECT ADMISSIONS PORTAL CARD */}
-                <div className="bg-neutral-900 text-white p-5 sm:p-6 rounded-2xl shadow-xl space-y-4 border border-neutral-800 sticky top-20">
+                <div className="bg-neutral-900 text-white p-5 sm:p-6 rounded-2xl shadow-card space-y-4 border border-neutral-800 sticky top-20">
                   <div className="flex justify-between items-start border-b border-neutral-800 pb-3">
                     <div>
                       <span className="text-3xs font-black uppercase tracking-widest text-amber-400 block font-mono">
@@ -1115,7 +1123,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
 
                   {inquirySuccess ? (
                     <div className="p-4 bg-brand-100 border border-brand-400 text-brand-950 rounded-xl text-center space-y-2">
-                      <span className="text-2xl">✅</span>
+                      <CircleCheck className="w-6 h-6 mx-auto text-brand-700" aria-hidden="true" />
                       <p className="font-black text-xs sm:text-sm">{inquirySuccess}</p>
                     </div>
                   ) : (
@@ -1174,7 +1182,12 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                         disabled={isSubmittingForm}
                         className="w-full py-3 bg-amber-400 hover:bg-amber-300 text-black font-black text-xs uppercase tracking-wider rounded-xl transition-all cursor-pointer mt-3 active:scale-98 shadow-md flex items-center justify-center gap-1.5"
                       >
-                        {isSubmittingForm ? 'Submitting Application...' : 'Submit Course Application →'}
+                        {isSubmittingForm ? 'Submitting Application...' : (
+                          <>
+                            <span>Submit Course Application</span>
+                            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                          </>
+                        )}
                       </button>
                     </form>
                   )}
@@ -1183,16 +1196,21 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                   <div className="pt-2 border-t border-neutral-800 flex flex-col gap-2">
                     <a
                       href={`tel:${profile.contactPhone}`}
-                      className="w-full py-2.5 bg-neutral-800 hover:bg-neutral-700 text-neutral-200 border border-neutral-700 font-bold text-xs uppercase rounded-xl text-center cursor-pointer block"
+                      className="w-full py-2.5 bg-neutral-800 hover:bg-neutral-700 text-neutral-200 border border-neutral-700 font-bold text-xs uppercase rounded-xl text-center cursor-pointer flex items-center justify-center gap-1.5"
                     >
-                      📞 Call {profile.shortName} Admissions
+                      <Phone className="w-4 h-4" aria-hidden="true" />
+                      Call {profile.shortName} Admissions
                     </a>
 
                     <button
                       onClick={handleDownloadProspectus}
-                      className="w-full py-2.5 bg-white text-black hover:bg-neutral-200 font-black text-xs uppercase rounded-xl text-center cursor-pointer active:scale-95 transition-all"
+                      className="w-full py-2.5 bg-white text-black hover:bg-neutral-200 font-black text-xs uppercase rounded-xl text-center cursor-pointer active:scale-95 transition-all flex items-center justify-center gap-1.5"
                     >
-                      {isProspectusDownloaded ? '✓ Prospectus Opened' : '📄 Download / Print Prospectus'}
+                      {isProspectusDownloaded ? (
+                        <><Check className="w-4 h-4" aria-hidden="true" />Prospectus Opened</>
+                      ) : (
+                        <><FileText className="w-4 h-4" aria-hidden="true" />Download / Print Prospectus</>
+                      )}
                     </button>
                   </div>
                 </div>
@@ -1220,8 +1238,9 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                     <span className="text-xs font-mono text-neutral-400 uppercase tracking-widest">
                       ID: #{profile.id.toUpperCase()}-KENYA
                     </span>
-                    <span className="bg-brand-500/20 text-brand-300 border border-brand-500/40 text-3xs font-bold px-2 py-0.5 rounded-md">
-                      ✓ {profile.accreditationStatus}
+                    <span className="inline-flex items-center gap-1 bg-brand-500/20 text-brand-300 border border-brand-500/40 text-3xs font-bold px-2 py-0.5 rounded-md">
+                      <Check className="w-3.5 h-3.5" strokeWidth={2.5} aria-hidden="true" />
+                      {profile.accreditationStatus}
                     </span>
                   </div>
 
@@ -1237,7 +1256,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                 {/* QUICK METRIC STACK SIDEBAR */}
                 <div className="bg-neutral-950/80 border border-neutral-800 p-5 rounded-2xl space-y-3 shrink-0 min-w-[240px]">
                   <div className="flex items-center gap-2.5">
-                    <span className="text-lg">📍</span>
+                    <MapPin className="w-5 h-5 text-amber-400" aria-hidden="true" />
                     <div>
                       <span className="text-3xs font-mono text-neutral-400 uppercase block">Main Campus / HQ</span>
                       <span className="text-xs font-bold text-white">{profile.location}</span>
@@ -1245,7 +1264,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                   </div>
 
                   <div className="flex items-center gap-2.5 pt-2 border-t border-neutral-800">
-                    <span className="text-lg">🏛️</span>
+                    <Landmark className="w-5 h-5 text-amber-400" aria-hidden="true" />
                     <div>
                       <span className="text-3xs font-mono text-neutral-400 uppercase block">Established</span>
                       <span className="text-xs font-bold text-amber-400">Year {profile.established}</span>
@@ -1253,7 +1272,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                   </div>
 
                   <div className="flex items-center gap-2.5 pt-2 border-t border-neutral-800">
-                    <span className="text-lg">🎓</span>
+                    <GraduationCap className="w-5 h-5 text-amber-400" aria-hidden="true" />
                     <div>
                       <span className="text-3xs font-mono text-neutral-400 uppercase block">Verified Graduates</span>
                       <span className="text-xs font-bold text-brand-400">{(profile.verifiedGraduatesCount || 0).toLocaleString()}+ Members</span>
@@ -1267,33 +1286,36 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
             <div className="flex items-center border-b border-neutral-200 bg-white rounded-2xl p-1.5 shadow-xs text-xs font-black uppercase tracking-wider">
               <button
                 onClick={() => setActiveTab('COURSES')}
-                className={`flex-1 py-3 text-center rounded-xl cursor-pointer transition-all ${
+                className={`flex-1 py-3 text-center rounded-xl cursor-pointer transition-all flex items-center justify-center gap-1.5 ${
                   activeTab === 'COURSES'
                     ? 'bg-neutral-900 text-white shadow-md'
                     : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100'
                 }`}
               >
-                🎓 Accredited Courses & Trade Tests ({profile.coursesOffered.length})
+                <GraduationCap className="w-4 h-4" aria-hidden="true" />
+                <span>Accredited Courses & Trade Tests ({profile.coursesOffered.length})</span>
               </button>
               <button
                 onClick={() => setActiveTab('OFFERS')}
-                className={`flex-1 py-3 text-center rounded-xl cursor-pointer transition-all ${
+                className={`flex-1 py-3 text-center rounded-xl cursor-pointer transition-all flex items-center justify-center gap-1.5 ${
                   activeTab === 'OFFERS'
                     ? 'bg-neutral-900 text-white shadow-md'
                     : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100'
                 }`}
               >
-                📜 Public Services & Verification Portals ({profile.publicOffers.length})
+                <ScrollText className="w-4 h-4" aria-hidden="true" />
+                <span>Public Services & Verification Portals ({profile.publicOffers.length})</span>
               </button>
               <button
                 onClick={() => setActiveTab('ABOUT')}
-                className={`flex-1 py-3 text-center rounded-xl cursor-pointer transition-all ${
+                className={`flex-1 py-3 text-center rounded-xl cursor-pointer transition-all flex items-center justify-center gap-1.5 ${
                   activeTab === 'ABOUT'
                     ? 'bg-neutral-900 text-white shadow-md'
                     : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100'
                 }`}
               >
-                🏛️ Institutional Directory & Contacts
+                <Landmark className="w-4 h-4" aria-hidden="true" />
+                <span>Institutional Directory & Contacts</span>
               </button>
             </div>
 
@@ -1301,7 +1323,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
             {activeTab === 'COURSES' && (
               <div className="space-y-4">
                 {/* SEARCH & CATALOG HEADER */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-neutral-200 shadow-xs">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-neutral-200 shadow-card">
                   <div>
                     <h2 className="text-sm sm:text-base font-black text-neutral-900 uppercase">
                       Official Accredited Course & Competency Catalog
@@ -1320,9 +1342,10 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                     {courseSearch && (
                       <button
                         onClick={() => setCourseSearch('')}
+                        aria-label="Clear search"
                         className="absolute right-3 top-2.5 text-xs text-neutral-400 hover:text-black font-bold"
                       >
-                        ✕
+                        <X className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
                     )}
                   </div>
@@ -1337,7 +1360,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                       <div
                         key={course.id}
                         onClick={() => handleOpenCoursePage(course)}
-                        className="bg-white rounded-2xl border border-neutral-200 overflow-hidden shadow-xs hover:border-black hover:shadow-lg transition-all flex flex-col justify-between cursor-pointer group active:scale-[0.99]"
+                        className="bg-white rounded-2xl border border-neutral-200 overflow-hidden shadow-card hover:border-black hover:shadow-raised transition-all flex flex-col justify-between cursor-pointer group active:scale-[0.99]"
                       >
                         <div>
                           {/* Image Thumbnail */}
@@ -1351,11 +1374,13 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                             <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/20 to-transparent" />
 
                             <div className="absolute top-3 left-3 right-3 flex justify-between items-start gap-2">
-                              <span className="bg-amber-400 text-black font-black text-3xs px-2.5 py-1 rounded-md uppercase tracking-wider shadow-sm">
-                                🔥 {course.demandTag}
+                              <span className="inline-flex items-center gap-1 bg-amber-400 text-black font-black text-3xs px-2.5 py-1 rounded-md uppercase tracking-wider shadow-sm">
+                                <Flame className="w-3.5 h-3.5" aria-hidden="true" />
+                                {course.demandTag}
                               </span>
-                              <span className="bg-black/80 backdrop-blur-xs text-white border border-neutral-700 text-3xs font-mono font-bold px-2.5 py-1 rounded-md">
-                                ★ {course.rating.toFixed(1)}
+                              <span className="inline-flex items-center gap-1 bg-black/80 backdrop-blur-xs text-white border border-neutral-700 text-3xs font-mono font-bold px-2.5 py-1 rounded-md">
+                                <Star className="w-3.5 h-3.5 fill-current text-amber-400" aria-hidden="true" />
+                                {course.rating.toFixed(1)}
                               </span>
                             </div>
 
@@ -1395,7 +1420,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                         <div className="px-4 pb-4 pt-1">
                           <button className="w-full py-2.5 bg-neutral-900 group-hover:bg-amber-400 text-white group-hover:text-black font-black text-xs uppercase tracking-wider rounded-xl transition-all text-center flex items-center justify-center gap-1.5 shadow-xs">
                             <span>View Full Syllabus & Application</span>
-                            <span>→</span>
+                            <ArrowRight className="w-4 h-4" aria-hidden="true" />
                           </button>
                         </div>
                       </div>
@@ -1408,7 +1433,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
             {/* TAB 2: PUBLIC SERVICES */}
             {activeTab === 'OFFERS' && (
               <div className="space-y-4">
-                <div className="bg-white p-4 rounded-2xl border border-neutral-200 shadow-xs">
+                <div className="bg-white p-4 rounded-2xl border border-neutral-200 shadow-card">
                   <h2 className="text-sm sm:text-base font-black text-neutral-900 uppercase">
                     Public Verification Services & Driver/Artisan Portals
                   </h2>
@@ -1417,12 +1442,12 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {profile.publicOffers.map((offer, idx) => (
-                    <div key={idx} className="bg-white p-6 rounded-2xl border border-neutral-200 space-y-3 shadow-xs hover:border-black transition-all">
+                    <div key={idx} className="bg-white p-6 rounded-2xl border border-neutral-200 space-y-3 shadow-card hover:border-black transition-all">
                       <div className="flex justify-between items-start">
                         <span className="bg-black text-white text-3xs font-mono font-black px-2.5 py-1 rounded-md uppercase">
                           {offer.tag}
                         </span>
-                        <span className="text-brand-600 font-black text-xs">✓ Active Portal</span>
+                        <span className="inline-flex items-center gap-1 text-brand-600 font-black text-xs"><Check className="w-3.5 h-3.5" strokeWidth={2.5} aria-hidden="true" />Active Portal</span>
                       </div>
 
                       <h3 className="text-base font-black text-neutral-900 uppercase">{offer.title}</h3>
@@ -1430,9 +1455,10 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
 
                       <button
                         onClick={() => alert(`Launching ${offer.title} verification desk...`)}
-                        className="w-full py-2.5 bg-neutral-100 hover:bg-neutral-900 hover:text-white text-neutral-900 font-bold text-xs uppercase rounded-xl transition-all cursor-pointer text-center"
+                        className="w-full py-2.5 bg-neutral-100 hover:bg-neutral-900 hover:text-white text-neutral-900 font-bold text-xs uppercase rounded-xl transition-all cursor-pointer text-center flex items-center justify-center gap-1.5"
                       >
-                        Access Portal / Verify Now →
+                        Access Portal / Verify Now
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </button>
                     </div>
                   ))}
@@ -1443,7 +1469,7 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
             {/* TAB 3: ABOUT & CONTACTS */}
             {activeTab === 'ABOUT' && (
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="lg:col-span-2 bg-white p-6 sm:p-8 rounded-2xl border border-neutral-200 space-y-4 shadow-xs">
+                <div className="lg:col-span-2 bg-white p-6 sm:p-8 rounded-2xl border border-neutral-200 space-y-4 shadow-card">
                   <h2 className="text-base font-black text-neutral-900 uppercase tracking-tight border-b border-neutral-200 pb-3">
                     About {profile.fullName}
                   </h2>
@@ -1456,14 +1482,14 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                       Quality Standards & Regulatory Compliance
                     </h3>
                     <div className="p-4 bg-neutral-50 rounded-xl border border-neutral-200 text-xs font-medium text-neutral-800 space-y-2">
-                      <p>✓ All certifications issued by {profile.shortName} comply with national TVET, NTSA, EPRA, and ministry frameworks in Kenya.</p>
-                      <p>✓ Employers and digital transport platforms can verify badge credentials instantly using the worker's license number.</p>
+                      <p className="flex items-start gap-1.5"><Check className="w-4 h-4 mt-px text-brand-600" aria-hidden="true" /><span>All certifications issued by {profile.shortName} comply with national TVET, NTSA, EPRA, and ministry frameworks in Kenya.</span></p>
+                      <p className="flex items-start gap-1.5"><Check className="w-4 h-4 mt-px text-brand-600" aria-hidden="true" /><span>Employers and digital transport platforms can verify badge credentials instantly using the worker's license number.</span></p>
                     </div>
                   </div>
                 </div>
 
                 {/* CONTACT CARD */}
-                <div className="bg-neutral-900 text-white p-6 rounded-2xl border border-neutral-800 space-y-4 shadow-xl">
+                <div className="bg-neutral-900 text-white p-6 rounded-2xl border border-neutral-800 space-y-4 shadow-card">
                   <h3 className="text-sm font-black text-amber-400 uppercase tracking-widest border-b border-neutral-800 pb-2">
                     Official Admissions Desk
                   </h3>
@@ -1499,9 +1525,10 @@ export const OrgDetailModal: React.FC<OrgDetailModalProps> = ({
                   <div className="pt-2 border-t border-neutral-800">
                     <a
                       href={`tel:${profile.contactPhone}`}
-                      className="w-full py-3 bg-amber-400 hover:bg-amber-300 text-black font-black text-xs uppercase tracking-wider rounded-xl transition-all cursor-pointer text-center block shadow-md"
+                      className="w-full py-3 bg-amber-400 hover:bg-amber-300 text-black font-black text-xs uppercase tracking-wider rounded-xl transition-all cursor-pointer text-center flex items-center justify-center gap-1.5 shadow-md"
                     >
-                      📞 Call Admissions Desk
+                      <Phone className="w-4 h-4" aria-hidden="true" />
+                      Call Admissions Desk
                     </a>
                   </div>
                 </div>

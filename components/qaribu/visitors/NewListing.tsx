@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, X, Minus, Plus } from 'lucide-react';
 import * as api from '../../../services/visitorsApi';
 import Camera from '../Camera';
 import { fieldClass } from './shared';
@@ -91,7 +92,7 @@ const NewListing: React.FC<Props> = ({ premise, onClose, onDone }) => {
   return (
     <div className="fixed inset-0 z-40 bg-neutral-50 overflow-y-auto" role="dialog" aria-label="New vacancy">
       <div className="bg-ink text-white px-4 py-3 flex items-center sticky top-0 z-10">
-        <button onClick={onClose} disabled={busy} className="mr-3 text-xl" aria-label="Close" data-testid="new-listing-close">&larr;</button>
+        <button onClick={onClose} disabled={busy} className="mr-3 flex items-center" aria-label="Close" data-testid="new-listing-close"><ArrowLeft className="w-5 h-5" aria-hidden="true" /></button>
         <h2 className="text-lg font-bold flex-1">New vacancy</h2>
       </div>
 
@@ -111,7 +112,7 @@ const NewListing: React.FC<Props> = ({ premise, onClose, onDone }) => {
               return shot ? (
                 <div key={shot.url} className="relative aspect-[4/3] rounded-lg overflow-hidden bg-neutral-100">
                   <img src={shot.url} alt={`Photo ${i + 1}`} className="w-full h-full object-cover" />
-                  <button disabled={busy} onClick={() => setShots((l) => l.filter((_, j) => j !== i))} aria-label="Remove photo" className="absolute top-1 right-1 w-6 h-6 rounded-full bg-black/60 text-white text-sm leading-none">×</button>
+                  <button disabled={busy} onClick={() => setShots((l) => l.filter((_, j) => j !== i))} aria-label="Remove photo" className="absolute top-1 right-1 w-6 h-6 rounded-full bg-black/60 text-white flex items-center justify-center"><X className="w-4 h-4" aria-hidden="true" /></button>
                 </div>
               ) : (
                 <button key={`slot-${i}`} type="button" disabled={busy} onClick={() => setCamera(true)} className="aspect-[4/3] rounded-lg border-2 border-dashed border-neutral-300 text-neutral-500 text-xs font-semibold flex flex-col items-center justify-center gap-1 active-scale">
@@ -128,7 +129,7 @@ const NewListing: React.FC<Props> = ({ premise, onClose, onDone }) => {
           )}
         </section>
 
-        <section className="bg-white rounded-xl shadow p-4 space-y-3">
+        <section className="bg-white rounded-2xl shadow-card p-4 space-y-3">
           <h3 className="text-sm font-semibold text-neutral-600 uppercase tracking-wide">2. The basics</h3>
           <div>
             <label htmlFor="nlTitle" className="block text-sm font-medium text-neutral-700">Name</label>
@@ -150,10 +151,10 @@ const NewListing: React.FC<Props> = ({ premise, onClose, onDone }) => {
           </div>
         </section>
 
-        <section className="bg-white rounded-xl shadow">
+        <section className="bg-white rounded-2xl shadow-card">
           <button type="button" onClick={() => setMore(!more)} aria-expanded={more} className="w-full flex items-center justify-between p-4 text-sm font-semibold text-neutral-700">
             <span>More details <span className="font-normal text-neutral-400">(optional)</span></span>
-            <span aria-hidden>{more ? '−' : '+'}</span>
+            {more ? <Minus className="w-4 h-4 text-neutral-500" aria-hidden="true" /> : <Plus className="w-4 h-4 text-neutral-500" aria-hidden="true" />}
           </button>
           {more && (
             <div className="px-4 pb-4 space-y-3">

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Calendar, ChevronLeft, ChevronRight, Search, Phone, Trash2, Tag, X, BadgeCheck, Star, Bookmark } from 'lucide-react';
 import { getDisplayRating } from '../utils/trustEngine';
 import type { ServiceProvider } from '../types';
 
@@ -19,47 +20,19 @@ interface MyContactsViewProps {
   onBookProvider?: (provider: ServiceProvider) => void;
 }
 
-const CalendarIcon = () => (
-  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-  </svg>
-);
+const CalendarIcon = () => <Calendar className="w-3.5 h-3.5" aria-hidden="true" />;
 
-const BackIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-  </svg>
-);
+const BackIcon = () => <ChevronLeft className="h-4 w-4" aria-hidden="true" />;
 
-const SearchIcon = () => (
-  <svg className="w-3.5 h-3.5 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-  </svg>
-);
+const SearchIcon = () => <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />;
 
-const PhoneIcon = () => (
-  <svg className="w-3.5 h-3.5 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-  </svg>
-);
+const PhoneIcon = () => <Phone className="w-3.5 h-3.5 text-black" aria-hidden="true" />;
 
-const TrashIcon = () => (
-  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-  </svg>
-);
+const TrashIcon = () => <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />;
 
-const TagIcon = () => (
-  <svg className="w-3 h-3 text-neutral-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5a1 1 0 01.707.293l7 7a1 1 0 010 1.414l-7 7a1 1 0 01-1.414 0l-7-7A1 1 0 013 12V7a4 4 0 014-4z" />
-  </svg>
-);
+const TagIcon = () => <Tag className="w-3 h-3 text-neutral-500" aria-hidden="true" />;
 
-const ChevronRightIcon = () => (
-  <svg className="w-3.5 h-3.5 text-neutral-400 group-hover:text-black transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-  </svg>
-);
+const ChevronRightIcon = () => <ChevronRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-black transition-colors" aria-hidden="true" />;
 
 const MyContactsView: React.FC<MyContactsViewProps> = ({
   savedContactsMap,
@@ -153,8 +126,9 @@ const MyContactsView: React.FC<MyContactsViewProps> = ({
               <button 
                 onClick={() => setSearchTerm('')} 
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 text-2xs font-bold text-neutral-400 hover:text-black cursor-pointer"
+                aria-label="Clear search"
               >
-                ✕
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             )}
           </div>
@@ -206,7 +180,7 @@ const MyContactsView: React.FC<MyContactsViewProps> = ({
                             {provider.name}
                           </h3>
                           {provider.isVerified && (
-                            <span className="text-blue-600 text-2xs font-bold" title="Verified">✓</span>
+                            <span className="text-blue-600 text-2xs font-bold" title="Verified"><BadgeCheck className="w-3.5 h-3.5" aria-hidden="true" /></span>
                           )}
                         </div>
 
@@ -214,7 +188,7 @@ const MyContactsView: React.FC<MyContactsViewProps> = ({
                         <p className="text-2xs text-neutral-500 truncate leading-tight">
                           <span className="capitalize">{serviceName}</span>
                           {dr.show && (<><span className="mx-1 text-neutral-300">•</span>
-                          <span className="text-amber-600 font-medium">★ {dr.value.toFixed(1)}</span></>)}
+                          <span className="text-amber-600 font-medium inline-flex items-center gap-0.5 align-middle"><Star className="w-3 h-3 fill-current" aria-hidden="true" />{dr.value.toFixed(1)}</span></>)}
                           {distanceVal != null && (<><span className="mx-1 text-neutral-300">•</span>
                           <span>{distanceVal}km away</span></>)}
                         </p>
@@ -342,7 +316,7 @@ const MyContactsView: React.FC<MyContactsViewProps> = ({
             })}
           </div>
         ) : savedProviders.length > 0 ? (
-          <div className="text-center py-8 text-neutral-400 bg-white p-4 rounded-xl border border-neutral-200">
+          <div className="text-center py-8 text-neutral-400 bg-white p-4 rounded-2xl border border-neutral-200">
             <p className="text-xs font-medium text-neutral-600">No contacts match "{searchTerm}"</p>
             <button 
               onClick={() => setSearchTerm('')} 
@@ -354,7 +328,7 @@ const MyContactsView: React.FC<MyContactsViewProps> = ({
         ) : (
           <div className="text-center py-12 bg-white rounded-2xl border border-dashed border-neutral-200 p-5 space-y-2.5">
             <div className="w-10 h-10 bg-neutral-100 rounded-full flex items-center justify-center mx-auto text-lg text-neutral-500">
-              🔖
+              <Bookmark className="w-5 h-5" aria-hidden="true" />
             </div>
             <h3 className="text-xs font-bold uppercase text-black">Empty Phonebook</h3>
             <p className="text-2xs text-neutral-500 font-normal max-w-xs mx-auto leading-relaxed">

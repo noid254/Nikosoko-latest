@@ -1,4 +1,5 @@
 import React from 'react';
+import { Scale, X, Landmark, Check } from 'lucide-react';
 
 interface TermsAndConditionsModalProps {
   onClose: () => void;
@@ -8,13 +9,13 @@ interface TermsAndConditionsModalProps {
 export const TermsAndConditionsModal: React.FC<TermsAndConditionsModalProps> = ({ onClose, onAccept }) => {
   return (
     <div className="fixed inset-0 bg-black/80 z-[200] flex items-center justify-center p-3 sm:p-5 backdrop-blur-xs font-sans animate-fade-in">
-      <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border-2 border-neutral-900 overflow-hidden">
+      <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-raised border-2 border-neutral-900 overflow-hidden">
         
         {/* Header */}
         <div className="bg-neutral-950 text-white px-5 py-4 flex items-center justify-between border-b border-neutral-800 shrink-0">
           <div className="flex items-center gap-3">
             <span className="w-9 h-9 rounded-xl bg-amber-400 text-neutral-950 flex items-center justify-center font-black text-base shadow-sm">
-              ⚖️
+              <Scale className="w-5 h-5" aria-hidden="true" />
             </span>
             <div>
               <h2 className="text-sm sm:text-base font-black uppercase tracking-wider text-white">
@@ -29,8 +30,9 @@ export const TermsAndConditionsModal: React.FC<TermsAndConditionsModalProps> = (
             onClick={onClose}
             className="text-neutral-400 hover:text-white transition-colors text-lg font-mono p-1 cursor-pointer"
             title="Close Legal Modal"
+            aria-label="Close"
           >
-            ✕
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -40,7 +42,7 @@ export const TermsAndConditionsModal: React.FC<TermsAndConditionsModalProps> = (
           {/* Key Compliance Notice Banner */}
           <div className="bg-amber-50 border-2 border-amber-300 p-3.5 rounded-xl space-y-1 text-amber-950">
             <div className="flex items-center gap-2">
-              <span className="font-black text-xs uppercase tracking-wider">🇰🇪 Republic of Kenya Legal Framework</span>
+              <span className="font-black text-xs uppercase tracking-wider inline-flex items-center gap-1.5"><Landmark className="w-4 h-4" aria-hidden="true" /> Republic of Kenya Legal Framework</span>
               <span className="bg-amber-200 text-amber-900 text-3xs font-bold px-2 py-0.5 rounded-md uppercase">Official Notice</span>
             </div>
             <p className="text-2xs leading-snug">
@@ -139,9 +141,9 @@ export const TermsAndConditionsModal: React.FC<TermsAndConditionsModalProps> = (
                   onAccept();
                   onClose();
                 }}
-                className="px-5 py-2 bg-neutral-950 hover:bg-neutral-800 text-amber-400 font-black text-xs uppercase tracking-wider rounded-xl transition-all shadow-md cursor-pointer"
+                className="px-5 py-2 bg-neutral-950 hover:bg-neutral-800 text-amber-400 font-black text-xs uppercase tracking-wider rounded-xl transition-all shadow-md cursor-pointer inline-flex items-center gap-1.5"
               >
-                Accept & Continue ✓
+                Accept & Continue <Check className="w-4 h-4" aria-hidden="true" />
               </button>
             )}
           </div>

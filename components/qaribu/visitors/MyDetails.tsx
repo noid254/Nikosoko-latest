@@ -42,7 +42,7 @@ const MyDetails: React.FC<MyDetailsProps> = ({ account, onSaved }) => {
   }
 
   return (
-    <form onSubmit={save} data-testid="my-details" className={`rounded-xl p-4 space-y-3 ${prompt ? 'bg-amber-50' : 'bg-white shadow'}`}>
+    <form onSubmit={save} data-testid="my-details" className={`rounded-2xl p-4 space-y-3 ${prompt ? 'bg-amber-50' : 'bg-white shadow-card'}`}>
       <label htmlFor="myName" className="block text-sm font-medium text-neutral-800">
         {prompt ? 'What should we call you?' : 'Your name'}
       </label>

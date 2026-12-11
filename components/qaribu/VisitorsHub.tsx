@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import * as api from '../../services/visitorsApi';
 import { markQaribuUsed } from '../../services/qaribuPrefetch';
 import ExpectedTab from './visitors/ExpectedTab';
@@ -72,13 +73,13 @@ const VisitorsHub: React.FC<VisitorsHubProps> = ({ isAuthenticated, onSignIn, on
   return (
     <div className="min-h-screen bg-neutral-50">
       <div className="bg-ink text-white px-4 py-4 flex items-center">
-        <button onClick={onBack} className="mr-3 text-xl" aria-label="Back">&larr;</button>
+        <button onClick={onBack} className="mr-3 flex items-center" aria-label="Back"><ArrowLeft className="w-5 h-5" aria-hidden="true" /></button>
         <h1 className="text-lg font-bold">Visitors</h1>
       </div>
 
       <div className="max-w-md mx-auto p-4 space-y-4">
         {!isAuthenticated && (
-          <div className="bg-white rounded-xl shadow p-6 text-center">
+          <div className="bg-white rounded-2xl shadow-card p-6 text-center">
             <p className="text-neutral-700 mb-4">Sign in to invite visitors, run the gate, or manage your premise.</p>
             <button onClick={onSignIn} className="w-full bg-brand text-ink font-bold py-2 px-4 rounded-lg active-scale">
               Sign in
@@ -103,7 +104,7 @@ const VisitorsHub: React.FC<VisitorsHubProps> = ({ isAuthenticated, onSignIn, on
         )}
 
         {isAuthenticated && !isLoading && !loadError && !registering && memberships.length === 0 && (
-          <div className="bg-white rounded-xl shadow p-6 text-center text-neutral-700 space-y-4">
+          <div className="bg-white rounded-2xl shadow-card p-6 text-center text-neutral-700 space-y-4">
             <p>This account is not on a premise yet.</p>
             <button onClick={() => setRegistering(true)} data-testid="register-premise" className="w-full bg-brand text-ink font-bold py-3 px-4 rounded-lg active-scale">
               Register a premise
@@ -130,7 +131,7 @@ const VisitorsHub: React.FC<VisitorsHubProps> = ({ isAuthenticated, onSignIn, on
             )}
 
             {tabs.length === 0 ? (
-              <div data-testid="no-actions" className="bg-white rounded-xl shadow p-6 text-center text-neutral-700">
+              <div data-testid="no-actions" className="bg-white rounded-2xl shadow-card p-6 text-center text-neutral-700">
                 {premise.gate_pass_enabled
                   ? 'Your role on this premise has nothing to do here yet.'
                   : 'Gate pass is switched off for this premise. Ask the owner or manager to turn it on.'}

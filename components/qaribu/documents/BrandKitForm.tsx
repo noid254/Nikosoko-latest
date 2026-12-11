@@ -206,7 +206,7 @@ const BrandKitForm: React.FC<BrandKitFormProps> = ({ initial, onSaved, onCancel 
   );
 
   return (
-    <div data-testid="brand-kit-form" className="bg-white rounded-xl shadow p-5 space-y-4">
+    <div data-testid="brand-kit-form" className="bg-white rounded-2xl shadow-card p-5 space-y-4">
       <div>
         <p className="text-xs uppercase tracking-wide text-neutral-500">Step {step + 1} of {STEPS.length}</p>
         <h2 className="text-lg font-bold text-ink">{STEPS[step]}</h2>
@@ -330,7 +330,7 @@ const BrandKitForm: React.FC<BrandKitFormProps> = ({ initial, onSaved, onCancel 
               <p className="block text-sm font-medium text-neutral-700">Font</p>
               <div className="grid grid-cols-2 gap-2 mt-1">
                 {fonts.map((f) => (
-                  <button key={f.key} type="button" onClick={() => setFont(font === f.key ? '' : f.key)} style={{ fontFamily: f.stack }} className={`py-2 rounded-lg border text-sm ${font === f.key ? 'border-brand bg-yellow-50 font-bold' : 'border-neutral-300'}`}>{f.label}</button>
+                  <button key={f.key} type="button" onClick={() => setFont(font === f.key ? '' : f.key)} style={{ fontFamily: f.stack }} className={`py-2 rounded-lg border text-sm ${font === f.key ? 'border-brand bg-brand-50 font-bold' : 'border-neutral-300'}`}>{f.label}</button>
                 ))}
               </div>
             </div>
@@ -340,7 +340,7 @@ const BrandKitForm: React.FC<BrandKitFormProps> = ({ initial, onSaved, onCancel 
               <p className="block text-sm font-medium text-neutral-700">Design</p>
               <div className="grid grid-cols-2 gap-2 mt-1">
                 {designs.map((d) => (
-                  <button key={d.key} type="button" onClick={() => setDesign(d.key === 'band' ? '' : d.key)} disabled={d.key === 'letterhead' && !hasLetterhead} className={`py-2 rounded-lg border text-sm disabled:opacity-40 ${(design || 'band') === d.key ? 'border-brand bg-yellow-50 font-bold' : 'border-neutral-300'}`} data-testid={`brand-kit-design-${d.key}`}>{d.label}</button>
+                  <button key={d.key} type="button" onClick={() => setDesign(d.key === 'band' ? '' : d.key)} disabled={d.key === 'letterhead' && !hasLetterhead} className={`py-2 rounded-lg border text-sm disabled:opacity-40 ${(design || 'band') === d.key ? 'border-brand bg-brand-50 font-bold' : 'border-neutral-300'}`} data-testid={`brand-kit-design-${d.key}`}>{d.label}</button>
                 ))}
               </div>
             </div>

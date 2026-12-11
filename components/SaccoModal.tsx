@@ -1,4 +1,5 @@
 import React from 'react';
+import { Heart, X, Check, ShieldCheck, Settings, Phone } from 'lucide-react';
 import type { ServiceProvider, SaccoMembership } from '../types';
 
 interface SaccoModalProps {
@@ -26,26 +27,27 @@ const SaccoModal: React.FC<SaccoModalProps> = ({ isOpen, onClose, provider, sacc
       <div className="fixed inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose}></div>
 
       {/* Modal Card */}
-      <div className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border border-neutral-100 animate-scale-up z-10 flex flex-col max-h-[90vh]">
+      <div className="relative w-full max-w-md bg-white rounded-3xl shadow-raised overflow-hidden border border-neutral-100 animate-scale-up z-10 flex flex-col max-h-[90vh]">
         {/* Banner Header */}
-        <div className="bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 text-white p-5 relative overflow-hidden">
-          <div className="absolute -right-6 -bottom-6 opacity-15 text-8xl font-black pointer-events-none">
-            💙
+        <div className="bg-gradient-to-r from-blue-700 via-blue-600 to-blue-800 text-white p-5 relative overflow-hidden">
+          <div className="absolute -right-6 -bottom-6 opacity-15 pointer-events-none">
+            <Heart className="w-24 h-24 fill-current" aria-hidden="true" />
           </div>
           
           <button 
             onClick={onClose}
             className="absolute top-4 right-4 text-white/80 hover:text-white bg-black/20 hover:bg-black/40 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold transition-all"
+            aria-label="Close"
           >
-            ✕
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
 
           <div className="flex items-center gap-2 mb-2">
             <span className="bg-white/20 backdrop-blur-md text-white px-2.5 py-0.5 rounded-full text-3xs font-black uppercase tracking-wider flex items-center gap-1 border border-white/20">
-              <span>💙</span> SACCO VERIFIED
+              <Heart className="w-3.5 h-3.5 fill-current" aria-hidden="true" /> SACCO VERIFIED
             </span>
-            <span className="bg-brand-400 text-black px-2 py-0.5 rounded-full text-3xs font-extrabold uppercase tracking-wider">
-              ✓ Active Member
+            <span className="bg-brand-400 text-black px-2 py-0.5 rounded-full text-3xs font-extrabold uppercase tracking-wider inline-flex items-center gap-1">
+              <Check className="w-3.5 h-3.5" strokeWidth={2.5} aria-hidden="true" /> Active Member
             </span>
           </div>
 
@@ -116,7 +118,7 @@ const SaccoModal: React.FC<SaccoModalProps> = ({ isOpen, onClose, provider, sacc
 
           {/* Trust Guarantee Note */}
           <div className="p-3 bg-amber-50 border border-amber-200 rounded-2xl flex items-start gap-2.5">
-            <span className="text-base flex-shrink-0 mt-0.5">🛡️</span>
+            <ShieldCheck className="w-4 h-4 flex-shrink-0 mt-0.5 text-amber-700" aria-hidden="true" />
             <div className="text-2xs text-amber-900 leading-snug">
               <strong className="font-black block text-amber-950 uppercase text-2xs tracking-wider mb-0.5">Sacco Audit Guarantee</strong>
               As a verified Sacco member, work performed is backed by Sacco executive quality dispute resolution and community accountability standards.
@@ -125,7 +127,7 @@ const SaccoModal: React.FC<SaccoModalProps> = ({ isOpen, onClose, provider, sacc
 
           {/* Sacco Roster Management Note */}
           <div className="p-3 bg-blue-50/80 border border-blue-200 rounded-2xl flex items-start gap-2 text-2xs text-blue-900 leading-snug">
-            <span className="text-base flex-shrink-0">⚙️</span>
+            <Settings className="w-4 h-4 flex-shrink-0 text-blue-700" aria-hidden="true" />
             <div>
               <strong className="font-bold block text-blue-950 uppercase text-3xs tracking-wider mb-0.5">Sacco Administration & Roster Management</strong>
               To add or remove persons from a Sacco, log into the <strong>Sacco & Org Portal</strong> tab on the side menu.
@@ -141,7 +143,7 @@ const SaccoModal: React.FC<SaccoModalProps> = ({ isOpen, onClose, provider, sacc
               href={`tel:${contactPhone}`} 
               className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-black py-2.5 rounded-xl text-xs uppercase tracking-wider text-center transition-all shadow-sm active:scale-95 flex items-center justify-center gap-1.5"
             >
-              <span>📞</span> Contact Secretariat
+              <Phone className="w-4 h-4" aria-hidden="true" /> Contact Secretariat
             </a>
           )}
           <button 

@@ -69,7 +69,7 @@ const DocumentList: React.FC<DocumentListProps> = ({ mode, refreshKey, onOpenAss
           e.preventDefault();
           setApplied(typed);
         }}
-        className="bg-white rounded-xl shadow p-4 space-y-3"
+        className="bg-white rounded-2xl shadow-card p-4 space-y-3"
       >
         <div>
           <label htmlFor={`${mode}-q`} className="block text-sm font-medium text-neutral-700">
@@ -108,13 +108,13 @@ const DocumentList: React.FC<DocumentListProps> = ({ mode, refreshKey, onOpenAss
       {error && <p className="text-red-500 text-sm">{error}</p>}
       {!error && items === null && <p className="text-sm text-neutral-500">Loading…</p>}
       {items !== null && items.length === 0 && (
-        <div className="bg-white rounded-xl shadow p-6 text-center text-neutral-600">
+        <div className="bg-white rounded-2xl shadow-card p-6 text-center text-neutral-600">
           {filtered ? 'Nothing matches that search.' : mode === 'issued' ? 'You have not issued anything yet.' : 'Nothing has been issued to your number yet.'}
         </div>
       )}
 
       {items?.map((r) => (
-        <button key={r.id} onClick={() => setOpen(r)} data-testid="receipt-row" className="w-full text-left bg-white rounded-xl shadow p-4 hover:shadow-md transition-shadow">
+        <button key={r.id} onClick={() => setOpen(r)} data-testid="receipt-row" className="w-full text-left bg-white rounded-2xl shadow-card p-4 hover:shadow-raised transition-shadow">
           <div className="flex justify-between items-start gap-3">
             <div className="min-w-0">
               <p className="font-semibold text-neutral-900 truncate">

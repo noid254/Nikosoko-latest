@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import { markQaribuUsed } from '../../../services/qaribuPrefetch';
 import * as api from '../../../services/documentsApi';
 import BrandKitForm from './BrandKitForm';
@@ -65,13 +66,13 @@ const DocumentsHub: React.FC<DocumentsHubProps> = ({ isAuthenticated, onSignIn, 
   return (
     <div className="min-h-screen bg-neutral-50">
       <div className="bg-ink text-white px-4 py-4 flex items-center">
-        <button onClick={onBack} className="mr-3 text-xl" aria-label="Back">&larr;</button>
+        <button onClick={onBack} className="mr-3 flex items-center" aria-label="Back"><ArrowLeft className="w-5 h-5" aria-hidden="true" /></button>
         <h1 className="text-lg font-bold">My Documents</h1>
       </div>
 
       <div className="max-w-md mx-auto p-4 space-y-4">
         {!isAuthenticated && (
-          <div className="bg-white rounded-xl shadow p-6 text-center">
+          <div className="bg-white rounded-2xl shadow-card p-6 text-center">
             <p className="text-neutral-700 mb-4">Sign in to see your documents, issue receipts, invoices and quotes, and set up your brand kit.</p>
             <button onClick={onSignIn} className="w-full bg-brand text-ink font-bold py-2 px-4 rounded-lg active-scale">Sign in</button>
           </div>

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
 
 // The live camera, and nothing else: there is no way to choose a file from the gallery, because a photo of a
 // premise or a vacancy must be taken now. Each photo is shrunk to about 1280 pixels (which also drops any hidden
@@ -110,7 +111,7 @@ const Camera: React.FC<CameraProps> = ({ title, hint, needed, alreadyHave = 0, s
   return (
     <div data-testid="camera" className="fixed inset-0 z-50 bg-black flex flex-col" role="dialog" aria-label={title}>
       <div className="bg-ink text-white px-4 py-3 flex items-center">
-        <button onClick={onClose} className="mr-3 text-xl" aria-label="Close camera" data-testid="camera-done">&larr;</button>
+        <button onClick={onClose} className="mr-3 flex items-center" aria-label="Close camera" data-testid="camera-done"><ArrowLeft className="w-5 h-5" aria-hidden="true" /></button>
         <h2 className="text-lg font-bold flex-1">{title}</h2>
         {needed !== undefined && (
           <span className={`text-xs font-semibold px-2 py-1 rounded-full ${enough ? 'bg-brand-500 text-white' : 'bg-white/20'}`}>{Math.min(taken, needed)} of {needed}</span>

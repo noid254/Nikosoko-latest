@@ -73,7 +73,7 @@ const IssueReceipt: React.FC<{ onIssued: () => void }> = ({ onIssued }) => {
 
   if (receipt) {
     return (
-      <div data-testid="receipt-issued" className="bg-white rounded-xl shadow p-5 space-y-4">
+      <div data-testid="receipt-issued" className="bg-white rounded-2xl shadow-card p-5 space-y-4">
         <p className="bg-brand-50 text-brand-800 text-sm rounded-lg p-3 text-center">
           Receipt {receipt.number} for {formatKsh(receipt.amount)} is ready for {receipt.customer_phone}.
           <span className="block text-xs text-brand-700 mt-1">ID {receipt.uid}. It cannot be edited or deleted.</span>
@@ -100,16 +100,16 @@ const IssueReceipt: React.FC<{ onIssued: () => void }> = ({ onIssued }) => {
 
   return (
     <form onSubmit={submit} className="space-y-4">
-      {error && <p data-testid="receipt-error" className="text-red-500 text-sm text-center bg-white rounded-xl shadow p-3">{error}</p>}
+      {error && <p data-testid="receipt-error" className="text-red-500 text-sm text-center bg-white rounded-2xl shadow-card p-3">{error}</p>}
 
       <LineEditor lines={lines} setLines={setLines} />
 
-      <div className="bg-white rounded-xl shadow p-4 flex justify-between items-baseline">
+      <div className="bg-white rounded-2xl shadow-card p-4 flex justify-between items-baseline">
         <span className="text-sm font-semibold uppercase tracking-wide text-neutral-600">Total</span>
         <span data-testid="grand-total" className="text-2xl font-bold text-ink">{formatKsh(total)}</span>
       </div>
 
-      <div className="bg-white rounded-xl shadow p-4 space-y-3">
+      <div className="bg-white rounded-2xl shadow-card p-4 space-y-3">
         <div>
           <label htmlFor="rcName" className="block text-sm font-medium text-neutral-700">Customer’s name <span className="text-neutral-400">(optional)</span></label>
           <input id="rcName" value={customerName} onChange={(e) => setCustomerName(e.target.value)} maxLength={80} placeholder="Printed as ‘Received from’" className={fieldClass} />

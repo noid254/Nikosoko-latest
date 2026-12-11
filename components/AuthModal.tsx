@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import * as api from '../services/api';
+import { X } from 'lucide-react';
 import type { ServiceProvider } from '../types';
 import TermsAndConditionsModal from './TermsAndConditionsModal';
 
@@ -152,7 +153,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onLogin }) => {
 
   return (
     <div className="fixed inset-0 bg-black/70 flex justify-center items-center z-[150] p-3 backdrop-blur-xs animate-fade-in font-sans">
-      <div className={`bg-white rounded-xl border border-black shadow-xl w-full max-w-xs overflow-hidden relative my-auto max-h-[90vh] flex flex-col transition-all duration-150`}>
+      <div className={`bg-white rounded-2xl border border-black shadow-raised w-full max-w-xs overflow-hidden relative my-auto max-h-[90vh] flex flex-col transition-all duration-150`}>
         
         {/* Minimal Black Header */}
         <div className="bg-black text-white px-4 py-3 flex justify-between items-center shrink-0 border-b border-neutral-800">
@@ -170,8 +171,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onLogin }) => {
             onClick={onClose} 
             className="text-neutral-400 hover:text-white transition-colors text-sm font-bold font-mono p-1 cursor-pointer"
             title="Close"
+            aria-label="Close"
           >
-            ✕
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 

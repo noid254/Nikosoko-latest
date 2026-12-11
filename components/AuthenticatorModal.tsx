@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import * as api from '../services/api';
+import { X } from 'lucide-react';
 
 interface Props {
   isOpen: boolean;
@@ -52,7 +53,7 @@ const AuthenticatorModal: React.FC<Props> = ({ isOpen, onClose, required = false
 
   return (
     <div className="fixed inset-0 z-[100] bg-black/70 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Set up authenticator app">
-      <div className="w-full max-w-md bg-white text-black rounded-2xl shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div className="w-full max-w-md bg-white text-black rounded-2xl shadow-raised max-h-[92vh] overflow-y-auto">
         <div className="p-6 space-y-5">
           <div className="flex items-start justify-between gap-4">
             <div>
@@ -66,7 +67,7 @@ const AuthenticatorModal: React.FC<Props> = ({ isOpen, onClose, required = false
               </p>
             </div>
             {!required && !backupCodes && (
-              <button onClick={onClose} className="text-neutral-400 hover:text-black text-xl leading-none" aria-label="Close">&times;</button>
+              <button onClick={onClose} className="text-neutral-400 hover:text-black text-xl leading-none" aria-label="Close"><X className="w-5 h-5" aria-hidden="true" /></button>
             )}
           </div>
 

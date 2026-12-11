@@ -129,7 +129,7 @@ const ManageTab: React.FC<ManageTabProps> = ({ premise, onChanged }) => {
       {error && <p data-testid="manage-error" className="bg-red-50 text-red-700 text-sm rounded-lg p-3 text-center">{error}</p>}
       {notice && <p data-testid="manage-notice" className="bg-brand-50 text-brand-800 text-sm rounded-lg p-3 text-center">{notice}</p>}
 
-      <section className="bg-white rounded-xl shadow p-5 space-y-4">
+      <section className="bg-white rounded-2xl shadow-card p-5 space-y-4">
         <h2 className="text-sm font-semibold text-neutral-600 uppercase tracking-wide">Gate pass</h2>
         <Switch
           testId="switch-gate-pass"
@@ -150,7 +150,7 @@ const ManageTab: React.FC<ManageTabProps> = ({ premise, onChanged }) => {
       </section>
 
       {gate.enabled && (
-        <section className="bg-white rounded-xl shadow p-5 space-y-3">
+        <section className="bg-white rounded-2xl shadow-card p-5 space-y-3">
           <h2 className="text-sm font-semibold text-neutral-600 uppercase tracking-wide">Guard link</h2>
           <p className="text-xs text-neutral-500">
             For a shared gate phone that is not signed in. Anyone with this link can check visitors in, so keep it private. Gatemen you add below sign in
@@ -184,7 +184,7 @@ const ManageTab: React.FC<ManageTabProps> = ({ premise, onChanged }) => {
         </section>
       )}
 
-      <section className="bg-white rounded-xl shadow p-5 space-y-3">
+      <section className="bg-white rounded-2xl shadow-card p-5 space-y-3">
         <h2 className="text-sm font-semibold text-neutral-600 uppercase tracking-wide">Team ({data.team.length})</h2>
         {data.team.map((t) => (
           <div key={t.id} data-testid="team-row" className="flex justify-between items-center gap-3 border-b border-neutral-100 pb-2 last:border-0">

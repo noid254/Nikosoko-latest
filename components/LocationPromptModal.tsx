@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { resolveLocationCoordinates, calculateHaversineDistance } from '../utils/geoLocations';
 import type { Coordinates } from '../types';
+import { MapPin, X, LocateFixed, Zap } from 'lucide-react';
 
 interface LocationPromptModalProps {
     isOpen: boolean;
@@ -117,10 +118,10 @@ export const LocationPromptModal: React.FC<LocationPromptModalProps> = ({
 
     return (
         <div className="fixed inset-0 z-[130] flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs animate-fade-in font-sans">
-            <div className="bg-white border-2 border-black p-5 w-full max-w-md rounded-2xl shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div className="bg-white border-2 border-black p-5 w-full max-w-md rounded-2xl shadow-raised space-y-4 max-h-[90vh] overflow-y-auto">
                 <div className="flex items-start justify-between border-b border-neutral-200 pb-3">
                     <div className="flex items-center gap-2">
-                        <span className="text-xl">📍</span>
+                        <MapPin className="w-5 h-5 text-black" aria-hidden="true" />
                         <div>
                             <h2 className="text-xs font-black uppercase tracking-wider text-black">Location Check-In & Distance Sync</h2>
                             <p className="text-2xs font-extrabold text-neutral-600 uppercase tracking-tight">Accurate GPS & Kenyan Estate Proximity</p>
@@ -128,10 +129,11 @@ export const LocationPromptModal: React.FC<LocationPromptModalProps> = ({
                     </div>
                     <button 
                         onClick={onClose}
-                        className="text-neutral-400 hover:text-black font-mono font-bold text-lg p-1 cursor-pointer"
+                        className="text-neutral-400 hover:text-black p-1 rounded-lg cursor-pointer"
                         title="Cancel"
+                        aria-label="Cancel"
                     >
-                        ✕
+                        <X className="w-5 h-5" aria-hidden="true" />
                     </button>
                 </div>
 
@@ -152,7 +154,7 @@ export const LocationPromptModal: React.FC<LocationPromptModalProps> = ({
                         </>
                     ) : (
                         <>
-                            <span>🎯</span>
+                            <LocateFixed className="w-4 h-4" aria-hidden="true" />
                             <span>Detect Live GPS Coordinates</span>
                         </>
                     )}
@@ -177,7 +179,7 @@ export const LocationPromptModal: React.FC<LocationPromptModalProps> = ({
                             setCustomCoords(undefined);
                         }}
                         placeholder="e.g. Ruaka, Kiambu or Kasarani, Nairobi"
-                        className="w-full px-3 py-2 border-2 border-black rounded-xl text-xs font-bold text-black focus:outline-none focus:ring-2 focus:ring-neutral-400 bg-neutral-50 placeholder-neutral-400"
+                        className="w-full px-3 py-2 border-2 border-black rounded-lg text-xs font-bold text-black focus:outline-none focus:ring-2 focus:ring-neutral-400 bg-neutral-50 placeholder-neutral-400"
                     />
                 </div>
 
@@ -252,7 +254,7 @@ export const LocationPromptModal: React.FC<LocationPromptModalProps> = ({
                         className="flex-1 py-2.5 bg-black text-white hover:bg-neutral-800 font-black text-2xs uppercase tracking-wider rounded-xl transition-all shadow-md active:scale-95 cursor-pointer flex items-center justify-center gap-1.5"
                     >
                         <span>Check In & Go Live</span>
-                        <span>⚡</span>
+                        <Zap className="w-4 h-4" aria-hidden="true" />
                     </button>
                 </div>
             </div>

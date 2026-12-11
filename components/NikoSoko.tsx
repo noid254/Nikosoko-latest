@@ -7,60 +7,45 @@ import ServiceCard from './ServiceCard';
 import CatalogueItemDetailModal from './CatalogueItemDetailModal';
 import OrgDetailModal from './OrgDetailModal';
 import HomeTiles from './HomeTiles';
+import {
+  Menu, Search, MapPin, ChevronDown, X, Plus, User, Wrench, Bell,
+  Motorbike, CarTaxiFront, Zap, ShowerHead, Droplet, Tv, Scissors, SprayCan, Toolbox, Package, Sun, BookOpen
+} from 'lucide-react';
 
 const MenuIcon: React.FC<{ className?: string }> = ({ className = 'h-4 w-4 text-white' }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-  </svg>
+  <Menu className={className} aria-hidden="true" />
 );
 
 const SearchIcon: React.FC<{ className?: string }> = ({ className = 'h-4 w-4 text-neutral-400' }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-  </svg>
+  <Search className={className} aria-hidden="true" />
 );
 
 const PinIcon: React.FC<{ className?: string }> = ({ className = 'h-4 w-4' }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-  </svg>
+  <MapPin className={className} aria-hidden="true" />
 );
 
 const ChevronDownIcon: React.FC<{ className?: string }> = ({ className = 'h-4 w-4' }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-  </svg>
+  <ChevronDown className={className} aria-hidden="true" />
 );
 
 const CloseIcon: React.FC<{ className?: string }> = ({ className = 'h-4 w-4' }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-  </svg>
+  <X className={className} aria-hidden="true" />
 );
 
 const PlusIcon: React.FC<{ className?: string }> = ({ className = 'h-4 w-4' }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.75}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M12 5v14M5 12h14" />
-  </svg>
+  <Plus className={className} aria-hidden="true" />
 );
 
 const UserIcon: React.FC<{ className?: string }> = ({ className = 'h-4 w-4' }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.118a7.5 7.5 0 0115 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.5-1.632z" />
-  </svg>
+  <User className={className} aria-hidden="true" />
 );
 
 const WrenchIcon: React.FC<{ className?: string }> = ({ className = 'h-4 w-4' }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.164-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26" />
-  </svg>
+  <Wrench className={className} aria-hidden="true" />
 );
 
 const BellIcon: React.FC<{ className?: string }> = ({ className = 'h-4 w-4 text-white' }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-  </svg>
+  <Bell className={className} aria-hidden="true" />
 );
 
 interface NikoSokoProps {
@@ -87,22 +72,22 @@ interface HighlightCategory {
     id: string;
     title: string;
     keyword: string;
-    icon: string;
+    icon: React.ElementType;
 }
 
 const HIGHLIGHT_CATEGORIES: HighlightCategory[] = [
-    { id: 'boda', title: 'Boda', keyword: 'boda', icon: '🛵' },
-    { id: 'taxi', title: 'Taxi', keyword: 'taxi', icon: '🚕' },
-    { id: 'electrician', title: 'Electrician', keyword: 'electric', icon: '⚡' },
-    { id: 'plumber', title: 'Plumber', keyword: 'plumb', icon: '🚰' },
-    { id: 'refills', title: 'Gas & Water', keyword: 'refill', icon: '💧' },
-    { id: 'tv', title: 'TV Mounting', keyword: 'tv', icon: '📺' },
-    { id: 'braiding', title: 'Braiding', keyword: 'braid', icon: '💇‍♀️' },
-    { id: 'cleaner', title: 'Cleaning', keyword: 'clean', icon: '🧹' },
-    { id: 'mechanic', title: 'Mechanic & Tech', keyword: 'repair', icon: '🧰' },
-    { id: 'courier', title: 'Delivery', keyword: 'deliver', icon: '📦' },
-    { id: 'solar', title: 'Solar', keyword: 'solar', icon: '☀️' },
-    { id: 'tutoring', title: 'Tutoring', keyword: 'tutor', icon: '📚' }
+    { id: 'boda', title: 'Boda', keyword: 'boda', icon: Motorbike },
+    { id: 'taxi', title: 'Taxi', keyword: 'taxi', icon: CarTaxiFront },
+    { id: 'electrician', title: 'Electrician', keyword: 'electric', icon: Zap },
+    { id: 'plumber', title: 'Plumber', keyword: 'plumb', icon: ShowerHead },
+    { id: 'refills', title: 'Gas & Water', keyword: 'refill', icon: Droplet },
+    { id: 'tv', title: 'TV Mounting', keyword: 'tv', icon: Tv },
+    { id: 'braiding', title: 'Braiding', keyword: 'braid', icon: Scissors },
+    { id: 'cleaner', title: 'Cleaning', keyword: 'clean', icon: SprayCan },
+    { id: 'mechanic', title: 'Mechanic & Tech', keyword: 'repair', icon: Toolbox },
+    { id: 'courier', title: 'Delivery', keyword: 'deliver', icon: Package },
+    { id: 'solar', title: 'Solar', keyword: 'solar', icon: Sun },
+    { id: 'tutoring', title: 'Tutoring', keyword: 'tutor', icon: BookOpen }
 ];
 
 const NikoSoko: React.FC<NikoSokoProps> = ({ 
@@ -310,7 +295,7 @@ const NikoSoko: React.FC<NikoSokoProps> = ({
                             <button
                                 key={loc}
                                 onClick={() => handleSelectLocation(loc)}
-                                className={`px-2 py-1 text-2xs font-bold rounded border transition-all cursor-pointer ${
+                                className={`px-2 py-1 text-2xs font-bold rounded-lg border transition-all cursor-pointer ${
                                     userHubLocation.toLowerCase().includes(loc.split(',')[0].toLowerCase())
                                         ? 'bg-amber-500 text-black border-amber-600 font-black'
                                         : 'bg-white text-neutral-800 border-neutral-300 hover:bg-neutral-100'
@@ -332,7 +317,7 @@ const NikoSoko: React.FC<NikoSokoProps> = ({
                                     setCustomLocInput('');
                                 }
                             }}
-                            className="flex-1 bg-white border border-neutral-300 rounded px-2 py-1 text-xs text-black placeholder-neutral-400 outline-none focus:border-black"
+                            className="flex-1 bg-white border border-neutral-300 rounded-lg px-2 py-1 text-xs text-black placeholder-neutral-400 outline-none focus:border-black"
                         />
                         <button
                             onClick={() => {
@@ -341,7 +326,7 @@ const NikoSoko: React.FC<NikoSokoProps> = ({
                                     setCustomLocInput('');
                                 }
                             }}
-                            className="px-3 py-1 bg-black text-white text-2xs font-bold uppercase rounded cursor-pointer"
+                            className="px-3 py-1 bg-black text-white text-2xs font-bold uppercase rounded-lg cursor-pointer"
                         >
                             Set
                         </button>
@@ -399,6 +384,7 @@ const NikoSoko: React.FC<NikoSokoProps> = ({
                     <div className="flex gap-1.5 overflow-x-auto no-scrollbar pr-8 py-0.5 w-full scroll-smooth">
                         {HIGHLIGHT_CATEGORIES.map(cat => {
                             const isSelected = selectedCategory === cat.id;
+                            const CatIcon = cat.icon;
                             return (
                                 <button
                                     key={cat.id}
@@ -409,7 +395,7 @@ const NikoSoko: React.FC<NikoSokoProps> = ({
                                             : 'bg-white text-neutral-700 border-neutral-200 hover:border-neutral-300 hover:bg-neutral-50'
                                     }`}
                                 >
-                                    <span className="text-sm leading-none">{cat.icon}</span>
+                                    <CatIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                                     <span>{cat.title}</span>
                                 </button>
                             );
@@ -423,7 +409,7 @@ const NikoSoko: React.FC<NikoSokoProps> = ({
             {/* HERO BANNER - location-targeted, falls back to the generic branding banner */}
             {(activeHero || brandingConfig?.heroBannerUrl) && (
                 <div className="px-3 pt-3">
-                    <div className="relative rounded-2xl overflow-hidden shadow-md h-36">
+                    <div className="relative rounded-2xl overflow-hidden shadow-card h-36">
                         <img src={activeHero?.imageUrl || brandingConfig?.heroBannerUrl} alt={activeHero?.title || 'NikoSoko'} className="absolute inset-0 w-full h-full object-cover" onError={(e) => { (e.target as HTMLElement).style.display = "none"; }} />
                         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
                         <div className="relative z-10 h-full flex flex-col justify-center px-4 max-w-[70%]">

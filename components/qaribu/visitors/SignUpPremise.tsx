@@ -46,7 +46,7 @@ const SignUpPremise: React.FC<SignUpPremiseProps> = ({ onDone, onCancel }) => {
 
   if (made) {
     return (
-      <div data-testid="signup-done" className="bg-white rounded-xl shadow p-5 space-y-4 text-center">
+      <div data-testid="signup-done" className="bg-white rounded-2xl shadow-card p-5 space-y-4 text-center">
         <h2 className="text-lg font-bold text-neutral-900">Your premise is ready</h2>
         <p className="text-sm text-neutral-600">Its page is live. Put the QR at the gate so visitors can scan it.</p>
         <img src={made.links.qr} alt={`QR code for ${name}`} data-testid="signup-qr" className="mx-auto w-44 h-44" />
@@ -70,7 +70,7 @@ const SignUpPremise: React.FC<SignUpPremiseProps> = ({ onDone, onCancel }) => {
   }
 
   return (
-    <form onSubmit={submit} className="bg-white rounded-xl shadow p-5 space-y-4">
+    <form onSubmit={submit} className="bg-white rounded-2xl shadow-card p-5 space-y-4">
       <h2 className="text-lg font-bold text-neutral-900">Register a premise</h2>
       <p className="text-sm text-neutral-600">You get a page for it and a sticker to put at the gate. Only the name is needed now.</p>
       {error && <p data-testid="signup-error" className="bg-red-50 text-red-700 text-sm rounded-lg p-3 text-center">{error}</p>}

@@ -106,7 +106,7 @@ const GateTab: React.FC<{ premise: api.Membership }> = ({ premise }) => {
         </p>
       )}
 
-      <form onSubmit={check} className="bg-white rounded-xl shadow p-5 space-y-3">
+      <form onSubmit={check} className="bg-white rounded-2xl shadow-card p-5 space-y-3">
         <label htmlFor="gateCode" className="block text-sm font-medium text-neutral-700">Visitor’s key</label>
         <input
           id="gateCode"
@@ -121,7 +121,7 @@ const GateTab: React.FC<{ premise: api.Membership }> = ({ premise }) => {
       </form>
 
       {result && (
-        <div data-testid="gate-result" className="bg-white rounded-xl shadow p-5 space-y-3">
+        <div data-testid="gate-result" className="bg-white rounded-2xl shadow-card p-5 space-y-3">
           <div className="flex justify-between items-center">
             <p className="text-xl font-bold tracking-widest">{result.code.slice(0, 3)} {result.code.slice(3)}</p>
             <span className={`text-xs font-semibold px-2 py-1 rounded-full ${STATE_STYLE[result.data.state]}`}>{STATE_TEXT[result.data.state]}</span>
@@ -157,7 +157,7 @@ const GateTab: React.FC<{ premise: api.Membership }> = ({ premise }) => {
           <h2 className="text-sm font-semibold text-neutral-600 uppercase tracking-wide">Inside now ({inside.length})</h2>
           {inside.length === 0 && <p className="text-sm text-neutral-500">Nobody is checked in.</p>}
           {inside.map((v) => (
-            <div key={v.id} data-testid="inside-row" className="bg-white rounded-xl shadow p-4 flex justify-between items-center gap-3">
+            <div key={v.id} data-testid="inside-row" className="bg-white rounded-2xl shadow-card p-4 flex justify-between items-center gap-3">
               <div>
                 <p className="font-semibold text-neutral-900">{v.visitor_name}</p>
                 <p className="text-xs text-neutral-500">{[v.host_label, v.purpose].filter(Boolean).join(' · ')}</p>

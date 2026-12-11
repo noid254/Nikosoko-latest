@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Check, X } from 'lucide-react';
 import * as api from '../../../services/visitorsApi';
 import Camera from '../Camera';
 import { fieldClass, primaryButton } from './shared';
@@ -79,7 +80,7 @@ const PremisePageEditor: React.FC<{ premise: api.Membership }> = ({ premise }) =
       {error && <p data-testid="page-error" className="bg-red-50 text-red-700 text-sm rounded-lg p-3 text-center">{error}</p>}
       {notice && <p data-testid="page-notice" className="bg-brand-50 text-brand-800 text-sm rounded-lg p-3 text-center">{notice}</p>}
 
-      <section className="bg-white rounded-xl shadow overflow-hidden">
+      <section className="bg-white rounded-2xl shadow-card overflow-hidden">
         <div className="relative h-44 bg-gradient-to-br from-ink to-neutral-700">
           {page.cover && <img src={page.cover} alt="Cover photo of the premise page" className="absolute inset-0 w-full h-full object-cover" />}
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
@@ -98,21 +99,21 @@ const PremisePageEditor: React.FC<{ premise: api.Membership }> = ({ premise }) =
         </div>
       </section>
 
-      <section className="bg-white rounded-xl shadow p-5 space-y-3">
+      <section className="bg-white rounded-2xl shadow-card p-5 space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold text-neutral-600 uppercase tracking-wide">Make your page shine</h2>
           <span className="text-xs font-semibold text-neutral-500">{ready} of {steps.length}</span>
         </div>
         <div className="grid grid-cols-2 gap-2">
           {steps.map((s) => (
-            <span key={s.label} className={`text-xs font-semibold rounded-full px-3 py-1.5 text-center ${s.done ? 'bg-brand-100 text-brand-800' : 'bg-neutral-100 text-neutral-500'}`}>
-              {s.done ? '✓ ' : ''}{s.label}
+            <span key={s.label} className={`text-xs font-semibold rounded-full px-3 py-1.5 text-center flex items-center justify-center gap-1 ${s.done ? 'bg-brand-100 text-brand-800' : 'bg-neutral-100 text-neutral-500'}`}>
+              {s.done && <Check className="w-3.5 h-3.5 flex-shrink-0" strokeWidth={2.5} aria-hidden="true" />}{s.label}
             </span>
           ))}
         </div>
       </section>
 
-      <section className="bg-white rounded-xl shadow p-5 space-y-3">
+      <section className="bg-white rounded-2xl shadow-card p-5 space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold text-neutral-600 uppercase tracking-wide">Photos of the premise ({page.gallery.length} of {api.MAX_GALLERY})</h2>
         </div>
@@ -124,7 +125,7 @@ const PremisePageEditor: React.FC<{ premise: api.Membership }> = ({ premise }) =
               {confirmRemove === g.ref ? (
                 <button disabled={busy} onClick={() => remove(g.ref)} className="absolute inset-x-1 bottom-1 bg-red-600 text-white text-xs font-bold rounded py-1">Remove</button>
               ) : (
-                <button disabled={busy} onClick={() => setConfirmRemove(g.ref)} aria-label="Remove photo" className="absolute top-1 right-1 w-6 h-6 rounded-full bg-black/60 text-white text-sm leading-none">×</button>
+                <button disabled={busy} onClick={() => setConfirmRemove(g.ref)} aria-label="Remove photo" className="absolute top-1 right-1 w-6 h-6 rounded-full bg-black/60 text-white flex items-center justify-center"><X className="w-4 h-4" aria-hidden="true" /></button>
               )}
             </div>
           ))}
@@ -134,7 +135,7 @@ const PremisePageEditor: React.FC<{ premise: api.Membership }> = ({ premise }) =
         </button>
       </section>
 
-      <form onSubmit={save} className="bg-white rounded-xl shadow p-5 space-y-3">
+      <form onSubmit={save} className="bg-white rounded-2xl shadow-card p-5 space-y-3">
         <h2 className="text-sm font-semibold text-neutral-600 uppercase tracking-wide">Words and numbers</h2>
         <div>
           <label htmlFor="pgTagline" className="block text-sm font-medium text-neutral-700">One line under the name</label>

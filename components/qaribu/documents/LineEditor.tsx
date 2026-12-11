@@ -41,7 +41,7 @@ const LineEditor: React.FC<{ lines: Line[]; setLines: React.Dispatch<React.SetSt
     <>
       <div className="space-y-3">
         {lines.map((l, i) => (
-          <div key={l.key} data-testid="receipt-line" className="bg-white rounded-xl shadow p-4 space-y-3">
+          <div key={l.key} data-testid="receipt-line" className="bg-white rounded-2xl shadow-card p-4 space-y-3">
             <div className="flex items-center justify-between">
               <p className="text-xs uppercase tracking-wide text-neutral-500">Item {i + 1}</p>
               {lines.length > 1 && (

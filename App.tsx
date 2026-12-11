@@ -19,6 +19,7 @@ import ProfileView from './components/ProfileView';
 import ReviewModal from './components/ReviewModal';
 import SkillDashboard from './components/SkillDashboard';
 import Marketplace from './components/Marketplace';
+import { OctagonX, Phone, Mail, Bell, Smartphone } from 'lucide-react';
 import { clearQaribuCache, prefetchQaribu } from './services/qaribuPrefetch';
 const VisitorsHub = lazy(() => import('./components/qaribu/VisitorsHub'));
 const DocumentsHub = lazy(() => import('./components/qaribu/documents/DocumentsHub'));
@@ -928,15 +929,15 @@ function App() {
     if (currentUser && (currentUser.isSuspended || (currentUser.flagCount || 0) > 0)) {
       return (
         <div className="min-h-screen bg-neutral-950 text-white flex items-center justify-center p-4 font-sans">
-          <div className="bg-neutral-900 border-2 border-rose-500 rounded-2xl max-w-lg w-full p-6 text-center space-y-5 shadow-2xl">
-            <div className="w-16 h-16 bg-rose-500/20 text-rose-500 border-2 border-rose-500 rounded-full flex items-center justify-center mx-auto text-3xl font-black">
-              🛑
+          <div className="bg-neutral-900 border-2 border-red-500 rounded-2xl max-w-lg w-full p-6 text-center space-y-5 shadow-raised">
+            <div className="w-16 h-16 bg-red-500/20 text-red-500 border-2 border-red-500 rounded-full flex items-center justify-center mx-auto">
+              <OctagonX className="w-8 h-8" aria-hidden="true" />
             </div>
             
             <div className="space-y-2">
               <h1 className="text-xl font-black uppercase text-white tracking-wide">Account Suspended</h1>
-              <div className="bg-rose-950/70 border border-rose-800 p-3 rounded-xl text-left text-xs text-rose-200">
-                <span className="font-bold uppercase block text-rose-400 text-2xs">Reason for Suspension:</span>
+              <div className="bg-red-950/70 border border-red-800 p-3 rounded-xl text-left text-xs text-red-200">
+                <span className="font-bold uppercase block text-red-400 text-2xs">Reason for Suspension:</span>
                 <p className="mt-0.5 font-medium italic">"{currentUser.suspendedReason || 'Account flagged by system administration'}"</p>
               </div>
             </div>
@@ -947,13 +948,13 @@ function App() {
 
             <div className="bg-neutral-950 p-3 rounded-xl border border-neutral-800 text-left text-2xs font-mono text-neutral-400 space-y-1">
               <p className="text-neutral-200 font-bold uppercase">To appeal or request unsuspension:</p>
-              <p>📞 Phone: {brandingConfig.supportPhone || '+254 723 119 356'}</p>
-              <p>✉️ Email: {brandingConfig.supportEmail || 'support@nikosoko.com'}</p>
+              <p className="flex items-center gap-1.5"><Phone className="w-3.5 h-3.5" aria-hidden="true" /><span>Phone: {brandingConfig.supportPhone || '+254 723 119 356'}</span></p>
+              <p className="flex items-center gap-1.5"><Mail className="w-3.5 h-3.5" aria-hidden="true" /><span>Email: {brandingConfig.supportEmail || 'support@nikosoko.com'}</span></p>
             </div>
 
             <button
               onClick={handleLogout}
-              className="w-full py-3 bg-rose-600 hover:bg-rose-700 text-white text-xs font-black uppercase tracking-wider rounded-xl transition-all cursor-pointer shadow-lg"
+              className="w-full py-3 bg-red-600 hover:bg-red-700 text-white text-xs font-black uppercase tracking-wider rounded-xl transition-all cursor-pointer shadow-lg"
             >
               Log Out & Exit
             </button>
@@ -1197,7 +1198,7 @@ function App() {
       const currentPending = pendingReviews[0];
       if (currentPending) {
           snoozeRatingPrompt(currentPending.id, 6);
-          showCtaToast("⏰ Prompt snoozed for 6 hours. Will return if rating action remains uncompleted.");
+          showCtaToast("Prompt snoozed for 6 hours. Will return if rating action remains uncompleted.");
       }
 
       setShowReviewModal(false);
@@ -1215,7 +1216,7 @@ function App() {
 
   const handleSmsPostpone = (providerId: string) => {
       snoozeRatingPrompt(providerId, 6);
-      showCtaToast("⏰ Prompt window snoozed. Will return in 6 hours if rating action remains uncompleted.");
+      showCtaToast("Prompt window snoozed. Will return in 6 hours if rating action remains uncompleted.");
   };
 
   const handleRateProvider = (providerId: string, rating: number, comment: string) => {
@@ -1346,9 +1347,9 @@ function App() {
                 if (!ctaToast.show) setCtaToast(null);
               }}
             >
-              <div className="bg-neutral-900 text-white p-3.5 rounded-2xl shadow-2xl border-2 border-amber-400 flex items-center justify-between gap-3 text-xs">
+              <div className="bg-neutral-900 text-white p-3.5 rounded-2xl shadow-raised border-2 border-amber-400 flex items-center justify-between gap-3 text-xs">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="text-xl shrink-0">🔔</span>
+                  <Bell className="w-5 h-5 shrink-0 text-amber-400" aria-hidden="true" />
                   <p className="text-neutral-100 font-bold text-xs leading-tight truncate">
                     {ctaToast.text}
                   </p>
@@ -1369,9 +1370,9 @@ function App() {
           {/* 6-Hour Post-Service Notification Reminder */}
           {active6HourProvider && active6HourItem && (
             <div className="pointer-events-auto animate-fade-in">
-              <div className="bg-neutral-900 text-white p-3.5 rounded-2xl shadow-2xl border-2 border-amber-400 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+              <div className="bg-neutral-900 text-white p-3.5 rounded-2xl shadow-raised border-2 border-amber-400 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
                 <div className="flex items-center gap-2.5 w-full sm:w-auto min-w-0">
-                  <span className="text-xl shrink-0 p-1.5 bg-amber-400/20 rounded-xl">📱</span>
+                  <span className="shrink-0 p-1.5 bg-amber-400/20 text-amber-400 rounded-xl"><Smartphone className="w-5 h-5" aria-hidden="true" /></span>
                   <div className="min-w-0 flex-1">
                     <div className="font-black text-amber-300 text-3xs uppercase tracking-wider flex items-center gap-1.5">
                       <span>Post-Service Reminder</span>

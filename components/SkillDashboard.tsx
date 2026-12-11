@@ -9,7 +9,9 @@ import {
   Star,
   MapPin,
   ArrowLeft,
-  X
+  X,
+  Check,
+  BadgeCheck
 } from 'lucide-react';
 
 export interface SkillItem {
@@ -228,7 +230,7 @@ export const SkillDashboard: React.FC<SkillDashboardProps> = ({
     setFormSchool('');
     setFormLicenseNo('');
     setFormDesc('');
-    showToast('✓ Skill added');
+    showToast('Skill added');
   };
 
   // Compute 5-Pillar Trust and Ranking Breakdown
@@ -261,8 +263,8 @@ export const SkillDashboard: React.FC<SkillDashboardProps> = ({
     <div className="bg-neutral-50 min-h-screen font-sans text-black w-full max-w-5xl mx-auto border-x border-neutral-200 pb-20">
       {/* Toast */}
       {toastMessage && (
-        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-[220] bg-black text-white text-xs font-bold px-4 py-2 rounded-xl shadow-2xl flex items-center gap-2">
-          <span className="text-brand-400 font-black">✓</span>
+        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-[220] bg-black text-white text-xs font-bold px-4 py-2 rounded-xl shadow-raised flex items-center gap-2">
+          <Check className="w-4 h-4 text-brand-400" strokeWidth={2.5} aria-hidden="true" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -275,7 +277,7 @@ export const SkillDashboard: React.FC<SkillDashboardProps> = ({
             aria-label="Back"
             className="p-1.5 text-white hover:text-neutral-300 transition-colors flex items-center justify-center rounded-lg hover:bg-white/10 cursor-pointer"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           </button>
           <div>
             <h1 className="text-sm font-black uppercase tracking-wider text-white">Skill Hub</h1>
@@ -287,7 +289,7 @@ export const SkillDashboard: React.FC<SkillDashboardProps> = ({
           onClick={() => setShowAddModal(true)}
           className="bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition-all cursor-pointer flex items-center gap-1.5 active:scale-95"
         >
-          <Plus className="w-3.5 h-3.5" />
+          <Plus className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Add Skill</span>
         </button>
       </header>
@@ -349,7 +351,7 @@ export const SkillDashboard: React.FC<SkillDashboardProps> = ({
                   className="text-left bg-neutral-50 p-2.5 border border-neutral-200 rounded-xl col-span-2 sm:col-span-1 cursor-pointer hover:border-brand-400 active:scale-[0.99] transition"
                 >
                   <span className="text-3xs text-neutral-400 uppercase font-bold block">Sacco</span>
-                  {saccoStatus === 'approved' && <span className="text-sm font-black text-brand-700 block truncate">{saccoOrgName} ✓</span>}
+                  {saccoStatus === 'approved' && <span className="text-sm font-black text-brand-700 flex items-center gap-1 min-w-0"><span className="truncate">{saccoOrgName}</span><BadgeCheck className="w-4 h-4 shrink-0" aria-hidden="true" /></span>}
                   {saccoStatus === 'pending' && <span className="text-sm font-black text-amber-700 block truncate">Waiting for {saccoOrgName || 'verification'}</span>}
                   {(saccoStatus === 'none' || saccoStatus === 'rejected') && <span className="text-sm font-black text-brand-700 block truncate underline">{saccoStatus === 'rejected' ? 'Not accepted · try again' : 'Not linked · tap to join'}</span>}
                 </button>
@@ -361,7 +363,7 @@ export const SkillDashboard: React.FC<SkillDashboardProps> = ({
         {/* DEMAND HEATMAP */}
         <section className="bg-white border border-neutral-200 rounded-2xl p-5 space-y-3">
           <div className="flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-brand-600" />
+            <MapPin className="w-4 h-4 text-brand-600" aria-hidden="true" />
             <h3 className="text-xs font-black uppercase tracking-wider text-black">Where You're Needed Most</h3>
             <SampleTag />
           </div>
@@ -386,7 +388,7 @@ export const SkillDashboard: React.FC<SkillDashboardProps> = ({
         <section className="bg-white border border-neutral-200 rounded-2xl p-5 space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-neutral-200 pb-3">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-brand-600" />
+              <ShieldCheck className="w-4 h-4 text-brand-600" aria-hidden="true" />
               <h3 className="text-xs font-black uppercase tracking-wider text-black">Trust & Ranking Breakdown</h3>
             </div>
             <span className="bg-black text-white px-3 py-1 rounded-full text-2xs font-black">
@@ -438,7 +440,7 @@ export const SkillDashboard: React.FC<SkillDashboardProps> = ({
         <section className="space-y-2.5">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-black uppercase tracking-wider text-black flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-brand-600" />
+              <ShieldCheck className="w-4 h-4 text-brand-600" aria-hidden="true" />
               <span>Your Skills ({skillsList.length})</span>
             </h3>
           </div>
@@ -496,12 +498,12 @@ export const SkillDashboard: React.FC<SkillDashboardProps> = ({
                 <h3 className="text-sm font-black uppercase text-black">Your Sacco</h3>
                 <p className="text-xs text-neutral-500 mt-0.5">Join with the referral code your sacco gave you.</p>
               </div>
-              <button type="button" aria-label="Close" onClick={() => setShowSacco(false)} className="text-neutral-400 hover:text-black cursor-pointer"><X className="w-5 h-5" /></button>
+              <button type="button" aria-label="Close" onClick={() => setShowSacco(false)} className="text-neutral-400 hover:text-black cursor-pointer"><X className="w-5 h-5" aria-hidden="true" /></button>
             </div>
 
             {saccoStatus === 'approved' && (
               <div className="rounded-xl border border-brand-200 bg-brand-50 p-4 text-sm text-brand-900">
-                <p className="font-black">You are a verified member of {saccoOrgName} ✓</p>
+                <p className="font-black flex items-center gap-1.5">You are a verified member of {saccoOrgName} <BadgeCheck className="w-4 h-4 shrink-0" aria-hidden="true" /></p>
                 <p className="mt-1 text-xs">Your profile shows this sacco and it counts toward your trust score.</p>
               </div>
             )}
@@ -548,14 +550,14 @@ export const SkillDashboard: React.FC<SkillDashboardProps> = ({
       {/* ADD SKILL MODAL */}
       {showAddModal && (
         <div className="fixed inset-0 z-[200] bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl p-5 w-full max-w-lg space-y-4 text-black shadow-2xl">
+          <div className="bg-white rounded-2xl p-5 w-full max-w-lg space-y-4 text-black shadow-raised">
             <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-brand-600" />
+                <ShieldCheck className="w-4 h-4 text-brand-600" aria-hidden="true" />
                 <h3 className="text-sm font-black uppercase tracking-wider text-black">Add Trade Skill</h3>
               </div>
               <button onClick={() => setShowAddModal(false)} className="text-neutral-400 hover:text-black cursor-pointer">
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 

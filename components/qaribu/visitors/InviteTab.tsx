@@ -75,7 +75,7 @@ const InviteTab: React.FC<{ premise: api.Membership }> = ({ premise }) => {
 
   if (invite) {
     return (
-      <div className="bg-white rounded-xl shadow p-5 space-y-4">
+      <div className="bg-white rounded-2xl shadow-card p-5 space-y-4">
         {invite.sms === 'sent' ? (
           <p data-testid="sms-status" className="bg-brand-50 text-brand-800 text-sm rounded-lg p-3 text-center">
             Invite sent by SMS to {invite.visitor_phone}.
@@ -116,7 +116,7 @@ const InviteTab: React.FC<{ premise: api.Membership }> = ({ premise }) => {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow p-5 space-y-4">
+    <form onSubmit={handleSubmit} className="bg-white rounded-2xl shadow-card p-5 space-y-4">
       {error && <p className="text-red-500 text-sm text-center">{error}</p>}
 
       {canPickContacts() && (

@@ -19,7 +19,7 @@ const STATUS_STYLE: Record<api.VisitStatus, string> = {
 };
 
 const Row: React.FC<{ p: api.PassRow; logTimes: boolean }> = ({ p, logTimes }) => (
-  <div data-testid="expected-row" className="bg-white rounded-xl shadow p-4">
+  <div data-testid="expected-row" className="bg-white rounded-2xl shadow-card p-4">
     <div className="flex justify-between items-start">
       <div>
         <p className="font-semibold text-neutral-900">{p.visitor_name}</p>
@@ -71,7 +71,7 @@ const ExpectedTab: React.FC<{ premise: api.Membership }> = ({ premise }) => {
       {error && <p className="text-red-500 text-sm">{error}</p>}
 
       {data && !loading && data.passes.filter((p) => p.mine).length === 0 && (
-        <div className="bg-white rounded-xl shadow p-6 text-center text-neutral-600">You have no visitors in the last 7 days. Only you and your visitor know who you are expecting.</div>
+        <div className="bg-white rounded-2xl shadow-card p-6 text-center text-neutral-600">You have no visitors in the last 7 days. Only you and your visitor know who you are expecting.</div>
       )}
 
       {data?.passes.filter((p) => p.mine).map((p) => <Row key={p.id} p={p} logTimes={data.log_times} />)}

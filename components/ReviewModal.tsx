@@ -1,5 +1,6 @@
 
 import React, { useState } from 'react';
+import { Star, X, Smartphone, Ban, Flag, Lightbulb } from 'lucide-react';
 import type { ServiceProvider } from '../types';
 
 interface ReviewModalProps {
@@ -32,8 +33,9 @@ const StarInput: React.FC<{ rating: number; setRating: (r: number) => void }> = 
                     type="button"
                     onClick={() => setRating(star)}
                     className={`text-3xl transition-transform hover:scale-110 ${star <= rating ? 'text-amber-400' : 'text-neutral-300'}`}
+                    aria-label={`${star} star${star === 1 ? '' : 's'}`}
                 >
-                    ★
+                    <Star className="w-8 h-8 fill-current" aria-hidden="true" />
                 </button>
             ))}
         </div>
@@ -113,19 +115,20 @@ const ReviewModal: React.FC<ReviewModalProps> = ({
 
     return (
         <div className="fixed inset-0 bg-black/85 z-[100] flex items-center justify-center p-4 backdrop-blur-xs animate-fade-in font-sans">
-            <div className="bg-white w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden transform transition-all border border-neutral-100 flex flex-col max-h-[90vh]">
+            <div className="bg-white w-full max-w-sm rounded-2xl shadow-raised overflow-hidden transform transition-all border border-neutral-100 flex flex-col max-h-[90vh]">
                 {/* Header */}
                 <div className="bg-gradient-to-r from-neutral-900 via-black to-neutral-900 p-4 text-white text-center relative border-b border-amber-400/30 flex-shrink-0">
                     <button 
                         onClick={onClose} 
                         className="absolute top-3.5 right-3.5 text-neutral-400 hover:text-white font-mono font-bold text-lg p-1 transition-colors"
                         title="Close"
+                        aria-label="Close"
                     >
-                        ✕
+                        <X className="w-5 h-5" aria-hidden="true" />
                     </button>
 
                     <div className="inline-flex items-center gap-1 bg-amber-400/20 text-amber-300 px-2.5 py-0.5 rounded-full text-3xs font-black uppercase tracking-wider mb-1.5">
-                        <span>📱</span> Service Reminder
+                        <Smartphone className="w-3.5 h-3.5" aria-hidden="true" /> Service Reminder
                     </div>
 
                     <h2 className="text-base font-black uppercase tracking-wide italic text-white leading-tight">
@@ -172,7 +175,7 @@ const ReviewModal: React.FC<ReviewModalProps> = ({
                             <button 
                                 onClick={handleSubmitRate}
                                 disabled={rating === 0}
-                                className="w-full bg-black text-white font-black py-3 rounded-2xl shadow-md hover:bg-neutral-800 disabled:bg-neutral-300 disabled:cursor-not-allowed transition-all active:scale-95 uppercase text-xs tracking-wider border border-black cursor-pointer"
+                                className="w-full bg-black text-white font-black py-3 rounded-xl shadow-md hover:bg-neutral-800 disabled:bg-neutral-300 disabled:cursor-not-allowed transition-all active:scale-95 uppercase text-xs tracking-wider border border-black cursor-pointer"
                             >
                                 Submit Rating
                             </button>
@@ -183,7 +186,7 @@ const ReviewModal: React.FC<ReviewModalProps> = ({
                                     onClick={handleNever}
                                     className="w-full bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-bold py-2.5 rounded-xl text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                                 >
-                                    <span>🚫</span>
+                                    <Ban className="w-4 h-4" aria-hidden="true" />
                                     <span>Never Happened (Service Didn't Take Place)</span>
                                 </button>
 
@@ -192,7 +195,7 @@ const ReviewModal: React.FC<ReviewModalProps> = ({
                                         onClick={() => setMode('flag')}
                                         className="text-red-600 hover:text-red-700 font-bold flex items-center gap-1 transition-colors cursor-pointer"
                                     >
-                                        <span>🚩</span> Report Issue
+                                        <Flag className="w-4 h-4" aria-hidden="true" /> Report Issue
                                     </button>
 
                                     {!isPostponeBlocked && (
@@ -204,8 +207,8 @@ const ReviewModal: React.FC<ReviewModalProps> = ({
                                         </button>
                                     )}
                                 </div>
-                                <p className="text-3xs text-neutral-500 text-center mt-2 font-medium">
-                                    💡 Closing or postponing snoozes this prompt for 6 hours if action remains unfulfilled.
+                                <p className="text-3xs text-neutral-500 text-center mt-2 font-medium flex items-center justify-center gap-1">
+                                    <Lightbulb className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /> Closing or postponing snoozes this prompt for 6 hours if action remains unfulfilled.
                                 </p>
                             </div>
                         </div>
@@ -240,13 +243,13 @@ const ReviewModal: React.FC<ReviewModalProps> = ({
                             <div className="flex gap-2">
                                 <button 
                                     onClick={() => setMode('rate')}
-                                    className="flex-1 bg-neutral-100 text-neutral-700 font-bold py-2.5 rounded-2xl text-xs uppercase tracking-wider hover:bg-neutral-200 cursor-pointer"
+                                    className="flex-1 bg-neutral-100 text-neutral-700 font-bold py-2.5 rounded-xl text-xs uppercase tracking-wider hover:bg-neutral-200 cursor-pointer"
                                 >
                                     Back
                                 </button>
                                 <button 
                                     onClick={handleSubmitFlag}
-                                    className="flex-1 bg-red-600 text-white font-black py-2.5 rounded-2xl shadow-md hover:bg-red-700 transition-all active:scale-95 uppercase text-xs tracking-wider cursor-pointer"
+                                    className="flex-1 bg-red-600 text-white font-black py-2.5 rounded-xl shadow-md hover:bg-red-700 transition-all active:scale-95 uppercase text-xs tracking-wider cursor-pointer"
                                 >
                                     Submit Flag
                                 </button>

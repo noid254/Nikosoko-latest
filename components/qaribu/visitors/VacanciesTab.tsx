@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { ArrowLeft, X } from 'lucide-react';
 import * as api from '../../../services/visitorsApi';
 import Camera from '../Camera';
 import NewListing from './NewListing';
@@ -113,7 +114,7 @@ const VacanciesTab: React.FC<{ premise: api.Membership }> = ({ premise }) => {
       {notice && <p data-testid="vacancies-notice" className="bg-brand-50 text-brand-800 text-sm rounded-lg p-3 text-center">{notice}</p>}
 
       {data.links && (
-        <section className="bg-white rounded-xl shadow p-5 space-y-3">
+        <section className="bg-white rounded-2xl shadow-card p-5 space-y-3">
           <h2 className="text-sm font-semibold text-neutral-600 uppercase tracking-wide">Your premise page</h2>
           <div className="flex items-center gap-4">
             <img src={data.links.qr} alt="QR code for the premise page" className="w-24 h-24 shrink-0" />
@@ -138,7 +139,7 @@ const VacanciesTab: React.FC<{ premise: api.Membership }> = ({ premise }) => {
         {data.vacancies.length === 0 && <p className="text-sm text-neutral-500 text-center">Take four photos, name it, give the rent. That is all a listing needs.</p>}
 
         {data.vacancies.map((v) => (
-          <div key={v.id} data-testid="vacancy-row" className="bg-white rounded-xl shadow overflow-hidden">
+          <div key={v.id} data-testid="vacancy-row" className="bg-white rounded-2xl shadow-card overflow-hidden">
             <button type="button" onClick={() => setPhotosFor(v.id)} className="relative block w-full aspect-[16/9] bg-neutral-100" aria-label={`Photos of ${v.title}`}>
               {v.photos[0] ? (
                 <img src={v.photos[0]} alt="" className="absolute inset-0 w-full h-full object-cover" />
@@ -192,7 +193,7 @@ const VacanciesTab: React.FC<{ premise: api.Membership }> = ({ premise }) => {
         ))}
 
         {editing && (
-        <form onSubmit={save} className="bg-white rounded-xl shadow p-5 space-y-3">
+        <form onSubmit={save} className="bg-white rounded-2xl shadow-card p-5 space-y-3">
           <h3 className="text-sm font-semibold text-neutral-700">Edit vacancy</h3>
           <div>
             <label htmlFor="vacTitle" className="block text-sm font-medium text-neutral-700">Name</label>
@@ -257,7 +258,7 @@ const VacanciesTab: React.FC<{ premise: api.Membership }> = ({ premise }) => {
         )}
       </section>
 
-      <section className="bg-white rounded-xl shadow p-5 space-y-3">
+      <section className="bg-white rounded-2xl shadow-card p-5 space-y-3">
         <h2 className="text-sm font-semibold text-neutral-600 uppercase tracking-wide">Waiting for a vacancy ({data.waiting.length})</h2>
         {data.waiting.length === 0 && <p className="text-sm text-neutral-500">Nobody yet. When your page has no vacancy, visitors can leave a number to hear about the next one.</p>}
         {data.waiting.length > 0 && data.message && (
@@ -300,7 +301,7 @@ const VacanciesTab: React.FC<{ premise: api.Membership }> = ({ premise }) => {
         return (
           <div className="fixed inset-0 z-40 bg-neutral-50 overflow-y-auto" role="dialog" aria-label={`Photos of ${v.title}`}>
             <div className="bg-ink text-white px-4 py-3 flex items-center sticky top-0 z-10">
-              <button onClick={() => { setPhotosFor(''); setConfirmPhoto(''); }} className="mr-3 text-xl" aria-label="Close photos" data-testid="photos-close">&larr;</button>
+              <button onClick={() => { setPhotosFor(''); setConfirmPhoto(''); }} className="mr-3 flex items-center" aria-label="Close photos" data-testid="photos-close"><ArrowLeft className="w-5 h-5" aria-hidden="true" /></button>
               <h2 className="text-lg font-bold flex-1 truncate">{v.title}: photos</h2>
             </div>
             <div className="max-w-md mx-auto p-4 space-y-4">
@@ -318,7 +319,7 @@ const VacanciesTab: React.FC<{ premise: api.Membership }> = ({ premise }) => {
                     {confirmPhoto === ref ? (
                       <button disabled={busy} onClick={() => act(async () => { await api.deleteVacancyPhoto(premise.slug, v.id, ref); setConfirmPhoto(''); }, 'Photo removed.')} className="absolute inset-x-1 bottom-1 bg-red-600 text-white text-xs font-bold rounded py-1">Remove</button>
                     ) : (
-                      <button disabled={busy} onClick={() => setConfirmPhoto(ref)} aria-label="Remove photo" className="absolute top-1 right-1 w-6 h-6 rounded-full bg-black/60 text-white text-sm leading-none">×</button>
+                      <button disabled={busy} onClick={() => setConfirmPhoto(ref)} aria-label="Remove photo" className="absolute top-1 right-1 w-6 h-6 rounded-full bg-black/60 text-white flex items-center justify-center"><X className="w-4 h-4" aria-hidden="true" /></button>
                     )}
                   </div>
                 ))}

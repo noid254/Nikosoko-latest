@@ -1,18 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { ChevronLeft, Send, Sparkles, Bell, Star, Check, Mail } from 'lucide-react';
 import type { ServiceProvider, InboxMessage } from '../types';
 import * as api from '../services/api';
 
-const BackIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-  </svg>
-);
+const BackIcon = () => <ChevronLeft className="h-6 w-6" aria-hidden="true" />;
 
-const SendIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-  </svg>
-);
+const SendIcon = () => <Send className="h-6 w-6" aria-hidden="true" />;
 
 interface MessageCenterViewProps {
   onBack: () => void;
@@ -157,8 +150,8 @@ const MessageCenterView: React.FC<MessageCenterViewProps> = ({
     <div className="w-full max-w-lg mx-auto bg-neutral-100 h-screen flex flex-col font-sans relative">
       {/* Toast popup */}
       {toastMsg && (
-        <div className="absolute top-16 left-4 right-4 z-50 bg-neutral-900 text-amber-400 border border-amber-400/50 p-3 rounded-xl shadow-xl text-center text-xs font-black animate-bounce">
-          ✨ {toastMsg}
+        <div className="absolute top-16 left-4 right-4 z-50 bg-neutral-900 text-amber-400 border border-amber-400/50 p-3 rounded-xl shadow-raised text-center text-xs font-black animate-bounce flex items-center justify-center gap-1.5">
+          <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" /> {toastMsg}
         </div>
       )}
 
@@ -180,10 +173,10 @@ const MessageCenterView: React.FC<MessageCenterViewProps> = ({
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
         {/* Profile incomplete warning */}
         {currentUser && !currentUser.isProfileCompleted && (
-          <div className="p-4 bg-gradient-to-r from-amber-500 to-yellow-500 text-black rounded-2xl shadow-md border border-amber-400 space-y-2 relative overflow-hidden">
+          <div className="p-4 bg-gradient-to-r from-amber-500 to-amber-400 text-black rounded-2xl shadow-md border border-amber-400 space-y-2 relative overflow-hidden">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-2.5">
-                <span className="text-2xl">🔔</span>
+                <Bell className="w-6 h-6 shrink-0" aria-hidden="true" />
                 <div>
                   <h4 className="text-xs font-black uppercase tracking-wider text-black">Unread: Complete Sign Up</h4>
                   <p className="text-2xs font-bold text-black/80 leading-tight mt-0.5">
@@ -221,7 +214,7 @@ const MessageCenterView: React.FC<MessageCenterViewProps> = ({
                     : isCtaTap
                     ? 'bg-amber-50 border-2 border-amber-400 text-neutral-900 rounded-bl-none'
                     : isRatingReminder
-                    ? 'bg-indigo-50 border-2 border-indigo-300 text-neutral-900 rounded-bl-none'
+                    ? 'bg-blue-50 border-2 border-blue-300 text-neutral-900 rounded-bl-none'
                     : 'bg-white text-neutral-800 rounded-bl-none border border-neutral-200'
                 }`}
               >
@@ -236,11 +229,11 @@ const MessageCenterView: React.FC<MessageCenterViewProps> = ({
                 )}
 
                 {isRatingReminder && (
-                  <div className="flex items-center justify-between gap-2 mb-2 pb-1.5 border-b border-indigo-200">
-                    <span className="bg-indigo-600 text-white font-black text-3xs uppercase px-2 py-0.5 rounded-md">
-                      ⭐ RATING REQUEST
+                  <div className="flex items-center justify-between gap-2 mb-2 pb-1.5 border-b border-blue-200">
+                    <span className="bg-blue-600 text-white font-black text-3xs uppercase px-2 py-0.5 rounded-md inline-flex items-center gap-1">
+                      <Star className="w-3 h-3 fill-current" aria-hidden="true" /> RATING REQUEST
                     </span>
-                    <span className="text-2xs font-bold text-indigo-700">Client Review</span>
+                    <span className="text-2xs font-bold text-blue-700">Client Review</span>
                   </div>
                 )}
 
@@ -257,20 +250,22 @@ const MessageCenterView: React.FC<MessageCenterViewProps> = ({
                       <button
                         onClick={() => handleSendRatingReminder(msg)}
                         disabled={isSnoozed}
-                        className={`w-full font-black py-2 rounded-xl text-xs uppercase tracking-wider transition-all shadow-sm cursor-pointer ${
+                        className={`w-full font-black py-2 rounded-xl text-xs uppercase tracking-wider transition-all shadow-sm cursor-pointer inline-flex items-center justify-center gap-1.5 ${
                           isSnoozed
                             ? 'bg-brand-700 text-brand-100 opacity-90'
                             : 'bg-neutral-900 text-amber-400 hover:bg-neutral-800 active:scale-95'
                         }`}
                       >
-                        {isSnoozed ? '✓ Reminder Sent (Will re-prompt in 6h if unacted)' : `📩 Send Rating Reminder to ${msg.tapperName || 'Customer'}`}
+                        {isSnoozed
+                          ? <><Check className="w-4 h-4 shrink-0" aria-hidden="true" /> Reminder Sent (Will re-prompt in 6h if unacted)</>
+                          : <><Mail className="w-4 h-4 shrink-0" aria-hidden="true" /> {`Send Rating Reminder to ${msg.tapperName || 'Customer'}`}</>}
                       </button>
                     </div>
                   );
                 })()}
 
                 {isRatingReminder && (
-                  <div className="mt-3 pt-2 border-t border-indigo-200">
+                  <div className="mt-3 pt-2 border-t border-blue-200">
                     <button
                       onClick={() => {
                         if (msg.targetProviderId && onOpenReviewModal) {
@@ -279,9 +274,9 @@ const MessageCenterView: React.FC<MessageCenterViewProps> = ({
                           showToast('Opening review screen...');
                         }
                       }}
-                      className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black py-2 rounded-xl text-xs uppercase tracking-wider transition-all shadow-sm active:scale-95 cursor-pointer"
+                      className="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-2 rounded-xl text-xs uppercase tracking-wider transition-all shadow-sm active:scale-95 cursor-pointer inline-flex items-center justify-center gap-1.5"
                     >
-                      ⭐ Rate Service Provider Now
+                      <Star className="w-4 h-4 fill-current" aria-hidden="true" /> Rate Service Provider Now
                     </button>
                   </div>
                 )}

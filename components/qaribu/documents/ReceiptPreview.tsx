@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import * as api from '../../../services/documentsApi';
 import DocumentActions from './DocumentActions';
 import PaymentPanel from './PaymentPanel';
@@ -51,7 +52,7 @@ const ReceiptPreview: React.FC<ReceiptPreviewProps> = ({ id, number, kind = 'rec
   return (
     <div data-testid="receipt-preview" className="fixed inset-0 z-50 bg-neutral-100 flex flex-col" role="dialog" aria-label={`Receipt ${number}`}>
       <div className="bg-ink text-white px-4 py-3 flex items-center">
-        <button onClick={onClose} className="mr-3 text-xl" aria-label="Close preview" data-testid="receipt-preview-close">&larr;</button>
+        <button onClick={onClose} className="mr-3 flex items-center" aria-label="Close preview" data-testid="receipt-preview-close"><ArrowLeft className="w-5 h-5" aria-hidden="true" /></button>
         <h2 className="text-lg font-bold">{kind[0]!.toUpperCase() + kind.slice(1)} {number}</h2>
       </div>
 
