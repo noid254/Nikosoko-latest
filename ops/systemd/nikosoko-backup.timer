@@ -1,0 +1,10 @@
+[Unit]
+Description=Run the nikosoko.com backup every night at 02:30 Nairobi time
+
+[Timer]
+OnCalendar=*-*-* 02:30:00 Africa/Nairobi
+# If the server was off at 02:30, run as soon as it is back.
+Persistent=true
+
+[Install]
+WantedBy=timers.target
