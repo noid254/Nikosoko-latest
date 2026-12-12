@@ -29,8 +29,11 @@ KEEP_DB_COPIES=10
 # A non-interactive SSH login has a short PATH; nvm's node and pm2 are added when they are there.
 export PATH="/usr/local/bin:/usr/bin:/bin:${PATH:-}"
 if [ -s "${NVM_DIR:-$HOME/.nvm}/nvm.sh" ]; then
+  # nvm.sh is not written for "set -u".
+  set +u
   # shellcheck disable=SC1091
   . "${NVM_DIR:-$HOME/.nvm}/nvm.sh" >/dev/null
+  set -u
 fi
 
 say() { printf '[deploy %s] %s\n' "$(date -u +%H:%M:%S)" "$*"; }
