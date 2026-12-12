@@ -57,6 +57,9 @@ jobs:
       # so a change that breaks backups shows here and not on the server weeks later.
       - name: Test the backup script
         run: |
+          # Stop the smoke-test server; it writes database.sqlite as it stops, as it does under pm2.
+          pkill -TERM -f "node dist/server.cjs" || true
+          for i in $(seq 1 20); do pgrep -f "node dist/server.cjs" >/dev/null || break; sleep 0.5; done
           mkdir -p uploads/test && echo test > uploads/test/picture.txt
           APP_DIR="$PWD" BACKUP_DIR="$RUNNER_TEMP/backup" bash scripts/backup.sh
           copy=$(ls -1 "$RUNNER_TEMP"/backup/db/database.*.sqlite.gz | tail -n 1)
