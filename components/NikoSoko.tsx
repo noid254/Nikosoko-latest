@@ -334,24 +334,45 @@ const NikoSoko: React.FC<NikoSokoProps> = ({
                 </div>
             )}
 
-            {/* HERO BANNER - branded wordmark on black, search bar overlapping the bottom edge */}
-            {/* min-h matches the SideMenu black header (min-h-[160px]) so the two black
-                blocks drop to the same depth; the slack lands under the wordmark. */}
+            {/* HERO BANNER - black band with the search bar overlapping its bottom edge. Shows the location
+                banner the super admin set for the user's area (Super Admin > Location banners) when there is
+                one, otherwise the NikoSoko wordmark. min-h matches the SideMenu black header (min-h-[160px]). */}
             <div className="relative bg-ink px-6 pt-6 pb-8 min-h-[160px]">
-                {/* Source artwork is a square 1408x1408 file with a lot of black
-                    padding around the wordmark; crop to just that band via
-                    object-cover so the visible logo actually fills the width. */}
-                <div
-                    className="w-[65%] mx-auto aspect-[9/2] overflow-hidden cursor-pointer"
-                    onClick={() => { setLocalSearch(''); setSearchTerm(''); setSelectedCategory(null); }}
-                >
-                    <img
-                        src="https://i.imgur.com/YzrNOe1.jpeg"
-                        alt="NikoSoko - Nearby, Skilled and Ready"
-                        className="w-full h-full object-cover object-center select-none"
-                    />
-                </div>
-                <div className="absolute left-6 right-6 -bottom-5">
+                {activeHero ? (
+                    <>
+                        <img
+                            src={activeHero.imageUrl}
+                            alt=""
+                            className="absolute inset-0 w-full h-full object-cover select-none"
+                            onError={(e) => { (e.target as HTMLElement).style.display = 'none'; }}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/10" />
+                        <div className="relative z-10 flex flex-col items-start max-w-[80%]">
+                            {activeHero.area && (
+                                <span className="mb-1.5 inline-flex items-center gap-1 bg-white/20 text-white text-3xs font-black uppercase tracking-wider px-2 py-0.5 rounded-full">
+                                    {activeHero.area}
+                                </span>
+                            )}
+                            {activeHero.title && <h2 className="text-white font-black text-lg leading-tight">{activeHero.title}</h2>}
+                            {activeHero.subtitle && <p className="text-white/90 text-xs font-medium mt-1 leading-snug">{activeHero.subtitle}</p>}
+                        </div>
+                    </>
+                ) : (
+                    <button
+                        type="button"
+                        className="block w-[72%] max-w-[320px] mx-auto cursor-pointer"
+                        onClick={() => { setLocalSearch(''); setSearchTerm(''); setSelectedCategory(null); }}
+                    >
+                        <img
+                            src="/images/nikosoko-wordmark.png"
+                            alt="NikoSoko - Your ticket to freedom"
+                            width={962}
+                            height={294}
+                            className="w-full h-auto select-none"
+                        />
+                    </button>
+                )}
+                <div className="absolute left-6 right-6 -bottom-5 z-10">
                     <div className="bg-white border border-neutral-200 shadow-lg rounded-xl flex items-center px-3 py-2 transition-colors focus-within:border-black">
                         <SearchIcon />
                         <input
@@ -405,22 +426,6 @@ const NikoSoko: React.FC<NikoSokoProps> = ({
                     <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-white via-white/80 to-transparent pointer-events-none z-10" />
                 </div>
             </div>
-
-            {/* HERO BANNER - location-targeted, falls back to the generic branding banner */}
-            {(activeHero || brandingConfig?.heroBannerUrl) && (
-                <div className="px-3 pt-3">
-                    <div className="relative rounded-2xl overflow-hidden shadow-card h-36">
-                        <img src={activeHero?.imageUrl || brandingConfig?.heroBannerUrl} alt={activeHero?.title || 'NikoSoko'} className="absolute inset-0 w-full h-full object-cover" onError={(e) => { (e.target as HTMLElement).style.display = "none"; }} />
-                        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
-                        <div className="relative z-10 h-full flex flex-col justify-center px-4 max-w-[70%]">
-                            {activeHero?.area && <span className="self-start mb-1 bg-white/20 text-white text-3xs font-black uppercase tracking-wider px-2 py-0.5 rounded-full">{activeHero.area}</span>}
-                            <h3 className="text-white font-black text-base leading-tight">{activeHero?.title || 'Top Pros Near You'}</h3>
-                            <p className="text-white/90 text-2xs font-medium mt-1 leading-snug">{activeHero ? activeHero.subtitle : 'See ratings and verification before you call'}</p>
-                            <button onClick={() => setActiveTab("pros")} className="mt-2.5 self-start bg-white text-black text-2xs font-black uppercase tracking-wide px-3.5 py-1.5 rounded-full active:scale-95 transition-transform">Find a pro</button>
-                        </div>
-                    </div>
-                </div>
-            )}
 
             {/* MAIN CONTENT HEADER WITH FULL-WIDTH TOGGLE SWITCH */}
             <main className="px-3 pt-4">

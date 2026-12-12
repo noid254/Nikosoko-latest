@@ -57,7 +57,7 @@ const BannersPage: React.FC = () => {
             <form onSubmit={publish} className="bg-white border border-[#E3E7E3] rounded-xl p-6 space-y-4">
                 <div>
                     <h3 className="text-base font-semibold text-[#14211C]">New location banner</h3>
-                    <p className="text-sm text-[#5F6E66] mt-1">Shown on the home screen to people near the chosen area. A banner with no area shows to everyone else.</p>
+                    <p className="text-sm text-[#5F6E66] mt-1">Shown at the top of the home screen, in place of the NikoSoko logo, to people near the chosen area. A banner with no area replaces the logo for everyone else. Use a wide picture, about 1200 by 400 pixels.</p>
                 </div>
                 <label className="block text-sm font-medium text-[#14211C]">Headline
                     <input className={`${field} mt-1`} value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} placeholder="Weekend near Karura Forest" />
