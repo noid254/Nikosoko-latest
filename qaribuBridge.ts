@@ -56,7 +56,35 @@ async function newSession(phone9: string): Promise<string> {
   return data.token;
 }
 
+// Whether the bridge works, without signing anyone in: the platform is asked for a session with the secret but no phone.
+// With the right secret it answers 400 (no phone); with a different secret 401; with none set on its side 503.
+// Kept for five minutes, so the check costs at most one request per five minutes and never trips the platform's limiter.
+export type BridgeState = 'ok' | 'not-configured-here' | 'not-configured-on-qaribu' | 'secret-mismatch' | 'qaribu-unreachable' | 'unexpected';
+let bridgeCheck: { at: number; state: BridgeState } | null = null;
+export async function bridgeStatus(): Promise<BridgeState> {
+  if (bridgeCheck && Date.now() - bridgeCheck.at < 5 * 60_000) return bridgeCheck.state;
+  const secret = process.env.BRIDGE_SECRET || '';
+  let state: BridgeState;
+  if (secret.length < 32) state = 'not-configured-here';
+  else {
+    try {
+      const payload = '{}';
+      const r = await once({ method: 'POST', path: '/auth/bridge', headers: { 'Content-Type': 'application/json', 'Content-Length': payload.length, 'X-Bridge-Secret': secret } }, payload);
+      state = r.status === 400 ? 'ok' : r.status === 401 ? 'secret-mismatch' : r.status === 503 ? 'not-configured-on-qaribu' : 'unexpected';
+    } catch {
+      state = 'qaribu-unreachable';
+    }
+  }
+  bridgeCheck = { at: Date.now(), state };
+  return state;
+}
+
 export function registerQaribuBridge({ app, requireAuth }: Deps) {
+  // Public, and says only which of the states above applies (never the secret or anything about a person).
+  app.get('/api/health/bridge', async (_req: any, res: any) => {
+    res.json({ bridge: await bridgeStatus() });
+  });
+
   app.use('/api/qaribu', requireAuth, async (req: any, res: any) => {
     const started = Date.now();
     let sessionMs = -1, answerMs = -1; // where the time went: getting the session, then the platform's own answer
