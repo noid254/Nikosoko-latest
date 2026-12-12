@@ -69,6 +69,29 @@ function runSql(sql: string, params: any[] = []) {
   saveDb();
 }
 
+// A profile's skills are a JSON array (of names or skill objects). Saves that sent the stored text back used to encode
+// it once more each time, so one profile's skills grew into about 100,000 characters of backslashes, which every visitor
+// downloaded with the directory. This unwraps any number of layers; anything that is not an array becomes [].
+function normSkills(v: any): any[] {
+  let cur = v;
+  for (let i = 0; i < 64 && typeof cur === 'string'; i++) {
+    const t = cur.trim();
+    if (!t) return [];
+    try { cur = JSON.parse(t); } catch { return t.length <= 80 ? [t] : []; }
+  }
+  return Array.isArray(cur) ? cur : [];
+}
+
+// "Live" lasts this long after the person last checked in (or signed up). Going live checks in, so a professional who
+// is working shows as live, and one who forgot to go offline stops showing as live after this.
+const LIVE_FOR_MS = 12 * 3600_000;
+function liveNow(isOnline: any, lastCheckInAt: any, createdAt: any): boolean {
+  if (!isOnline) return false;
+  const at = Date.parse(String(lastCheckInAt || createdAt || ''));
+  // A time in the future (a wrong phone clock, or a crafted save) does not count, so nobody can stay live forever.
+  return Number.isFinite(at) && at <= Date.now() + 5 * 60_000 && Date.now() - at < LIVE_FOR_MS;
+}
+
 async function initDatabase() {
   const SQL = await initSqlJs();
   if (fs.existsSync(DB_FILE)) {
@@ -269,6 +292,22 @@ async function initDatabase() {
       runSql('UPDATE providers SET rawData = ? WHERE id = ?', [JSON.stringify(raw), row.id]);
     }
   } catch (e) { console.error('Could not mark approved organisations:', e); }
+
+  // Repair skills that were encoded more than once (see normSkills), in the column and in the saved profile copy.
+  try {
+    let fixed = 0;
+    for (const row of queryAll('SELECT id, skills, rawData FROM providers')) {
+      const clean = JSON.stringify(normSkills(row.skills));
+      let raw: any = null;
+      try { raw = JSON.parse(row.rawData || 'null'); } catch (_) {}
+      const rawNeedsFix = raw && typeof raw === 'object' && 'skills' in raw && !Array.isArray(raw.skills);
+      if (clean === row.skills && !rawNeedsFix) continue;
+      if (rawNeedsFix) raw.skills = normSkills(raw.skills);
+      db.run('UPDATE providers SET skills = ?, rawData = ? WHERE id = ?', [clean, raw ? JSON.stringify(raw) : row.rawData, row.id]);
+      fixed++;
+    }
+    if (fixed) console.log(`[db] repaired the skills of ${fixed} profile(s)`);
+  } catch (e) { console.error('Could not repair skills:', e); }
 
   saveDb();
 
@@ -626,6 +665,8 @@ async function startServer() {
     const out: any = { ...p };
     out.ratingCount = Number(p.reviewsCount) || 0;
     out.idSubmitted = Boolean(p.idNumber || p.nationalId || p.idDocumentUrl);
+    if ('skills' in out) out.skills = normSkills(out.skills);
+    if ('isOnline' in out) out.isOnline = liveNow(p.isOnline, p.lastCheckInAt, p.createdAt);
     for (const k of PRIVATE_PROVIDER_FIELDS) delete out[k];
     if (Array.isArray(out.joinRequests)) {
       out.joinRequests = out.joinRequests.map(({ userPhone, ...rest }: any) => rest);
@@ -837,7 +878,7 @@ async function startServer() {
           ...raw,
           ...r,
           about: r.about || r.bio || raw.about || '',
-          skills: typeof r.skills === 'string' ? JSON.parse(r.skills || '[]') : (r.skills || raw.skills || []),
+          skills: normSkills(r.skills ?? raw.skills),
           isVerified: Boolean(r.isVerified),
           isOnline: Boolean(r.isOnline),
           latitude: typeof r.latitude === 'number' ? r.latitude : (raw.latitude ?? null),
@@ -862,8 +903,7 @@ async function startServer() {
       if (r.rawData && typeof r.rawData === 'string') {
         try { raw = JSON.parse(r.rawData); } catch (_) {}
       }
-      let skills: any = raw.skills || [];
-      if (typeof r.skills === 'string') { try { skills = JSON.parse(r.skills || '[]'); } catch (_) {} }
+      const skills = normSkills(r.skills ?? raw.skills);
       // toSeoProvider picks only the public fields (no phone or email) and leaves out suspended and flagged profiles.
       const seo = toSeoProvider(sanitizeProvider({ ...raw, ...r, about: r.about || r.bio || raw.about || '', skills, isVerified: Boolean(r.isVerified) }));
       if (seo) list.push(seo);
@@ -895,7 +935,8 @@ async function startServer() {
       const prior = queryOne('SELECT rating, reviewsCount, isVerified, rawData FROM providers WHERE id = ?', [id]);
       // Badges, suspension and approvals are kept as stored: a user's own save cannot set or clear them.
       if (!isAdminAuth(a)) keepProtectedFields(p, parseRaw(prior), null);
-      const skillsJson = JSON.stringify(p.skills || []);
+      p.skills = normSkills(p.skills);
+      const skillsJson = JSON.stringify(p.skills);
       const { avatarUrl: _pAvatar, coverImageUrl: _pCover, rawData: _pNested, password: _pPassword, ...safeP } = p;
       const rawDataJson = JSON.stringify(safeP);
 
@@ -949,7 +990,8 @@ async function startServer() {
         // The admin approving (verifying) an organisation is what lets it issue codes and verify its members.
         updated.orgApproved = Boolean(updated.isVerified);
       }
-      const skillsJson = JSON.stringify(updated.skills || []);
+      updated.skills = normSkills(updated.skills);
+      const skillsJson = JSON.stringify(updated.skills);
       // rawData must never be stored inside itself: the database row carries it as a column, and spreading the row
       // into the profile used to wrap the old copy inside the new one on every save (the file grew past 700 MB).
       const { avatarUrl: _rdAvatar, coverImageUrl: _rdCover, rawData: _rdNested, password: _rdPassword, ...safeForRawData } = updated;
