@@ -45,3 +45,9 @@ private_uploads/
 *.sqlite.*
 *.bak
 *.bak*
+
+# Deploy script: the next build, the previous build kept for rollback, and database copies taken before each deploy
+dist.next
+dist.prev
+dist.failed
+.deploy/

@@ -43,3 +43,12 @@ jobs:
         run: |
           test -f dist/server.cjs && echo "✅ server.cjs built" || (echo "❌ server.cjs missing" && exit 1)
           test -d dist/assets && echo "✅ frontend assets built" || (echo "❌ frontend assets missing" && exit 1)
+
+      # Starts the built server the way production does and runs a few read-only requests against it
+      # (scripts/smoke-test.mjs). The deploy script runs the same test on the server before it keeps a new version.
+      - name: Smoke test the built server
+        env:
+          NODE_ENV: production
+        run: |
+          node dist/server.cjs > server.log 2>&1 &
+          SMOKE_WAIT_SECONDS=30 node scripts/smoke-test.mjs http://127.0.0.1:3002 || { echo "--- server log ---"; cat server.log; exit 1; }

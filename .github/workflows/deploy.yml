@@ -1,43 +1,73 @@
 name: Deploy — Production
 
-# Deploys only after "CI — Lint & Build" has passed on main. A push to main does not deploy by itself, and a
-# failed lint or build never reaches nikosoko.com.
+# Deploys only after "CI — Lint & Build" has passed on main, or when started by hand from the Actions tab
+# ("Run workflow" deploys the newest commit on main). A failed lint, build or smoke test never reaches nikosoko.com.
+#
+# The server runs scripts/deploy.sh, which builds next to the live site, restarts pm2 "nikosoko", runs the smoke test
+# and puts the previous version back if the test fails. Setup (secrets and the server key): docs/deploy.md.
 on:
   workflow_run:
     workflows: ["CI — Lint & Build"]
     types: [completed]
     branches: [main]
+  workflow_dispatch:
+
+# One deploy at a time; a newer one waits for the running one instead of cancelling it halfway.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
 
 jobs:
   deploy:
     name: Deploy to Production
     runs-on: ubuntu-latest
-    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' }}
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     env:
       VPS_HOST: ${{ secrets.VPS_HOST }}
+      VPS_USER: ${{ secrets.VPS_USER }}
+      VPS_PORT: ${{ secrets.VPS_PORT }}
+      VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+      VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+      COMMIT: ${{ github.event_name == 'workflow_dispatch' && github.sha || github.event.workflow_run.head_sha }}
 
     steps:
-      # Until the server login is added as repository secrets (VPS_HOST, VPS_USER, VPS_SSH_KEY), this job only
-      # records that CI passed; deploy by hand on the server.
       - name: Server login not configured
-        if: ${{ env.VPS_HOST == '' }}
-        run: echo "CI passed for ${{ github.event.workflow_run.head_sha }}. Add VPS_HOST, VPS_USER and VPS_SSH_KEY secrets to deploy automatically."
+        if: ${{ env.VPS_HOST == '' || env.VPS_SSH_KEY == '' || env.VPS_KNOWN_HOSTS == '' }}
+        run: |
+          echo "CI passed for $COMMIT, but nothing was deployed."
+          echo "Add the VPS_HOST, VPS_USER, VPS_SSH_KEY and VPS_KNOWN_HOSTS secrets to deploy automatically (docs/deploy.md)."
 
       - name: Deploy to nikosoko.com
-        if: ${{ env.VPS_HOST != '' }}
-        uses: appleboy/ssh-action@v1.0.3
+        if: ${{ env.VPS_HOST != '' && env.VPS_SSH_KEY != '' && env.VPS_KNOWN_HOSTS != '' }}
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # The server's own host key, so the runner refuses to talk to anything pretending to be the server.
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # The key may only run scripts/deploy.sh on the server (forced command); the commit id is all it sends.
+          ssh -i ~/.ssh/deploy_key -p "${VPS_PORT:-22}" \
+            -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20 -o ServerAliveInterval=30 \
+            "${VPS_USER:-root}@${VPS_HOST}" "$COMMIT"
+
+      - name: Get the smoke test
+        if: ${{ env.VPS_HOST != '' && env.VPS_SSH_KEY != '' && env.VPS_KNOWN_HOSTS != '' }}
+        uses: actions/checkout@v4
         with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          script: |
-            set -e
-            cd /home/sysadmin/htdocs/nikosoko.com
-            # Rollback point: the commit that was live before this deploy.
-            git rev-parse HEAD > .last-deployed-commit
-            git fetch origin main
-            # Deploy exactly the commit CI checked, and stop if the server has its own uncommitted edits.
-            git merge --ff-only ${{ github.event.workflow_run.head_sha }}
-            npm install --no-audit --no-fund
-            npm run build
-            pm2 restart nikosoko
+          ref: ${{ env.COMMIT }}
+
+      - name: Set up Node.js
+        if: ${{ env.VPS_HOST != '' && env.VPS_SSH_KEY != '' && env.VPS_KNOWN_HOSTS != '' }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check nikosoko.com from outside
+        if: ${{ env.VPS_HOST != '' && env.VPS_SSH_KEY != '' && env.VPS_KNOWN_HOSTS != '' }}
+        run: node scripts/smoke-test.mjs https://nikosoko.com
