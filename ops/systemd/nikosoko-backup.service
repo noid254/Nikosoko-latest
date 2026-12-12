@@ -1,0 +1,11 @@
+[Unit]
+Description=Nightly backup of nikosoko.com data (scripts/backup.sh)
+After=network-online.target
+
+[Service]
+Type=oneshot
+# Optional settings (BACKUP_DIR, KEEP_DAYS, OFFSITE_REMOTE, PING_URL), one per line as NAME=value.
+EnvironmentFile=-/etc/default/nikosoko-backup
+ExecStart=/bin/bash /home/sysadmin/htdocs/nikosoko.com/scripts/backup.sh
+Nice=10
+IOSchedulingClass=idle

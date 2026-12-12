@@ -13,7 +13,7 @@ A failed deploy shows as a red run in the Actions tab, and GitHub emails whoever
 again without a new merge, open Actions → Deploy — Production → Run workflow.
 
 `database.sqlite` is copied to `.deploy/` before each deploy (the last 10 copies are kept). Uploads, `.token_secret`
-and the database itself are never touched by a deploy.
+and the database itself are never touched by a deploy. Nightly backups are separate: see `docs/backups.md`.
 
 ## One-time setup (owner)
 

@@ -52,3 +52,18 @@ jobs:
         run: |
           node dist/server.cjs > server.log 2>&1 &
           SMOKE_WAIT_SECONDS=30 node scripts/smoke-test.mjs http://127.0.0.1:3002 || { echo "--- server log ---"; cat server.log; exit 1; }
+
+      # Runs the nightly backup script against the database the smoke test just used, then reads the copy back,
+      # so a change that breaks backups shows here and not on the server weeks later.
+      - name: Test the backup script
+        run: |
+          # Stop the smoke-test server; it writes database.sqlite as it stops, as it does under pm2.
+          pkill -TERM -f "node dist/server.cjs" || true
+          for i in $(seq 1 20); do pgrep -f "node dist/server.cjs" >/dev/null || break; sleep 0.5; done
+          mkdir -p uploads/test && echo test > uploads/test/picture.txt
+          APP_DIR="$PWD" BACKUP_DIR="$RUNNER_TEMP/backup" bash scripts/backup.sh
+          copy=$(ls -1 "$RUNNER_TEMP"/backup/db/database.*.sqlite.gz | tail -n 1)
+          gunzip -c "$copy" > "$RUNNER_TEMP/restored.sqlite"
+          python3 -c 'import sqlite3,sys; c=sqlite3.connect(sys.argv[1]); n=c.execute("select count(*) from sqlite_master").fetchone()[0]; print("objects in the restored copy:", n); sys.exit(0 if n > 0 else 1)' "$RUNNER_TEMP/restored.sqlite"
+          test -f "$RUNNER_TEMP/backup/files/uploads/test/picture.txt"
+          test -f "$RUNNER_TEMP/backup/last-success"
