@@ -1,5 +1,6 @@
 import React from 'react';
 import { ServiceProvider } from '../types';
+import { Check as CheckIcon } from 'lucide-react';
 
 interface DesktopBannerLayoutProps {
   brandingConfig?: { heroBannerUrl?: string; appIconUrl?: string };
@@ -13,9 +14,8 @@ interface DesktopBannerLayoutProps {
 const DESKTOP_BREAKPOINT = '(min-width: 1024px)';
 const LOGO_DARK = 'https://i.imgur.com/xHseJe9.jpeg'; // white wordmark on black
 
-// Palette: black and white, with one green reserved for things that matter (verification, codes).
-const GREEN = '#22C27A';
-const FONT = "'Geist', 'Inter', system-ui, sans-serif";
+// Palette: black and white, with one green (the brand token) reserved for things that matter (verification, codes).
+const FONT = "'Figtree', system-ui, sans-serif";
 
 /** True once mounted and above the desktop breakpoint. Starts false so the first paint
  * matches the mobile app, then syncs to the real viewport. */
@@ -38,23 +38,25 @@ interface PageProps {
   onOpenLogin: () => void;
 }
 
-const Check: React.FC<{ className?: string; color?: string }> = ({ className = 'w-4 h-4', color = GREEN }) => (
-  <svg className={className} viewBox="0 0 20 20" fill="none" aria-hidden="true">
-    <circle cx="10" cy="10" r="10" fill={color} />
-    <path d="M5.5 10.4l3 3 6-6.4" stroke="#000" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
+const Check: React.FC<{ className?: string; color?: string }> = ({ className = 'w-4 h-4', color }) => (
+  <span
+    className={`${className} inline-flex items-center justify-center rounded-full bg-brand text-black`}
+    style={color ? { background: color } : undefined}
+    aria-hidden="true"
+  >
+    <CheckIcon className="w-[70%] h-[70%]" strokeWidth={2.5} />
+  </span>
 );
 
 const Button: React.FC<{ onClick: () => void; variant?: 'solid' | 'green' | 'outline'; children: React.ReactNode }> = ({ onClick, variant = 'solid', children }) => {
   const styles = {
     solid: 'bg-white text-black hover:bg-neutral-200',
-    green: 'text-black hover:brightness-110',
+    green: 'bg-brand text-black hover:brightness-110',
     outline: 'border border-white/30 text-white hover:border-white hover:bg-white/5',
   }[variant];
   return (
     <button
       onClick={onClick}
-      style={variant === 'green' ? { background: GREEN } : undefined}
       className={`inline-flex items-center justify-center rounded-full px-6 py-3 text-[15px] font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${styles}`}
     >
       {children}
@@ -90,7 +92,7 @@ const Nav: React.FC<PageProps> = ({ currentUser, onOpenSignUp, onOpenLogin }) =>
 /** Product visual: a profile as customers see it. Clearly marked as an example. */
 const ExampleProfile: React.FC = () => (
   <div className="relative w-full max-w-[420px] mx-auto">
-    <div className="rounded-3xl bg-white text-black p-6 shadow-[0_30px_80px_-20px_rgba(34,194,122,0.35)]">
+    <div className="rounded-3xl bg-white text-black p-6 shadow-[0_30px_80px_-20px_rgba(6,193,103,0.35)]">
       <div className="flex items-start justify-between">
         <div className="flex items-center gap-4">
           <div className="w-14 h-14 rounded-full bg-black text-white flex items-center justify-center text-lg font-semibold">JK</div>
@@ -128,7 +130,7 @@ const ExampleProfile: React.FC = () => (
     </div>
     <div className="absolute -bottom-5 -left-6 rounded-2xl bg-black border border-white/15 px-4 py-3 text-sm shadow-xl">
       <p className="text-white/60">Sacco code</p>
-      <p className="font-mono font-semibold tracking-widest" style={{ color: GREEN }}>RTMS-7K2M</p>
+      <p className="font-mono font-semibold tracking-widest text-brand">RTMS-7K2M</p>
     </div>
   </div>
 );
@@ -260,7 +262,7 @@ const Features: React.FC = () => (
       <div className="mt-14 grid grid-cols-3 gap-x-10 gap-y-12">
         {FEATURES.map(f => (
           <div key={f.title}>
-            <div className="w-10 h-1 rounded-full" style={{ background: GREEN }} />
+            <div className="w-10 h-1 rounded-full bg-brand" />
             <h3 className="mt-5 text-lg font-semibold tracking-tight">{f.title}</h3>
             <p className="mt-2.5 text-neutral-600 leading-relaxed text-[15px]">{f.body}</p>
           </div>
@@ -290,7 +292,7 @@ const How: React.FC = () => (
       <ol className="mt-16 grid grid-cols-4 gap-0 border-t border-white/15">
         {STEPS.map((s, i) => (
           <li key={s.title} className="pt-8 pr-8 border-r border-white/10 last:border-r-0 pl-0 first:pl-0 [&:not(:first-child)]:pl-8">
-            <span className="font-mono text-sm" style={{ color: GREEN }}>{i + 1}</span>
+            <span className="font-mono text-sm text-brand">{i + 1}</span>
             <h3 className="mt-4 text-xl font-semibold tracking-tight">{s.title}</h3>
             <p className="mt-3 text-white/60 leading-relaxed text-[15px]">{s.body}</p>
           </li>
@@ -337,7 +339,7 @@ const Organizations: React.FC<PageProps> = ({ onOpenOrgSignUp }) => (
                 <p className="font-medium">{r.name}</p>
                 <p className="text-sm text-white/50">{r.note}</p>
               </div>
-              <span className="font-mono tracking-widest font-semibold text-[15px]" style={{ color: GREEN }}>{r.code}</span>
+              <span className="font-mono tracking-widest font-semibold text-[15px] text-brand">{r.code}</span>
             </div>
           ))}
         </div>
@@ -360,7 +362,7 @@ const Trust: React.FC = () => (
       <div className="mt-16 grid grid-cols-4 gap-10">
         {RULES.map(r => (
           <div key={r.title}>
-            <div className="w-10 h-1 rounded-full" style={{ background: GREEN }} />
+            <div className="w-10 h-1 rounded-full bg-brand" />
             <h3 className="mt-5 text-lg font-semibold tracking-tight">{r.title}</h3>
             <p className="mt-2.5 text-neutral-600 leading-relaxed text-[15px]">{r.body}</p>
           </div>
@@ -427,7 +429,7 @@ const DesktopBannerLayout: React.FC<DesktopBannerLayoutProps> = ({
   }
 
   return (
-    <div className="min-h-screen bg-slate-900 flex justify-center items-start overflow-y-auto">
+    <div className="min-h-screen bg-neutral-900 flex justify-center items-start overflow-y-auto">
       <div className="w-full max-w-md min-h-screen bg-white shadow-2xl relative flex flex-col">
         {children}
       </div>

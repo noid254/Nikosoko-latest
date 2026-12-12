@@ -56,7 +56,7 @@ const DocumentList: React.FC<DocumentListProps> = ({ mode, refreshKey, onOpenAss
             type="button"
             aria-pressed={kind === k.key}
             onClick={() => setKind(k.key)}
-            className={`text-xs font-semibold px-3 py-1.5 rounded-full border ${kind === k.key ? 'bg-brand-navy text-white border-brand-navy' : 'bg-white text-gray-600 border-gray-300'}`}
+            className={`text-xs font-semibold px-3 py-1.5 rounded-full border ${kind === k.key ? 'bg-ink text-white border-ink' : 'bg-white text-neutral-600 border-neutral-300'}`}
           >
             {k.label}
           </button>
@@ -69,21 +69,21 @@ const DocumentList: React.FC<DocumentListProps> = ({ mode, refreshKey, onOpenAss
           e.preventDefault();
           setApplied(typed);
         }}
-        className="bg-white rounded-xl shadow p-4 space-y-3"
+        className="bg-white rounded-2xl shadow-card p-4 space-y-3"
       >
         <div>
-          <label htmlFor={`${mode}-q`} className="block text-sm font-medium text-gray-700">
+          <label htmlFor={`${mode}-q`} className="block text-sm font-medium text-neutral-700">
             {mode === 'issued' ? 'Customer name, phone number, number or ID' : 'Shop, number or ID'}
           </label>
           <input id={`${mode}-q`} value={typed.q} onChange={(e) => setTyped({ ...typed, q: e.target.value })} maxLength={60} className={fieldClass} />
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label htmlFor={`${mode}-from`} className="block text-xs text-gray-500">From</label>
+            <label htmlFor={`${mode}-from`} className="block text-xs text-neutral-500">From</label>
             <input id={`${mode}-from`} type="date" value={typed.from} onChange={(e) => setTyped({ ...typed, from: e.target.value })} className={fieldClass} />
           </div>
           <div>
-            <label htmlFor={`${mode}-to`} className="block text-xs text-gray-500">To</label>
+            <label htmlFor={`${mode}-to`} className="block text-xs text-neutral-500">To</label>
             <input id={`${mode}-to`} type="date" value={typed.to} onChange={(e) => setTyped({ ...typed, to: e.target.value })} className={fieldClass} />
           </div>
         </div>
@@ -97,7 +97,7 @@ const DocumentList: React.FC<DocumentListProps> = ({ mode, refreshKey, onOpenAss
                 setApplied(EMPTY);
                 setKind('');
               }}
-              className="shrink-0 border border-gray-300 text-gray-700 font-semibold py-3 px-4 rounded-lg"
+              className="shrink-0 border border-neutral-300 text-neutral-700 font-semibold py-3 px-4 rounded-lg"
             >
               Clear
             </button>
@@ -106,38 +106,38 @@ const DocumentList: React.FC<DocumentListProps> = ({ mode, refreshKey, onOpenAss
       </form>
 
       {error && <p className="text-red-500 text-sm">{error}</p>}
-      {!error && items === null && <p className="text-sm text-gray-500">Loading…</p>}
+      {!error && items === null && <p className="text-sm text-neutral-500">Loading…</p>}
       {items !== null && items.length === 0 && (
-        <div className="bg-white rounded-xl shadow p-6 text-center text-gray-600">
+        <div className="bg-white rounded-2xl shadow-card p-6 text-center text-neutral-600">
           {filtered ? 'Nothing matches that search.' : mode === 'issued' ? 'You have not issued anything yet.' : 'Nothing has been issued to your number yet.'}
         </div>
       )}
 
       {items?.map((r) => (
-        <button key={r.id} onClick={() => setOpen(r)} data-testid="receipt-row" className="w-full text-left bg-white rounded-xl shadow p-4 hover:shadow-md transition-shadow">
+        <button key={r.id} onClick={() => setOpen(r)} data-testid="receipt-row" className="w-full text-left bg-white rounded-2xl shadow-card p-4 hover:shadow-raised transition-shadow">
           <div className="flex justify-between items-start gap-3">
             <div className="min-w-0">
-              <p className="font-semibold text-gray-900 truncate">
+              <p className="font-semibold text-neutral-900 truncate">
                 {who(r)}
-                {r.kind !== 'receipt' && <span className="ml-2 align-middle text-[10px] uppercase tracking-wide font-semibold text-gray-500 border border-gray-300 rounded-full px-2 py-0.5">{r.kind}</span>}
+                {r.kind !== 'receipt' && <span className="ml-2 align-middle text-2xs uppercase tracking-wide font-semibold text-neutral-500 border border-neutral-300 rounded-full px-2 py-0.5">{r.kind}</span>}
               </p>
-              <p className="text-xs text-gray-500">{r.number} · {r.uid}</p>
+              <p className="text-xs text-neutral-500">{r.number} · {r.uid}</p>
             </div>
             <div className="text-right shrink-0">
-              <p className="font-bold text-brand-navy">{formatKsh(r.amount)}</p>
+              <p className="font-bold text-ink">{formatKsh(r.amount)}</p>
               {r.cancelled && <p className="text-xs font-semibold text-red-700">Cancelled</p>}
-              {!r.cancelled && r.kind === 'quote' && r.decision && !r.invoiced && <p className={`text-xs font-semibold ${r.decision === 'accepted' ? 'text-green-700' : 'text-red-700'}`}>{r.decision === 'accepted' ? 'Accepted' : 'Declined'}</p>}
-              {!r.cancelled && r.kind === 'quote' && r.invoiced && <p className="text-xs font-semibold text-green-700">Invoiced</p>}
+              {!r.cancelled && r.kind === 'quote' && r.decision && !r.invoiced && <p className={`text-xs font-semibold ${r.decision === 'accepted' ? 'text-brand-700' : 'text-red-700'}`}>{r.decision === 'accepted' ? 'Accepted' : 'Declined'}</p>}
+              {!r.cancelled && r.kind === 'quote' && r.invoiced && <p className="text-xs font-semibold text-brand-700">Invoiced</p>}
               {!r.cancelled && r.kind === 'invoice' && r.balance_due !== null && (
-                <p className={`text-xs font-semibold ${r.balance_due <= 0 ? 'text-green-700' : 'text-amber-700'}`}>{r.balance_due <= 0 ? 'Paid' : `Balance ${formatKsh(r.balance_due)}`}</p>
+                <p className={`text-xs font-semibold ${r.balance_due <= 0 ? 'text-brand-700' : 'text-amber-700'}`}>{r.balance_due <= 0 ? 'Paid' : `Balance ${formatKsh(r.balance_due)}`}</p>
               )}
             </div>
           </div>
-          <p className="text-sm text-gray-700 mt-2 truncate">
+          <p className="text-sm text-neutral-700 mt-2 truncate">
             {r.first_item}
-            {r.item_count > 1 && <span className="text-gray-500"> and {r.item_count - 1} more</span>}
+            {r.item_count > 1 && <span className="text-neutral-500"> and {r.item_count - 1} more</span>}
           </p>
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-xs text-neutral-500 mt-1">
             {new Date(r.issued_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Africa/Nairobi' })}
             {when(r)}
             <span className="text-blue-600"> · View</span>

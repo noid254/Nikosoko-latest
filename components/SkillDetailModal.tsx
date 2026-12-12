@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { X, Star, Bike, Building2 } from 'lucide-react';
 import { OrgDetailModal } from './OrgDetailModal';
 
 export interface SkillDetailItem {
@@ -76,12 +77,12 @@ export const SkillDetailModal: React.FC<SkillDetailModalProps> = ({
   return (
     <>
       <div className="fixed inset-0 z-[140] flex items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-xs animate-fade-in font-sans">
-        <div className="bg-white border border-black rounded-xl shadow-xl w-full max-w-sm flex flex-col max-h-[85vh] overflow-hidden">
+        <div className="bg-white border border-black rounded-2xl shadow-raised w-full max-w-sm flex flex-col max-h-[85vh] overflow-hidden">
           
           {/* Minimal Black Header */}
           <div className="bg-black text-white px-3.5 py-2.5 flex items-center justify-between shrink-0 border-b border-neutral-800">
             <div className="min-w-0 pr-2">
-              <span className="text-[8.5px] font-bold uppercase tracking-widest text-neutral-400 block leading-tight">
+              <span className="text-3xs font-bold uppercase tracking-widest text-neutral-400 block leading-tight">
                 {isRentalOrUncertified ? 'Rated Service & Rental' : 'Skill & Certification'}
               </span>
               <h2 className="text-xs font-black text-white truncate uppercase tracking-wide">{title}</h2>
@@ -90,8 +91,9 @@ export const SkillDetailModal: React.FC<SkillDetailModalProps> = ({
               onClick={onClose}
               className="text-neutral-400 hover:text-white font-mono text-sm font-bold p-1 cursor-pointer shrink-0"
               title="Close"
+              aria-label="Close"
             >
-              ✕
+              <X className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
 
@@ -103,12 +105,12 @@ export const SkillDetailModal: React.FC<SkillDetailModalProps> = ({
               <div>
                 <div className="flex items-center gap-1.5">
                   <h3 className="font-black text-xs text-black leading-tight">{title}</h3>
-                  <span className="bg-black text-white text-[8px] font-black px-1.5 py-0.2 rounded uppercase">
+                  <span className="bg-black text-white text-3xs font-black px-1.5 py-0.2 rounded uppercase">
                     {isRentalOrUncertified ? 'Rated Skill' : 'Verified Cert'}
                   </span>
                 </div>
                 {skill.providerName && (
-                  <p className="text-[10px] text-neutral-500 font-medium mt-0.5">
+                  <p className="text-2xs text-neutral-500 font-medium mt-0.5">
                     Provider: <span className="text-black font-bold">{skill.providerName}</span>
                   </p>
                 )}
@@ -121,29 +123,29 @@ export const SkillDetailModal: React.FC<SkillDetailModalProps> = ({
             {/* IF RATED SKILL (e.g. Bike Rental): Customer Service & Ratings Card */}
             {isRentalOrUncertified ? (
               <div className="p-2.5 bg-neutral-50 border border-black rounded-lg space-y-1.5">
-                <div className="flex justify-between items-center text-[8.5px] font-black text-neutral-500 uppercase tracking-wider">
+                <div className="flex justify-between items-center text-3xs font-black text-neutral-500 uppercase tracking-wider">
                   <span>Customer Service Rating</span>
-                  <span className="text-black font-mono font-bold">{reviewsCount > 0 ? `★ ${Number(rating).toFixed(1)} / 5.0` : 'No ratings yet'}</span>
+                  <span className="text-black font-mono font-bold inline-flex items-center gap-0.5">{reviewsCount > 0 ? <><Star className="w-3 h-3 text-amber-500 fill-current" aria-hidden="true" />{`${Number(rating).toFixed(1)} / 5.0`}</> : 'No ratings yet'}</span>
                 </div>
 
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-xs font-black text-black">Customer Care & Quality Rating</p>
-                    <p className="text-[10px] text-neutral-600 font-medium">{reviewsCount > 0 ? `${reviewsCount} client rating${reviewsCount === 1 ? '' : 's'}` : 'Be the first to rate this service'}</p>
+                    <p className="text-2xs text-neutral-600 font-medium">{reviewsCount > 0 ? `${reviewsCount} client rating${reviewsCount === 1 ? '' : 's'}` : 'Be the first to rate this service'}</p>
                   </div>
-                  <span className="text-[9px] font-mono text-black font-bold bg-white px-2 py-0.5 rounded border border-neutral-300 shrink-0">
+                  <span className="text-3xs font-mono text-black font-bold bg-white px-2 py-0.5 rounded border border-neutral-300 shrink-0">
                     Safety Checked
                   </span>
                 </div>
 
-                <div className="p-1.5 bg-white rounded border border-dashed border-neutral-300 text-[9.5px] text-neutral-700 flex items-center justify-between font-bold">
-                  <span>🚴 Smooth Dispatch & Rental Service</span>
+                <div className="p-1.5 bg-white rounded border border-dashed border-neutral-300 text-3xs text-neutral-700 flex items-center justify-between font-bold">
+                  <span className="inline-flex items-center gap-1"><Bike className="w-3.5 h-3.5" aria-hidden="true" />Smooth Dispatch & Rental Service</span>
                 </div>
               </div>
             ) : (
               /* IF FORMAL CERTIFIED SKILL (e.g. Taxi Driver, Lab Tech): Cert & Institution Card */
               <div className="p-2.5 bg-neutral-50 border border-black rounded-lg space-y-1.5">
-                <div className="flex justify-between items-center text-[8.5px] font-black text-neutral-500 uppercase tracking-wider">
+                <div className="flex justify-between items-center text-3xs font-black text-neutral-500 uppercase tracking-wider">
                   <span>Certification & Institution</span>
                   {year && <span className="text-black font-mono">Class of {year}</span>}
                 </div>
@@ -151,8 +153,8 @@ export const SkillDetailModal: React.FC<SkillDetailModalProps> = ({
                 <div>
                   <p className="text-xs font-black text-black">{certName || 'No certificate details added'}</p>
                   <div className="flex items-center justify-between gap-1 mt-0.5">
-                    <p className="text-[10.5px] font-bold text-neutral-700">{school}</p>
-                    {licenseNo && <span className="text-[8.5px] font-mono text-black font-bold bg-white px-1.5 py-0.5 rounded border border-neutral-300 shrink-0">
+                    <p className="text-2xs font-bold text-neutral-700">{school}</p>
+                    {licenseNo && <span className="text-3xs font-mono text-black font-bold bg-white px-1.5 py-0.5 rounded border border-neutral-300 shrink-0">
                       Lic #{licenseNo}
                     </span>}
                   </div>
@@ -162,10 +164,10 @@ export const SkillDetailModal: React.FC<SkillDetailModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowOrgModal(true)}
-                  className="w-full mt-1 py-1.5 px-2 bg-black text-white hover:bg-neutral-800 rounded font-bold text-[9.5px] uppercase tracking-wider flex items-center justify-between transition-all cursor-pointer group active:scale-98"
+                  className="w-full mt-1 py-1.5 px-2 bg-black text-white hover:bg-neutral-800 rounded font-bold text-3xs uppercase tracking-wider flex items-center justify-between transition-all cursor-pointer group active:scale-98"
                 >
                   <span className="flex items-center gap-1">
-                    <span>🏢</span>
+                    <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Read About {school.split(' ')[0]} & See Offers</span>
                   </span>
                   <span className="text-xs font-mono group-hover:translate-x-0.5 transition-transform">&rarr;</span>
@@ -176,10 +178,10 @@ export const SkillDetailModal: React.FC<SkillDetailModalProps> = ({
             {/* Experience / Description */}
             {description && (
               <div className="space-y-0.5">
-                <span className="text-[9px] font-bold text-neutral-400 uppercase tracking-wider block">
+                <span className="text-3xs font-bold text-neutral-400 uppercase tracking-wider block">
                   Overview & Details
                 </span>
-                <p className="text-[11px] text-neutral-800 leading-relaxed font-normal bg-white p-2 rounded-lg border border-dashed border-neutral-300">
+                <p className="text-2xs text-neutral-800 leading-relaxed font-normal bg-white p-2 rounded-lg border border-dashed border-neutral-300">
                   {description}
                 </p>
               </div>
@@ -188,10 +190,10 @@ export const SkillDetailModal: React.FC<SkillDetailModalProps> = ({
             {/* Interactive Work / Equipment Gallery */}
             <div className="space-y-1.5 pt-1">
               <div className="flex justify-between items-center">
-                <span className="text-[9px] font-bold text-neutral-400 uppercase tracking-wider">
+                <span className="text-3xs font-bold text-neutral-400 uppercase tracking-wider">
                   {isRentalOrUncertified ? 'Equipment & Service Gallery' : 'Work Gallery'} ({portfolio.length})
                 </span>
-                <span className="text-[9px] text-neutral-500 font-medium">Tap to enlarge</span>
+                <span className="text-3xs text-neutral-500 font-medium">Tap to enlarge</span>
               </div>
 
               <div className="grid grid-cols-3 gap-1.5">
@@ -218,7 +220,7 @@ export const SkillDetailModal: React.FC<SkillDetailModalProps> = ({
           <div className="p-2.5 bg-neutral-50 border-t border-neutral-200 shrink-0 flex items-center gap-2">
             <button
               onClick={onClose}
-              className="flex-1 py-2 bg-white text-neutral-700 hover:text-black border border-neutral-300 font-bold text-[10px] uppercase tracking-wider rounded-lg transition-all cursor-pointer"
+              className="flex-1 py-2 bg-white text-neutral-700 hover:text-black border border-neutral-300 font-bold text-2xs uppercase tracking-wider rounded-lg transition-all cursor-pointer"
             >
               Close
             </button>
@@ -228,7 +230,7 @@ export const SkillDetailModal: React.FC<SkillDetailModalProps> = ({
                   onClose();
                   onBookOrContact();
                 }}
-                className="flex-1 py-2 bg-black text-white hover:bg-neutral-800 font-black text-[10px] uppercase tracking-wider rounded-lg transition-all shadow-xs cursor-pointer active:scale-95"
+                className="flex-1 py-2 bg-black text-white hover:bg-neutral-800 font-black text-2xs uppercase tracking-wider rounded-lg transition-all shadow-xs cursor-pointer active:scale-95"
               >
                 {isRentalOrUncertified ? 'Rent / Book Service →' : 'Book Skill →'}
               </button>
@@ -249,12 +251,12 @@ export const SkillDetailModal: React.FC<SkillDetailModalProps> = ({
                 className="max-w-full max-h-[70vh] rounded-lg border border-neutral-700 shadow-2xl object-contain"
               />
               <div className="flex justify-between items-center w-full mt-3 px-2 text-white text-xs">
-                <span className="font-mono text-[10px] text-neutral-400">
+                <span className="font-mono text-2xs text-neutral-400">
                   Sample {activeImageIndex + 1} of {portfolio.length}
                 </span>
                 <button 
                   onClick={() => setActiveImageIndex(null)}
-                  className="bg-white text-black font-extrabold text-[10px] px-3 py-1 rounded uppercase cursor-pointer"
+                  className="bg-white text-black font-extrabold text-2xs px-3 py-1 rounded uppercase cursor-pointer"
                 >
                   Close Preview
                 </button>

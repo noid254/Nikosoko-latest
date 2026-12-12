@@ -124,7 +124,7 @@ export function calculateTrustAndRanking(provider: Partial<ServiceProvider> | nu
       id: 'skill-certified',
       label: 'Accredited Pro (NITA/EPRA)',
       icon: '🎓',
-      color: 'bg-emerald-600 text-white border-emerald-700',
+      color: 'bg-brand-600 text-white border-brand-700',
       type: 'skill'
     });
   } else {
@@ -172,7 +172,7 @@ export function calculateTrustAndRanking(provider: Partial<ServiceProvider> | nu
       id: 'community-endorsed',
       label: 'Community Endorsed',
       icon: '🤝',
-      color: 'bg-emerald-800 text-emerald-100 border-emerald-600',
+      color: 'bg-brand-800 text-brand-100 border-brand-600',
       type: 'referral'
     });
   }

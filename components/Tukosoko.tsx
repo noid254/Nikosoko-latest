@@ -1,47 +1,32 @@
 import React, { useState, useMemo } from 'react';
 import type { CatalogueItem, ServiceProvider, CurrentPage } from '../types';
 import { getDisplayRating } from '../utils/trustEngine';
+import { ArrowRight, BadgeCheck, Bell, BookOpen, Calendar, Camera, ChevronLeft, ChevronRight, Clock, Droplet, Footprints, KeyRound, LayoutGrid, MapPin, Phone, RefreshCw, Scissors, Search, Settings, ShoppingCart, Star, Truck, Tv, Wrench, X, Zap } from 'lucide-react';
 
-const BackIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
-  </svg>
-);
+const BackIcon = () => <ChevronLeft className="w-6 h-6" aria-hidden="true" />;
 
-const SearchIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-  </svg>
-);
+const SearchIcon = () => <Search className="w-5 h-5 text-neutral-400" aria-hidden="true" />;
 
-const CallIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-  </svg>
-);
+const CallIcon = () => <Phone className="w-4 h-4" aria-hidden="true" />;
 
 const WhatsAppIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 fill-current" viewBox="0 0 24 24">
+  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
     <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.894 11.892-1.99 0-3.903-.52-5.586-1.456l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 4.315 1.731 6.086l.474 1.039-1.04 3.833 3.855-1.017z" />
   </svg>
 );
 
-const StarIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5 text-amber-400 fill-current" viewBox="0 0 20 20">
-    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-  </svg>
-);
+const StarIcon = () => <Star className="w-3.5 h-3.5 text-amber-400 fill-current" aria-hidden="true" />;
 
 const SERVICE_CATEGORIES = [
-  { id: 'all', label: 'All Services', icon: '⚡' },
-  { id: 'Tutoring', label: 'Tutoring & Lessons', icon: '📚' },
-  { id: 'Refills', label: 'Refills (Water & Gas)', icon: '💧' },
-  { id: 'TV Mounting', label: 'TV Mounting', icon: '📺' },
-  { id: 'Key Cutter', label: 'Key Cutter', icon: '🔑' },
-  { id: 'Braiding', label: 'Braiding', icon: '💇' },
-  { id: 'Electrical', label: 'Electrical', icon: '⚡' },
-  { id: 'Plumbing', label: 'Plumbing', icon: '🚰' },
-  { id: 'Shoe Repair', label: 'Shoe Repair', icon: '👟' },
+  { id: 'all', label: 'All Services', icon: LayoutGrid },
+  { id: 'Tutoring', label: 'Tutoring & Lessons', icon: BookOpen },
+  { id: 'Refills', label: 'Refills (Water & Gas)', icon: Droplet },
+  { id: 'TV Mounting', label: 'TV Mounting', icon: Tv },
+  { id: 'Key Cutter', label: 'Key Cutter', icon: KeyRound },
+  { id: 'Braiding', label: 'Braiding', icon: Scissors },
+  { id: 'Electrical', label: 'Electrical', icon: Zap },
+  { id: 'Plumbing', label: 'Plumbing', icon: Wrench },
+  { id: 'Shoe Repair', label: 'Shoe Repair', icon: Footprints },
 ];
 
 interface TukosokoItemCardProps {
@@ -59,9 +44,9 @@ const TukosokoItemCard: React.FC<TukosokoItemCardProps> = ({ item, provider, onC
   return (
     <div 
       onClick={onClick} 
-      className="bg-white rounded-2xl border border-gray-100 shadow-xs overflow-hidden cursor-pointer group hover:shadow-md hover:border-gray-200 transition-all flex flex-col justify-between"
+      className="bg-white rounded-2xl border border-neutral-100 shadow-card overflow-hidden cursor-pointer group hover:shadow-raised hover:border-neutral-200 transition-all flex flex-col justify-between"
     >
-      <div className="relative h-28 sm:h-32 bg-gray-100 overflow-hidden">
+      <div className="relative h-28 sm:h-32 bg-neutral-100 overflow-hidden">
         <img 
           src={item.imageUrls[0] || 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=400'} 
           alt={item.title} 
@@ -71,8 +56,9 @@ const TukosokoItemCard: React.FC<TukosokoItemCardProps> = ({ item, provider, onC
         {/* Refill Badge */}
         {isRefill && (
           <div className="absolute top-1.5 left-1.5 flex items-center gap-1">
-            <span className="text-[8px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md backdrop-blur-xs text-white bg-emerald-600/90">
-              🔄 Refill
+            <span className="inline-flex items-center gap-1 text-3xs font-black uppercase tracking-wider px-2 py-0.5 rounded-md backdrop-blur-xs text-white bg-brand-600/90">
+              <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+              Refill
             </span>
           </div>
         )}
@@ -80,48 +66,50 @@ const TukosokoItemCard: React.FC<TukosokoItemCardProps> = ({ item, provider, onC
         {/* Top Right Badges */}
         <div className="absolute top-1.5 right-1.5 flex items-center gap-1">
           {photoCount > 1 && (
-            <span className="bg-black/60 backdrop-blur-xs text-white text-[8px] font-bold px-1.5 py-0.5 rounded-md">
-              📷 {photoCount}
+            <span className="inline-flex items-center gap-1 bg-black/60 backdrop-blur-xs text-white text-3xs font-bold px-1.5 py-0.5 rounded-md">
+              <Camera className="w-3.5 h-3.5" aria-hidden="true" />
+              {photoCount}
             </span>
           )}
           {item.isVerified && (
-            <span className="bg-blue-600 text-white text-[8px] font-black px-1.5 py-0.5 rounded-md shadow-2xs">
-              ✓ Verified
+            <span className="inline-flex items-center gap-1 bg-blue-600 text-white text-3xs font-black px-1.5 py-0.5 rounded-md shadow-2xs">
+              <BadgeCheck className="w-3.5 h-3.5" aria-hidden="true" />
+              Verified
             </span>
           )}
         </div>
 
         {/* Floating Price Tag */}
-        <div className="absolute bottom-1.5 left-1.5 bg-white/95 backdrop-blur-xs text-brand-navy font-black text-xs px-2 py-0.5 rounded-lg shadow-2xs border border-gray-100">
+        <div className="absolute bottom-1.5 left-1.5 bg-white/95 backdrop-blur-xs text-ink font-black text-xs px-2 py-0.5 rounded-lg shadow-2xs border border-neutral-100">
           {item.price}
         </div>
       </div>
 
       <div className="p-2.5 flex flex-col justify-between flex-1">
         <div>
-          <h3 className="font-extrabold text-gray-900 text-[11px] line-clamp-2 leading-tight group-hover:text-blue-600 transition-colors">
+          <h3 className="font-extrabold text-neutral-900 text-2xs line-clamp-2 leading-tight group-hover:text-blue-600 transition-colors">
             {item.title}
           </h3>
-          <p className="text-[9px] text-gray-500 line-clamp-1 mt-1 font-medium leading-tight">
+          <p className="text-3xs text-neutral-500 line-clamp-1 mt-1 font-medium leading-tight">
             {item.description}
           </p>
         </div>
 
-        <div className="mt-2 pt-2 border-t border-gray-100 space-y-1">
+        <div className="mt-2 pt-2 border-t border-neutral-100 space-y-1">
           {provider && (
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1 min-w-0">
                 <img 
                   src={provider.shopDetails?.logo || provider.avatarUrl} 
                   alt={provider.name} 
-                  className="w-4 h-4 rounded-full object-cover border border-gray-200" 
+                  className="w-4 h-4 rounded-full object-cover border border-neutral-200" 
                 />
-                <span className="text-[9px] text-gray-700 font-bold truncate max-w-[80px]">
+                <span className="text-3xs text-neutral-700 font-bold truncate max-w-[80px]">
                   {provider.shopDetails?.name || provider.name}
                 </span>
               </div>
               {dr.show && (
-                <div className="flex items-center gap-0.5 text-[9px] font-bold text-gray-600">
+                <div className="flex items-center gap-0.5 text-3xs font-bold text-neutral-600">
                   <StarIcon />
                   <span>{dr.value.toFixed(1)}</span>
                 </div>
@@ -129,9 +117,19 @@ const TukosokoItemCard: React.FC<TukosokoItemCardProps> = ({ item, provider, onC
             </div>
           )}
 
-          <div className="flex items-center justify-between text-[8px] text-gray-400 font-semibold">
-            <span>{distance != null ? `📍 ${distance} km away` : ''}</span>
-            <span className="text-blue-600 font-extrabold uppercase tracking-wider group-hover:underline">Order ➔</span>
+          <div className="flex items-center justify-between text-3xs text-neutral-400 font-semibold">
+            <span className="inline-flex items-center gap-1">
+              {distance != null && (
+                <>
+                  <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                  {distance} km away
+                </>
+              )}
+            </span>
+            <span className="inline-flex items-center gap-0.5 text-blue-600 font-extrabold uppercase tracking-wider group-hover:underline">
+              Order
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </span>
           </div>
         </div>
       </div>
@@ -202,20 +200,21 @@ const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-xs flex justify-center items-end sm:items-center z-50 animate-fade-in p-0 sm:p-4" onClick={onClose}>
       <div 
-        className="bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl w-full max-w-md h-[92vh] sm:h-[85vh] flex flex-col overflow-hidden animate-slide-in-up border border-gray-100"
+        className="bg-white rounded-t-3xl sm:rounded-3xl shadow-sheet w-full max-w-md h-[92vh] sm:h-[85vh] flex flex-col overflow-hidden animate-slide-in-up border border-neutral-100"
         onClick={e => e.stopPropagation()}
       >
         {/* Top Header Controls */}
-        <div className="p-3 bg-white border-b border-gray-100 flex items-center justify-between relative z-10">
+        <div className="p-3 bg-white border-b border-neutral-100 flex items-center justify-between relative z-10">
           <button 
             onClick={onClose} 
-            className="w-9 h-9 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 flex items-center justify-center font-bold text-sm transition-colors"
+            aria-label="Close"
+            className="w-9 h-9 rounded-full bg-neutral-100 text-neutral-700 hover:bg-neutral-200 flex items-center justify-center font-bold text-sm transition-colors"
           >
-            ✕
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
           <div className="text-center">
-            <span className="text-[10px] font-black uppercase text-brand-navy tracking-widest block leading-none">Service E-Commerce Detail</span>
-            <span className="text-[9px] font-semibold text-gray-400">Tukosoko Neighborhood Catalogue</span>
+            <span className="text-2xs font-black uppercase text-ink tracking-widest block leading-none">Service E-Commerce Detail</span>
+            <span className="text-3xs font-semibold text-neutral-400">Tukosoko Neighborhood Catalogue</span>
           </div>
           <div className="w-9 h-9"></div>
         </div>
@@ -224,7 +223,7 @@ const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
         <div className="flex-1 overflow-y-auto no-scrollbar space-y-4 pb-28">
           
           {/* Main Photo Gallery */}
-          <div className="relative bg-gray-900 h-64 sm:h-72 w-full flex items-center justify-center overflow-hidden">
+          <div className="relative bg-neutral-900 h-64 sm:h-72 w-full flex items-center justify-center overflow-hidden">
             <img 
               src={images[activeImageIndex]} 
               alt={item.title} 
@@ -232,14 +231,16 @@ const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
             />
 
             {/* Photo Index Tag */}
-            <div className="absolute bottom-3 right-3 bg-black/70 backdrop-blur-md text-white text-[10px] font-black px-2.5 py-1 rounded-xl shadow-xs">
-              📷 {activeImageIndex + 1} / {images.length}
+            <div className="absolute bottom-3 right-3 inline-flex items-center gap-1 bg-black/70 backdrop-blur-md text-white text-2xs font-black px-2.5 py-1 rounded-xl shadow-xs">
+              <Camera className="w-3.5 h-3.5" aria-hidden="true" />
+              {activeImageIndex + 1} / {images.length}
             </div>
 
             {/* Verification Badge */}
             {item.isVerified && (
-              <div className="absolute top-3 left-3 bg-blue-600 text-white font-black text-[9px] uppercase tracking-widest px-2.5 py-1 rounded-lg shadow-md flex items-center gap-1">
-                <span>✓ Verified Service</span>
+              <div className="absolute top-3 left-3 bg-blue-600 text-white font-black text-3xs uppercase tracking-widest px-2.5 py-1 rounded-lg shadow-md flex items-center gap-1">
+                <BadgeCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Verified Service</span>
               </div>
             )}
 
@@ -248,15 +249,17 @@ const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
               <>
                 <button 
                   onClick={() => setActiveImageIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1))}
+                  aria-label="Previous photo"
                   className="absolute left-2 bg-black/50 hover:bg-black/80 text-white p-2 rounded-full backdrop-blur-xs text-xs font-bold"
                 >
-                  ◀
+                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                 </button>
                 <button 
                   onClick={() => setActiveImageIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1))}
+                  aria-label="Next photo"
                   className="absolute right-2 bg-black/50 hover:bg-black/80 text-white p-2 rounded-full backdrop-blur-xs text-xs font-bold"
                 >
-                  ▶
+                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
                 </button>
               </>
             )}
@@ -270,7 +273,7 @@ const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
                   key={idx}
                   onClick={() => setActiveImageIndex(idx)}
                   className={`w-14 h-14 rounded-xl overflow-hidden border-2 flex-shrink-0 transition-all ${
-                    idx === activeImageIndex ? 'border-brand-navy scale-105 shadow-sm' : 'border-gray-200 opacity-60'
+                    idx === activeImageIndex ? 'border-ink scale-105 shadow-sm' : 'border-neutral-200 opacity-60'
                   }`}
                 >
                   <img src={img} alt="" className="w-full h-full object-cover" />
@@ -283,53 +286,53 @@ const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
           <div className="px-5 space-y-3">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <span className="text-[10px] font-black uppercase text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md tracking-wider">
+                <span className="text-2xs font-black uppercase text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md tracking-wider">
                   {item.category || 'Service'}
                 </span>
-                <h1 className="text-xl font-black text-gray-900 mt-2 leading-snug">{item.title}</h1>
+                <h1 className="text-xl font-black text-neutral-900 mt-2 leading-snug">{item.title}</h1>
               </div>
               <div className="text-right flex-shrink-0">
-                <span className="text-2xl font-black text-brand-navy block">{item.price}</span>
-                <span className="text-[9px] font-bold text-gray-400 uppercase">Fixed Rate</span>
+                <span className="text-2xl font-black text-ink block">{item.price}</span>
+                <span className="text-3xs font-bold text-neutral-400 uppercase">Fixed Rate</span>
               </div>
             </div>
 
             {/* Service Highlights Box */}
-            <div className="grid grid-cols-2 gap-2 bg-gray-50 p-3 rounded-2xl border border-gray-100 text-xs">
+            <div className="grid grid-cols-2 gap-2 bg-neutral-50 p-3 rounded-2xl border border-neutral-100 text-xs">
               <div className="flex items-center gap-2">
-                <span className="text-base">📍</span>
+                <MapPin className="w-4 h-4 text-neutral-500" aria-hidden="true" />
                 <div>
-                  <p className="text-[9px] font-black text-gray-400 uppercase">Proximity</p>
-                  <p className="font-bold text-gray-800">{provider?.distanceKm || 0.8} km away</p>
+                  <p className="text-3xs font-black text-neutral-400 uppercase">Proximity</p>
+                  <p className="font-bold text-neutral-800">{provider?.distanceKm || 0.8} km away</p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-base">⏱️</span>
+                <Clock className="w-4 h-4 text-neutral-500" aria-hidden="true" />
                 <div>
-                  <p className="text-[9px] font-black text-gray-400 uppercase">Estimated Time</p>
-                  <p className="font-bold text-gray-800">{item.duration || '30-45 mins'}</p>
+                  <p className="text-3xs font-black text-neutral-400 uppercase">Estimated Time</p>
+                  <p className="font-bold text-neutral-800">{item.duration || '30-45 mins'}</p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-base">⭐</span>
+                <Star className="w-4 h-4 text-neutral-500" aria-hidden="true" />
                 <div>
-                  <p className="text-[9px] font-black text-gray-400 uppercase">Professional Rating</p>
-                  <p className="font-bold text-gray-800">{getDisplayRating(provider).show ? `${getDisplayRating(provider).value.toFixed(1)} / 5.0` : 'New'}</p>
+                  <p className="text-3xs font-black text-neutral-400 uppercase">Professional Rating</p>
+                  <p className="font-bold text-neutral-800">{getDisplayRating(provider).show ? `${getDisplayRating(provider).value.toFixed(1)} / 5.0` : 'New'}</p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-base">🚚</span>
+                <Truck className="w-4 h-4 text-neutral-500" aria-hidden="true" />
                 <div>
-                  <p className="text-[9px] font-black text-gray-400 uppercase">Delivery / Travel</p>
-                  <p className="font-bold text-emerald-700">{item.discountInfo || 'Doorstep Service'}</p>
+                  <p className="text-3xs font-black text-neutral-400 uppercase">Delivery / Travel</p>
+                  <p className="font-bold text-brand-700">{item.discountInfo || 'Doorstep Service'}</p>
                 </div>
               </div>
             </div>
 
             {/* Full Service Description */}
             <div className="pt-2">
-              <h3 className="text-xs font-black uppercase tracking-wider text-gray-800 mb-1.5">Service Overview</h3>
-              <p className="text-xs text-gray-700 leading-relaxed font-medium bg-white p-3 rounded-2xl border border-gray-100">
+              <h3 className="text-xs font-black uppercase tracking-wider text-neutral-800 mb-1.5">Service Overview</h3>
+              <p className="text-xs text-neutral-700 leading-relaxed font-medium bg-white p-3 rounded-2xl border border-neutral-100">
                 {item.description}
               </p>
             </div>
@@ -337,13 +340,13 @@ const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
             {/* Provider Summary Card */}
             {provider && (
               <div className="pt-2">
-                <h3 className="text-xs font-black uppercase tracking-wider text-gray-800 mb-2">Listed By Professional</h3>
+                <h3 className="text-xs font-black uppercase tracking-wider text-neutral-800 mb-2">Listed By Professional</h3>
                 <div 
                   onClick={() => {
                     onClose();
                     onSelectProvider(provider);
                   }}
-                  className="flex items-center justify-between bg-gray-50 p-3 rounded-2xl border border-gray-200 hover:bg-gray-100 transition-colors cursor-pointer group"
+                  className="flex items-center justify-between bg-neutral-50 p-3 rounded-2xl border border-neutral-200 hover:bg-neutral-100 transition-colors cursor-pointer group"
                 >
                   <div className="flex items-center gap-3">
                     <img 
@@ -352,13 +355,14 @@ const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
                       className="w-11 h-11 rounded-full object-cover border-2 border-white shadow-xs" 
                     />
                     <div>
-                      <h4 className="font-bold text-xs text-gray-900 group-hover:underline">{provider.name}</h4>
-                      <p className="text-[10px] text-gray-500 font-semibold">{provider.service}</p>
-                      <p className="text-[9px] text-gray-400 mt-0.5">{provider.location}</p>
+                      <h4 className="font-bold text-xs text-neutral-900 group-hover:underline">{provider.name}</h4>
+                      <p className="text-2xs text-neutral-500 font-semibold">{provider.service}</p>
+                      <p className="text-3xs text-neutral-400 mt-0.5">{provider.location}</p>
                     </div>
                   </div>
-                  <span className="text-xs font-black text-brand-navy bg-white px-3 py-1.5 rounded-xl border border-gray-200 shadow-2xs group-hover:bg-brand-navy group-hover:text-white transition-colors">
-                    Profile ➔
+                  <span className="inline-flex items-center gap-1 text-xs font-black text-ink bg-white px-3 py-1.5 rounded-xl border border-neutral-200 shadow-2xs group-hover:bg-ink group-hover:text-white transition-colors">
+                    Profile
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </span>
                 </div>
               </div>
@@ -368,11 +372,11 @@ const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
         </div>
 
         {/* Fixed Bottom Action Bar */}
-        <div className="p-4 bg-white border-t border-gray-100 shadow-2xl flex items-center gap-2">
+        <div className="p-4 bg-white border-t border-neutral-100 shadow-2xl flex items-center gap-2">
           {provider?.phone && (
             <button 
               onClick={handleCall}
-              className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-900 py-3.5 px-3 rounded-2xl font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-xs"
+              className="flex-1 bg-neutral-100 hover:bg-neutral-200 text-neutral-900 py-3.5 px-3 rounded-2xl font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-xs"
             >
               <CallIcon />
               <span>Call</span>
@@ -382,7 +386,7 @@ const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
           {provider?.phone && (
             <button 
               onClick={handleWhatsApp}
-              className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-3.5 px-3 rounded-2xl font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-md"
+              className="flex-1 bg-brand-600 hover:bg-brand-700 text-white py-3.5 px-3 rounded-2xl font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-md"
             >
               <WhatsAppIcon />
               <span>WhatsApp</span>
@@ -392,9 +396,10 @@ const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
           {provider && (
             <button 
               onClick={handleBook}
-              className="flex-1 bg-brand-navy hover:bg-black text-white py-3.5 px-3 rounded-2xl font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-md"
+              className="flex-1 bg-ink hover:bg-black text-white py-3.5 px-3 rounded-2xl font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-md"
             >
-              <span>📅 Book</span>
+              <Calendar className="w-4 h-4" aria-hidden="true" />
+              <span>Book</span>
             </button>
           )}
         </div>
@@ -463,7 +468,7 @@ interface SellServicePageProps {
   onAuthClick: () => void;
 }
 
-const SELL_FIELD = 'w-full bg-gray-50 border border-gray-200 focus:border-brand-navy rounded-xl px-4 py-3 text-sm text-gray-900 focus:outline-none focus:bg-white transition-all';
+const SELL_FIELD = 'w-full bg-neutral-50 border border-neutral-200 focus:border-ink rounded-xl px-4 py-3 text-sm text-neutral-900 focus:outline-none focus:bg-white transition-all';
 const SELL_CATEGORIES = [
   { id: 'Tutoring', label: 'Tutoring / Tuition', icon: '\uD83D\uDCDA' },
   { id: 'TV Mounting', label: 'TV Wall Mount', icon: '\uD83D\uDCFA' },
@@ -523,18 +528,18 @@ const SellServicePage: React.FC<SellServicePageProps> = ({
     <div className="bg-white min-h-screen font-sans flex flex-col">
 
       {/* Header */}
-      <header className="bg-white border-b border-gray-100 sticky top-0 z-40 px-4 py-3 flex items-center gap-3">
-        <button type="button" onClick={onBack} className="p-2 rounded-xl text-gray-600 hover:bg-gray-100 transition-colors cursor-pointer">
+      <header className="bg-white border-b border-neutral-100 sticky top-0 z-40 px-4 py-3 flex items-center gap-3">
+        <button type="button" onClick={onBack} className="p-2 rounded-xl text-neutral-600 hover:bg-neutral-100 transition-colors cursor-pointer">
           <BackIcon />
         </button>
-        <h1 className="text-sm font-bold text-gray-900">List a service</h1>
+        <h1 className="text-sm font-bold text-neutral-900">List a service</h1>
       </header>
 
       {/* Auth notice */}
       {!currentUser && (
         <div className="mx-4 mt-4 bg-amber-50 border border-amber-200 p-3 rounded-xl flex items-center justify-between">
           <p className="text-sm text-amber-900 font-medium">Sign in to publish</p>
-          <button type="button" onClick={onAuthClick} className="bg-brand-navy text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">
+          <button type="button" onClick={onAuthClick} className="bg-ink text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">
             Sign In
           </button>
         </div>
@@ -544,14 +549,14 @@ const SellServicePage: React.FC<SellServicePageProps> = ({
       <div className="flex-1 px-4 pt-5 pb-32 space-y-4">
 
         <div>
-          <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Category</label>
+          <label className="block text-xs font-semibold text-neutral-500 uppercase tracking-wide mb-1.5">Category</label>
           <select value={category} onChange={e => { const c = e.target.value; setCategory(c); if (c === 'Machine') setRateUnit('/ hour'); }} className={SELL_FIELD}>
             {SELL_CATEGORIES.map(c => <option key={c.id} value={c.id}>{c.icon} {c.label}</option>)}
           </select>
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">
+          <label className="block text-xs font-semibold text-neutral-500 uppercase tracking-wide mb-1.5">
             {category === 'Machine' ? 'Machine / task name' : 'Service name'}
           </label>
           <input
@@ -566,7 +571,7 @@ const SellServicePage: React.FC<SellServicePageProps> = ({
 
         <div className="flex gap-3">
           <div className="flex-1">
-            <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Price (Ksh)</label>
+            <label className="block text-xs font-semibold text-neutral-500 uppercase tracking-wide mb-1.5">Price (Ksh)</label>
             <input
               type="number"
               inputMode="numeric"
@@ -578,7 +583,7 @@ const SellServicePage: React.FC<SellServicePageProps> = ({
             />
           </div>
           <div className="flex-1">
-            <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Unit</label>
+            <label className="block text-xs font-semibold text-neutral-500 uppercase tracking-wide mb-1.5">Unit</label>
             <select value={rateUnit} onChange={e => setRateUnit(e.target.value)} className={SELL_FIELD}>
               {SELL_UNITS.map(u => <option key={u.id} value={u.id}>{u.label}</option>)}
             </select>
@@ -586,7 +591,7 @@ const SellServicePage: React.FC<SellServicePageProps> = ({
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Description <span className="normal-case font-normal text-gray-400">(optional)</span></label>
+          <label className="block text-xs font-semibold text-neutral-500 uppercase tracking-wide mb-1.5">Description <span className="normal-case font-normal text-neutral-400">(optional)</span></label>
           <textarea
             rows={3}
             value={description}
@@ -600,11 +605,11 @@ const SellServicePage: React.FC<SellServicePageProps> = ({
 
         {/* Machine hint */}
         {category === 'Machine' && (
-          <div className="border border-gray-200 rounded-xl p-4 flex items-start gap-3 bg-gray-50">
-            <span className="text-xl mt-0.5">⚙️</span>
+          <div className="border border-neutral-200 rounded-xl p-4 flex items-start gap-3 bg-neutral-50">
+            <Settings className="w-5 h-5 mt-0.5 text-neutral-500" aria-hidden="true" />
             <div>
-              <p className="text-sm font-semibold text-gray-700">Listing idle machine time</p>
-              <p className="text-xs text-gray-500 mt-1 leading-relaxed">
+              <p className="text-sm font-semibold text-neutral-700">Listing idle machine time</p>
+              <p className="text-xs text-neutral-500 mt-1 leading-relaxed">
                 Set the rate per hour (or per job for fixed tasks). Add a photo of the machine. Clients book through your profile.
               </p>
             </div>
@@ -614,12 +619,12 @@ const SellServicePage: React.FC<SellServicePageProps> = ({
       </div>
 
       {/* Sticky publish button */}
-      <div className="fixed bottom-0 inset-x-0 bg-white border-t border-gray-100 px-4 py-4">
+      <div className="fixed bottom-0 inset-x-0 bg-white border-t border-neutral-100 px-4 py-4">
         <button
           type="button"
           onClick={handleSubmit}
           disabled={!title.trim() || !priceAmount || Number(priceAmount) <= 0}
-          className="w-full bg-brand-navy text-white font-bold py-3.5 rounded-xl text-sm uppercase tracking-wide transition-all disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+          className="w-full bg-ink text-white font-bold py-3.5 rounded-xl text-sm uppercase tracking-wide transition-all disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
         >
           Publish
         </button>
@@ -740,44 +745,42 @@ const Tukosoko: React.FC<TukosokoProps> = ({
   }
 
   return (
-    <div className="bg-gray-50 min-h-screen font-sans pb-28 max-w-md mx-auto border-x border-gray-100 relative">
+    <div className="bg-neutral-50 min-h-screen font-sans pb-28 max-w-md mx-auto border-x border-neutral-100 relative">
       
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-brand-navy text-white px-4 py-2.5 rounded-2xl shadow-2xl text-xs font-black flex items-center gap-2 border border-amber-400 animate-bounce">
+        <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-ink text-white px-4 py-2.5 rounded-2xl shadow-raised text-xs font-black flex items-center gap-2 border border-amber-400 animate-bounce">
           <span>{toastMessage}</span>
         </div>
       )}
 
       {/* Sticky Combined Header & Search Bar */}
-      <header className="bg-white border-b border-gray-100 sticky top-0 z-40 shadow-xs">
+      <header className="bg-white border-b border-neutral-100 sticky top-0 z-40 shadow-xs">
         <div className="px-3.5 py-2.5 flex justify-between items-center gap-2">
-          <button onClick={onBack} className="p-2 bg-gray-50 rounded-xl text-gray-700 hover:bg-gray-100 transition-colors">
+          <button onClick={onBack} className="p-2 bg-neutral-50 rounded-xl text-neutral-700 hover:bg-neutral-100 transition-colors">
             <BackIcon />
           </button>
 
           <div className="flex-1 text-center">
             <div className="flex items-center justify-center gap-1.5">
-              <span className="text-sm">🛒</span>
-              <h1 className="text-base font-black text-brand-navy tracking-tight uppercase leading-none">Tukosoko</h1>
+              <ShoppingCart className="w-4 h-4 text-ink" aria-hidden="true" />
+              <h1 className="text-base font-black text-ink tracking-tight uppercase leading-none">Tukosoko</h1>
             </div>
-            <p className="text-[8px] font-black tracking-widest text-amber-600 uppercase mt-0.5">Services & Refills For Sale</p>
+            <p className="text-3xs font-black tracking-widest text-amber-600 uppercase mt-0.5">Services & Refills For Sale</p>
           </div>
 
-          <button onClick={onMessagesClick} className="p-2 bg-gray-50 rounded-xl text-gray-700 hover:bg-gray-100 transition-colors relative">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-            </svg>
-            {hasNewMessages && <div className="absolute top-1 right-1 w-2 h-2 bg-green-500 rounded-full"></div>}
+          <button onClick={onMessagesClick} className="p-2 bg-neutral-50 rounded-xl text-neutral-700 hover:bg-neutral-100 transition-colors relative">
+            <Bell className="w-5 h-5" aria-hidden="true" />
+            {hasNewMessages && <div className="absolute top-1 right-1 w-2 h-2 bg-brand-500 rounded-full"></div>}
           </button>
         </div>
 
         {/* Compact Search Input */}
         <div className="px-3.5 pb-2.5">
-          <div className="bg-gray-50 rounded-xl flex items-center px-2.5 border border-gray-200 focus-within:border-brand-navy focus-within:bg-white transition-all shadow-2xs h-9">
+          <div className="bg-neutral-50 rounded-xl flex items-center px-2.5 border border-neutral-200 focus-within:border-ink focus-within:bg-white transition-all shadow-2xs h-9">
             <SearchIcon />
             <input 
-              className="w-full bg-transparent outline-none text-xs text-gray-900 placeholder-gray-400 font-medium px-2" 
+              className="w-full bg-transparent outline-none text-xs text-neutral-900 placeholder-neutral-400 font-medium px-2" 
               placeholder="Search TV mounting, tutoring, key cutter, braiding, water, gas..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -785,9 +788,10 @@ const Tukosoko: React.FC<TukosokoProps> = ({
             {searchTerm && (
               <button 
                 onClick={() => setSearchTerm('')} 
-                className="text-[10px] font-black uppercase text-gray-400 hover:text-gray-600 px-1"
+                aria-label="Clear search"
+                className="text-2xs font-black uppercase text-neutral-400 hover:text-neutral-600 px-1"
               >
-                ✕
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             )}
           </div>
@@ -799,13 +803,13 @@ const Tukosoko: React.FC<TukosokoProps> = ({
             <button
               key={cat.id}
               onClick={() => setSelectedCategory(cat.id)}
-              className={`px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap flex items-center gap-1 transition-all ${
+              className={`px-3 py-1.5 rounded-xl text-2xs font-bold whitespace-nowrap flex items-center gap-1 transition-all ${
                 selectedCategory === cat.id 
-                  ? 'bg-brand-navy text-white shadow-2xs' 
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  ? 'bg-ink text-white shadow-2xs' 
+                  : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
               }`}
             >
-              <span className="text-xs">{cat.icon}</span>
+              <cat.icon className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{cat.label}</span>
             </button>
           ))}
@@ -815,10 +819,10 @@ const Tukosoko: React.FC<TukosokoProps> = ({
       {/* Main Service Feed Grid */}
       <main className="p-3.5 space-y-3">
         <div className="flex items-center justify-between px-0.5">
-          <h2 className="text-xs font-black text-gray-900 uppercase tracking-tight">
+          <h2 className="text-xs font-black text-neutral-900 uppercase tracking-tight">
             {searchTerm ? 'Search Results' : selectedCategory === 'all' ? 'Neighborhood Services For Sale' : `${selectedCategory} Listings`}
           </h2>
-          <span className="text-[9px] font-black uppercase text-gray-500 bg-gray-100 px-2 py-0.5 rounded-md">
+          <span className="text-3xs font-black uppercase text-neutral-500 bg-neutral-100 px-2 py-0.5 rounded-md">
             {filteredItems.length} {filteredItems.length === 1 ? 'service' : 'services'}
           </span>
         </div>
@@ -839,10 +843,10 @@ const Tukosoko: React.FC<TukosokoProps> = ({
         </div>
 
         {filteredItems.length === 0 && (
-          <div className="py-12 text-center text-gray-400 bg-white rounded-2xl border border-gray-100 p-5">
-            <div className="text-3xl mb-2">🛠️</div>
-            <p className="font-black text-xs uppercase tracking-widest text-gray-700">No services found</p>
-            <p className="text-[10px] text-gray-400 mt-1">Try searching for "Maths Lesson", "TV Mounting", "Key Cutter", "Braiding", "Water Refill" or "Gas Refill".</p>
+          <div className="py-12 text-center text-neutral-400 bg-white rounded-2xl border border-neutral-100 p-5">
+            <Wrench className="w-8 h-8 mx-auto mb-2 text-neutral-300" aria-hidden="true" />
+            <p className="font-black text-xs uppercase tracking-widest text-neutral-700">No services found</p>
+            <p className="text-2xs text-neutral-400 mt-1">Try searching for "Maths Lesson", "TV Mounting", "Key Cutter", "Braiding", "Water Refill" or "Gas Refill".</p>
           </div>
         )}
       </main>
@@ -857,9 +861,9 @@ const Tukosoko: React.FC<TukosokoProps> = ({
               setViewMode('sellService');
             }
           }}
-          className="bg-brand-navy hover:bg-black text-white px-4 py-3 rounded-full shadow-2xl font-black text-xs uppercase tracking-wider flex items-center gap-2 border-2 border-amber-400 active:scale-95 transition-transform group"
+          className="bg-ink hover:bg-black text-white px-4 py-3 rounded-full shadow-2xl font-black text-xs uppercase tracking-wider flex items-center gap-2 border-2 border-amber-400 active:scale-95 transition-transform group"
         >
-          <span className="text-base">⚡</span>
+          <Zap className="w-4 h-4" aria-hidden="true" />
           <span>Sell Service</span>
         </button>
       </div>

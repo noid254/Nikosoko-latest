@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import type { ServiceProvider, CurrentPage, Coordinates } from '../types';
 import { resolveLocationCoordinates, recordLocationCheckIn, isValidKenyaCoords, matchSpecificEstate } from '../utils/geoLocations';
 import LocationPromptModal from './LocationPromptModal';
+import { X, Zap, Building2, Users, Calendar, ShieldCheck, FileText, Package, LogOut } from 'lucide-react';
 
 interface SideMenuProps {
   isOpen: boolean;
@@ -16,58 +17,24 @@ interface SideMenuProps {
 }
 
 const XIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-white/80 hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-  </svg>
+  <X className="h-4 w-4 text-white/80 hover:text-white" aria-hidden="true" />
 );
 
-const ZapIcon = () => (
-  <svg className="w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M13 10V3L4 14h7v7l9-11h-7z" />
-  </svg>
-);
+const ZapIcon = () => <Zap className="w-4 h-4 text-black" aria-hidden="true" />;
 
-const BuildingIcon = () => (
-  <svg className="w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0h4m-4 0V11m0 0h4m-4 0H9m4 0V7m0 0h4m-4 0H9" />
-  </svg>
-);
+const BuildingIcon = () => <Building2 className="w-4 h-4 text-black" aria-hidden="true" />;
 
-const UsersIcon = () => (
-  <svg className="w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-  </svg>
-);
+const UsersIcon = () => <Users className="w-4 h-4 text-black" aria-hidden="true" />;
 
-const CalendarIcon = () => (
-  <svg className="w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-  </svg>
-);
+const CalendarIcon = () => <Calendar className="w-4 h-4 text-black" aria-hidden="true" />;
 
-const ShieldIcon = () => (
-  <svg className="w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-  </svg>
-);
+const ShieldIcon = () => <ShieldCheck className="w-4 h-4 text-black" aria-hidden="true" />;
 
-const DocumentIcon = () => (
-  <svg className="w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-  </svg>
-);
+const DocumentIcon = () => <FileText className="w-4 h-4 text-black" aria-hidden="true" />;
 
-const BoxIcon = () => (
-  <svg className="w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-  </svg>
-);
+const BoxIcon = () => <Package className="w-4 h-4 text-black" aria-hidden="true" />;
 
-const LogoutIcon = () => (
-  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-  </svg>
-);
+const LogoutIcon = () => <LogOut className="w-4 h-4" aria-hidden="true" />;
 
 const SideMenu: React.FC<SideMenuProps> = ({
   isOpen,
@@ -155,7 +122,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
                 />
                 <span 
                   className={`absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full border-2 border-black ${
-                    isOnline ? 'bg-emerald-400' : 'bg-neutral-500'
+                    isOnline ? 'bg-brand-400' : 'bg-neutral-500'
                   }`}
                   title={isOnline ? 'Live' : 'Offline'}
                 />
@@ -164,7 +131,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
                 <h2 className="font-semibold text-xs text-white truncate group-hover:text-neutral-300 transition-colors">
                   {currentUser.name}
                 </h2>
-                <p className="text-[10px] text-neutral-400 font-normal truncate">
+                <p className="text-2xs text-neutral-400 font-normal truncate">
                   {currentUser.service || currentUser.phone || 'Provider'}
                 </p>
               </div>
@@ -173,6 +140,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
             {/* Close drawer button */}
             <button 
               onClick={onClose} 
+              aria-label="Close menu"
               className="p-1 rounded-full hover:bg-neutral-800 transition-colors cursor-pointer text-neutral-400 hover:text-white shrink-0"
             >
               <XIcon />
@@ -180,18 +148,18 @@ const SideMenu: React.FC<SideMenuProps> = ({
           </div>
 
           {/* Status & Toggle Pill */}
-          <div className="flex items-center justify-between text-[10.5px] pt-2 border-t border-neutral-800/80 w-full">
+          <div className="flex items-center justify-between text-2xs pt-2 border-t border-neutral-800/80 w-full">
             <span className="text-neutral-300 font-normal flex items-center gap-1.5 truncate pr-2">
-              <span className={`w-1.5 h-1.5 rounded-full ${isOnline ? 'bg-emerald-400 animate-pulse' : 'bg-neutral-500'}`} />
+              <span className={`w-1.5 h-1.5 rounded-full ${isOnline ? 'bg-brand-400 animate-pulse' : 'bg-neutral-500'}`} />
               <span className="truncate">{isOnline ? (currentUser.location || 'Ruaka, Kiambu') : 'Offline'}</span>
             </span>
             <button
               type="button"
               onClick={handleToggleAvailability}
-              className={`text-[10px] font-bold px-2.5 py-1 rounded-full transition-all cursor-pointer shrink-0 ${
+              className={`text-2xs font-bold px-2.5 py-1 rounded-full transition-all cursor-pointer shrink-0 ${
                 isOnline 
                   ? 'bg-neutral-800 text-neutral-300 hover:bg-neutral-700 hover:text-white border border-neutral-700' 
-                  : 'bg-emerald-500 text-black hover:bg-emerald-400 shadow-xs'
+                  : 'bg-brand-500 text-black hover:bg-brand-400 shadow-xs'
               }`}
             >
               {isOnline ? 'Go offline' : 'Go live!'}
@@ -247,7 +215,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
               </span>
               <span className="text-xs font-semibold leading-none">Bookings</span>
             </div>
-            <span className="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[9.5px] font-semibold px-2 py-0.5 rounded-full">
+            <span className="bg-brand-50 text-brand-700 border border-brand-200 text-3xs font-semibold px-2 py-0.5 rounded-full">
               Calendar & M-Pesa
             </span>
           </button>
@@ -267,7 +235,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
               </span>
               <span className="text-xs font-semibold leading-none">Assets</span>
             </div>
-            <span className="bg-neutral-100 text-neutral-600 border border-neutral-200 text-[9.5px] font-semibold px-2 py-0.5 rounded-full">
+            <span className="bg-neutral-100 text-neutral-600 border border-neutral-200 text-3xs font-semibold px-2 py-0.5 rounded-full">
               Bikes, vans & tools
             </span>
           </button>
@@ -288,7 +256,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
                 </span>
                 <div>
                   <span className="text-xs font-semibold block leading-none">Complete Skill Profile</span>
-                  <span className="text-[9.5px] text-neutral-500 font-normal">Setup rates & details</span>
+                  <span className="text-3xs text-neutral-500 font-normal">Setup rates & details</span>
                 </div>
               </div>
               <span className="w-1.5 h-1.5 rounded-full bg-black animate-ping" />
@@ -300,7 +268,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
             <>
               <div className="my-2 border-t border-neutral-100" />
               <div className="px-3 pt-1 pb-0.5">
-                <span className="text-[9.5px] font-bold uppercase tracking-wider text-neutral-400">
+                <span className="text-3xs font-bold uppercase tracking-wider text-neutral-400">
                   Management
                 </span>
               </div>

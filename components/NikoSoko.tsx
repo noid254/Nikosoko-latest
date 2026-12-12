@@ -7,60 +7,45 @@ import ServiceCard from './ServiceCard';
 import CatalogueItemDetailModal from './CatalogueItemDetailModal';
 import OrgDetailModal from './OrgDetailModal';
 import HomeTiles from './HomeTiles';
+import {
+  Menu, Search, MapPin, ChevronDown, X, Plus, User, Wrench, Bell,
+  Motorbike, CarTaxiFront, Zap, ShowerHead, Droplet, Tv, Scissors, SprayCan, Toolbox, Package, Sun, BookOpen
+} from 'lucide-react';
 
 const MenuIcon: React.FC<{ className?: string }> = ({ className = 'h-4 w-4 text-white' }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-  </svg>
+  <Menu className={className} aria-hidden="true" />
 );
 
-const SearchIcon: React.FC<{ className?: string }> = ({ className = 'h-4 w-4 text-gray-400' }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-  </svg>
+const SearchIcon: React.FC<{ className?: string }> = ({ className = 'h-4 w-4 text-neutral-400' }) => (
+  <Search className={className} aria-hidden="true" />
 );
 
 const PinIcon: React.FC<{ className?: string }> = ({ className = 'h-4 w-4' }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-  </svg>
+  <MapPin className={className} aria-hidden="true" />
 );
 
 const ChevronDownIcon: React.FC<{ className?: string }> = ({ className = 'h-4 w-4' }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-  </svg>
+  <ChevronDown className={className} aria-hidden="true" />
 );
 
 const CloseIcon: React.FC<{ className?: string }> = ({ className = 'h-4 w-4' }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-  </svg>
+  <X className={className} aria-hidden="true" />
 );
 
 const PlusIcon: React.FC<{ className?: string }> = ({ className = 'h-4 w-4' }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.75}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M12 5v14M5 12h14" />
-  </svg>
+  <Plus className={className} aria-hidden="true" />
 );
 
 const UserIcon: React.FC<{ className?: string }> = ({ className = 'h-4 w-4' }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.118a7.5 7.5 0 0115 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.5-1.632z" />
-  </svg>
+  <User className={className} aria-hidden="true" />
 );
 
 const WrenchIcon: React.FC<{ className?: string }> = ({ className = 'h-4 w-4' }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.164-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26" />
-  </svg>
+  <Wrench className={className} aria-hidden="true" />
 );
 
 const BellIcon: React.FC<{ className?: string }> = ({ className = 'h-4 w-4 text-white' }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-  </svg>
+  <Bell className={className} aria-hidden="true" />
 );
 
 interface NikoSokoProps {
@@ -87,22 +72,22 @@ interface HighlightCategory {
     id: string;
     title: string;
     keyword: string;
-    icon: string;
+    icon: React.ElementType;
 }
 
 const HIGHLIGHT_CATEGORIES: HighlightCategory[] = [
-    { id: 'boda', title: 'Boda', keyword: 'boda', icon: '🛵' },
-    { id: 'taxi', title: 'Taxi', keyword: 'taxi', icon: '🚕' },
-    { id: 'electrician', title: 'Electrician', keyword: 'electric', icon: '⚡' },
-    { id: 'plumber', title: 'Plumber', keyword: 'plumb', icon: '🚰' },
-    { id: 'refills', title: 'Gas & Water', keyword: 'refill', icon: '💧' },
-    { id: 'tv', title: 'TV Mounting', keyword: 'tv', icon: '📺' },
-    { id: 'braiding', title: 'Braiding', keyword: 'braid', icon: '💇‍♀️' },
-    { id: 'cleaner', title: 'Cleaning', keyword: 'clean', icon: '🧹' },
-    { id: 'mechanic', title: 'Mechanic & Tech', keyword: 'repair', icon: '🧰' },
-    { id: 'courier', title: 'Delivery', keyword: 'deliver', icon: '📦' },
-    { id: 'solar', title: 'Solar', keyword: 'solar', icon: '☀️' },
-    { id: 'tutoring', title: 'Tutoring', keyword: 'tutor', icon: '📚' }
+    { id: 'boda', title: 'Boda', keyword: 'boda', icon: Motorbike },
+    { id: 'taxi', title: 'Taxi', keyword: 'taxi', icon: CarTaxiFront },
+    { id: 'electrician', title: 'Electrician', keyword: 'electric', icon: Zap },
+    { id: 'plumber', title: 'Plumber', keyword: 'plumb', icon: ShowerHead },
+    { id: 'refills', title: 'Gas & Water', keyword: 'refill', icon: Droplet },
+    { id: 'tv', title: 'TV Mounting', keyword: 'tv', icon: Tv },
+    { id: 'braiding', title: 'Braiding', keyword: 'braid', icon: Scissors },
+    { id: 'cleaner', title: 'Cleaning', keyword: 'clean', icon: SprayCan },
+    { id: 'mechanic', title: 'Mechanic & Tech', keyword: 'repair', icon: Toolbox },
+    { id: 'courier', title: 'Delivery', keyword: 'deliver', icon: Package },
+    { id: 'solar', title: 'Solar', keyword: 'solar', icon: Sun },
+    { id: 'tutoring', title: 'Tutoring', keyword: 'tutor', icon: BookOpen }
 ];
 
 const NikoSoko: React.FC<NikoSokoProps> = ({ 
@@ -265,13 +250,13 @@ const NikoSoko: React.FC<NikoSokoProps> = ({
     };
 
     return (
-        <div className="w-full max-w-md mx-auto bg-white min-h-screen font-sans pb-20 relative border-x border-gray-200">
+        <div className="w-full max-w-md mx-auto bg-white min-h-screen font-sans pb-20 relative border-x border-neutral-200">
             {/* STICKY TOP BAR - hamburger, location pin (between icons, single line), bell */}
             <header className="bg-black text-white px-3 py-2.5 flex items-center justify-between gap-2 sticky top-0 z-30">
                 <button
                     onClick={onBack}
                     aria-label="Open Menu"
-                    className="p-1.5 text-white hover:text-gray-300 transition-colors flex items-center justify-center rounded-lg hover:bg-white/10 cursor-pointer shrink-0"
+                    className="p-1.5 text-white hover:text-neutral-300 transition-colors flex items-center justify-center rounded-lg hover:bg-white/10 cursor-pointer shrink-0"
                 >
                     <MenuIcon className="h-5 w-5 text-white" />
                 </button>
@@ -292,7 +277,7 @@ const NikoSoko: React.FC<NikoSokoProps> = ({
                         <button
                             onClick={onMessagesClick}
                             aria-label="Notifications"
-                            className="relative p-1.5 text-white hover:text-gray-300 transition-colors flex items-center justify-center rounded-lg hover:bg-white/10 cursor-pointer shrink-0"
+                            className="relative p-1.5 text-white hover:text-neutral-300 transition-colors flex items-center justify-center rounded-lg hover:bg-white/10 cursor-pointer shrink-0"
                         >
                             <BellIcon className="h-5 w-5 text-white" />
                             {isUnread && <div className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>}
@@ -303,17 +288,17 @@ const NikoSoko: React.FC<NikoSokoProps> = ({
 
             {/* Quick Location Switcher Dropdown */}
             {isChangingLocation && (
-                <div className="bg-white border-b border-gray-200 px-3 py-2.5 space-y-2">
-                    <p className="text-[10px] text-gray-600 font-bold uppercase tracking-wider">Select your location to see accurate travel distances:</p>
+                <div className="bg-white border-b border-neutral-200 px-3 py-2.5 space-y-2">
+                    <p className="text-2xs text-neutral-600 font-bold uppercase tracking-wider">Select your location to see accurate travel distances:</p>
                     <div className="flex flex-wrap gap-1.5">
                         {POPULAR_LOCATIONS.map(loc => (
                             <button
                                 key={loc}
                                 onClick={() => handleSelectLocation(loc)}
-                                className={`px-2 py-1 text-[10px] font-bold rounded border transition-all cursor-pointer ${
+                                className={`px-2 py-1 text-2xs font-bold rounded-lg border transition-all cursor-pointer ${
                                     userHubLocation.toLowerCase().includes(loc.split(',')[0].toLowerCase())
                                         ? 'bg-amber-500 text-black border-amber-600 font-black'
-                                        : 'bg-white text-gray-800 border-gray-300 hover:bg-gray-100'
+                                        : 'bg-white text-neutral-800 border-neutral-300 hover:bg-neutral-100'
                                 }`}
                             >
                                 {loc}
@@ -332,7 +317,7 @@ const NikoSoko: React.FC<NikoSokoProps> = ({
                                     setCustomLocInput('');
                                 }
                             }}
-                            className="flex-1 bg-white border border-gray-300 rounded px-2 py-1 text-xs text-black placeholder-gray-400 outline-none focus:border-black"
+                            className="flex-1 bg-white border border-neutral-300 rounded-lg px-2 py-1 text-xs text-black placeholder-neutral-400 outline-none focus:border-black"
                         />
                         <button
                             onClick={() => {
@@ -341,7 +326,7 @@ const NikoSoko: React.FC<NikoSokoProps> = ({
                                     setCustomLocInput('');
                                 }
                             }}
-                            className="px-3 py-1 bg-black text-white text-[10.5px] font-bold uppercase rounded cursor-pointer"
+                            className="px-3 py-1 bg-black text-white text-2xs font-bold uppercase rounded-lg cursor-pointer"
                         >
                             Set
                         </button>
@@ -352,7 +337,7 @@ const NikoSoko: React.FC<NikoSokoProps> = ({
             {/* HERO BANNER - branded wordmark on black, search bar overlapping the bottom edge */}
             {/* min-h matches the SideMenu black header (min-h-[160px]) so the two black
                 blocks drop to the same depth; the slack lands under the wordmark. */}
-            <div className="relative bg-brand-navy px-6 pt-6 pb-8 min-h-[160px]">
+            <div className="relative bg-ink px-6 pt-6 pb-8 min-h-[160px]">
                 {/* Source artwork is a square 1408x1408 file with a lot of black
                     padding around the wordmark; crop to just that band via
                     object-cover so the visible logo actually fills the width. */}
@@ -367,10 +352,10 @@ const NikoSoko: React.FC<NikoSokoProps> = ({
                     />
                 </div>
                 <div className="absolute left-6 right-6 -bottom-5">
-                    <div className="bg-white border border-gray-200 shadow-lg rounded-xl flex items-center px-3 py-2 transition-colors focus-within:border-black">
+                    <div className="bg-white border border-neutral-200 shadow-lg rounded-xl flex items-center px-3 py-2 transition-colors focus-within:border-black">
                         <SearchIcon />
                         <input
-                            className="w-full bg-transparent outline-none text-xs text-black placeholder-gray-500 font-medium ml-2 h-7"
+                            className="w-full bg-transparent outline-none text-xs text-black placeholder-neutral-500 font-medium ml-2 h-7"
                             placeholder="Search electrician, boda, TV mount, water, gas..."
                             value={localSearch}
                             onChange={handleSearchChange}
@@ -383,7 +368,7 @@ const NikoSoko: React.FC<NikoSokoProps> = ({
                                     setSelectedCategory(null);
                                 }}
                                 aria-label="Clear search"
-                                className="text-gray-400 hover:text-black p-1 -mr-1 rounded-full hover:bg-gray-100 transition-colors cursor-pointer shrink-0"
+                                className="text-neutral-400 hover:text-black p-1 -mr-1 rounded-full hover:bg-neutral-100 transition-colors cursor-pointer shrink-0"
                             >
                                 <CloseIcon className="h-3.5 w-3.5" />
                             </button>
@@ -399,17 +384,18 @@ const NikoSoko: React.FC<NikoSokoProps> = ({
                     <div className="flex gap-1.5 overflow-x-auto no-scrollbar pr-8 py-0.5 w-full scroll-smooth">
                         {HIGHLIGHT_CATEGORIES.map(cat => {
                             const isSelected = selectedCategory === cat.id;
+                            const CatIcon = cat.icon;
                             return (
                                 <button
                                     key={cat.id}
                                     onClick={() => handleCategoryClick(cat)}
-                                    className={`px-3 py-1.5 border rounded-full text-[10.5px] font-extrabold uppercase tracking-wider transition-all flex items-center gap-1.5 flex-shrink-0 whitespace-nowrap active:scale-95 cursor-pointer ${
+                                    className={`px-3 py-1.5 border rounded-full text-2xs font-extrabold uppercase tracking-wider transition-all flex items-center gap-1.5 flex-shrink-0 whitespace-nowrap active:scale-95 cursor-pointer ${
                                         isSelected
                                             ? 'bg-black text-white border-black shadow-sm'
-                                            : 'bg-white text-gray-700 border-gray-200 hover:border-gray-300 hover:bg-gray-50'
+                                            : 'bg-white text-neutral-700 border-neutral-200 hover:border-neutral-300 hover:bg-neutral-50'
                                     }`}
                                 >
-                                    <span className="text-sm leading-none">{cat.icon}</span>
+                                    <CatIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                                     <span>{cat.title}</span>
                                 </button>
                             );
@@ -423,14 +409,14 @@ const NikoSoko: React.FC<NikoSokoProps> = ({
             {/* HERO BANNER - location-targeted, falls back to the generic branding banner */}
             {(activeHero || brandingConfig?.heroBannerUrl) && (
                 <div className="px-3 pt-3">
-                    <div className="relative rounded-2xl overflow-hidden shadow-md h-36">
+                    <div className="relative rounded-2xl overflow-hidden shadow-card h-36">
                         <img src={activeHero?.imageUrl || brandingConfig?.heroBannerUrl} alt={activeHero?.title || 'NikoSoko'} className="absolute inset-0 w-full h-full object-cover" onError={(e) => { (e.target as HTMLElement).style.display = "none"; }} />
                         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
                         <div className="relative z-10 h-full flex flex-col justify-center px-4 max-w-[70%]">
-                            {activeHero?.area && <span className="self-start mb-1 bg-white/20 text-white text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full">{activeHero.area}</span>}
+                            {activeHero?.area && <span className="self-start mb-1 bg-white/20 text-white text-3xs font-black uppercase tracking-wider px-2 py-0.5 rounded-full">{activeHero.area}</span>}
                             <h3 className="text-white font-black text-base leading-tight">{activeHero?.title || 'Top Pros Near You'}</h3>
-                            <p className="text-white/90 text-[11px] font-medium mt-1 leading-snug">{activeHero ? activeHero.subtitle : 'See ratings and verification before you call'}</p>
-                            <button onClick={() => setActiveTab("pros")} className="mt-2.5 self-start bg-white text-black text-[10.5px] font-black uppercase tracking-wide px-3.5 py-1.5 rounded-full active:scale-95 transition-transform">Find a pro</button>
+                            <p className="text-white/90 text-2xs font-medium mt-1 leading-snug">{activeHero ? activeHero.subtitle : 'See ratings and verification before you call'}</p>
+                            <button onClick={() => setActiveTab("pros")} className="mt-2.5 self-start bg-white text-black text-2xs font-black uppercase tracking-wide px-3.5 py-1.5 rounded-full active:scale-95 transition-transform">Find a pro</button>
                         </div>
                     </div>
                 </div>
@@ -440,39 +426,39 @@ const NikoSoko: React.FC<NikoSokoProps> = ({
             <main className="px-3 pt-4">
                 <HomeTiles onNavigate={onNavigate} />
                 {/* HEADER TITLE, FULL-WIDTH TOGGLE SWITCH & SUBTITLE */}
-                <div id="marketplace" className="scroll-mt-14 pb-4 border-b border-gray-200 mb-4">
+                <div id="marketplace" className="scroll-mt-14 pb-4 border-b border-neutral-200 mb-4">
                     {/* SEGMENTED TOGGLE WITH ICONS & COUNTS */}
                     <div className="flex w-full border border-black rounded-xl p-1 bg-white gap-1">
                         <button
                             onClick={() => setActiveTab('pros')}
-                            className={`flex-1 py-2 rounded-lg text-[11px] font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                            className={`flex-1 py-2 rounded-lg text-2xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                                 activeTab === 'pros'
                                     ? 'bg-black text-white'
-                                    : 'text-black hover:bg-gray-100'
+                                    : 'text-black hover:bg-neutral-100'
                             }`}
                             title="Browse verified local professionals"
                         >
                             <UserIcon className="h-3.5 w-3.5" />
                             <span>Pros</span>
-                            <span className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-full ${
-                                activeTab === 'pros' ? 'bg-white/20 text-white' : 'bg-gray-100 text-black'
+                            <span className={`text-3xs font-mono font-bold px-1.5 py-0.5 rounded-full ${
+                                activeTab === 'pros' ? 'bg-white/20 text-white' : 'bg-neutral-100 text-black'
                             }`}>
                                 {filteredAndSortedProviders.length}
                             </span>
                         </button>
                         <button
                             onClick={() => setActiveTab('services')}
-                            className={`flex-1 py-2 rounded-lg text-[11px] font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                            className={`flex-1 py-2 rounded-lg text-2xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                                 activeTab === 'services'
                                     ? 'bg-black text-white'
-                                    : 'text-black hover:bg-gray-100'
+                                    : 'text-black hover:bg-neutral-100'
                             }`}
                             title="Browse fixed-price services & catalog items"
                         >
                             <WrenchIcon className="h-3.5 w-3.5" />
                             <span>Services</span>
-                            <span className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-full ${
-                                activeTab === 'services' ? 'bg-white/20 text-white' : 'bg-gray-100 text-black'
+                            <span className={`text-3xs font-mono font-bold px-1.5 py-0.5 rounded-full ${
+                                activeTab === 'services' ? 'bg-white/20 text-white' : 'bg-neutral-100 text-black'
                             }`}>
                                 {filteredAndSortedServices.length}
                             </span>
@@ -480,7 +466,7 @@ const NikoSoko: React.FC<NikoSokoProps> = ({
                     </div>
 
                     {/* HELPER SUBTITLE */}
-                    <p className="text-[11px] text-gray-500 font-medium mt-2.5 px-0.5">
+                    <p className="text-2xs text-neutral-500 font-medium mt-2.5 px-0.5">
                         {activeTab === 'pros'
                             ? 'Verified profiles and skilled experts near you'
                             : 'Fixed-price packages from local providers'}
@@ -506,9 +492,9 @@ const NikoSoko: React.FC<NikoSokoProps> = ({
                         </div>
 
                         {filteredAndSortedProviders.length === 0 && (
-                            <div className="py-12 text-center text-gray-500 border border-dashed border-gray-300 p-4 mt-2">
+                            <div className="py-12 text-center text-neutral-500 border border-dashed border-neutral-300 p-4 mt-2">
                                 <p className="font-bold text-xs text-black uppercase tracking-wider">No professionals found</p>
-                                <p className="text-[10px] text-gray-500 mt-1">Try another search keyword or clear filters.</p>
+                                <p className="text-2xs text-neutral-500 mt-1">Try another search keyword or clear filters.</p>
                             </div>
                         )}
                     </div>
@@ -562,9 +548,9 @@ const NikoSoko: React.FC<NikoSokoProps> = ({
                         </div>
 
                         {filteredAndSortedServices.length === 0 && (
-                            <div className="py-12 text-center text-gray-500 border border-dashed border-gray-300 p-4 mt-2">
+                            <div className="py-12 text-center text-neutral-500 border border-dashed border-neutral-300 p-4 mt-2">
                                 <p className="font-bold text-xs text-black uppercase tracking-wider">No service listings found</p>
-                                <p className="text-[10px] text-gray-500 mt-1">Try another search keyword or switch to Pros tab.</p>
+                                <p className="text-2xs text-neutral-500 mt-1">Try another search keyword or switch to Pros tab.</p>
                             </div>
                         )}
                     </div>
@@ -581,7 +567,7 @@ const NikoSoko: React.FC<NikoSokoProps> = ({
                             onNavigate('sellService');
                         }
                     }}
-                    className="bg-black hover:bg-gray-900 text-white font-black text-xs uppercase tracking-wider px-4 py-3 rounded-full shadow-2xl border border-gray-700 flex items-center gap-2 transition-all active:scale-95 cursor-pointer group"
+                    className="bg-black hover:bg-neutral-900 text-white font-black text-xs uppercase tracking-wider px-4 py-3 rounded-full shadow-2xl border border-neutral-700 flex items-center gap-2 transition-all active:scale-95 cursor-pointer group"
                     title="List & Sell a Service on NikoSoko"
                 >
                     <span className="w-5 h-5 rounded-full bg-white text-black flex items-center justify-center group-hover:scale-110 transition-transform">

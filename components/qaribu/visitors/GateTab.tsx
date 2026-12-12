@@ -10,7 +10,7 @@ const STATE_TEXT: Record<api.PassState, string> = {
 };
 
 const STATE_STYLE: Record<api.PassState, string> = {
-  valid: 'bg-green-100 text-green-800',
+  valid: 'bg-brand-100 text-brand-800',
   used: 'bg-red-100 text-red-700',
   expired: 'bg-red-100 text-red-700',
   unavailable: 'bg-red-100 text-red-700',
@@ -101,13 +101,13 @@ const GateTab: React.FC<{ premise: api.Membership }> = ({ premise }) => {
   return (
     <div className="space-y-4">
       {notice && (
-        <p data-testid="gate-notice" className={`text-sm rounded-lg p-3 text-center ${notice.ok ? 'bg-green-50 text-green-800' : 'bg-red-50 text-red-700'}`}>
+        <p data-testid="gate-notice" className={`text-sm rounded-lg p-3 text-center ${notice.ok ? 'bg-brand-50 text-brand-800' : 'bg-red-50 text-red-700'}`}>
           {notice.text}
         </p>
       )}
 
-      <form onSubmit={check} className="bg-white rounded-xl shadow p-5 space-y-3">
-        <label htmlFor="gateCode" className="block text-sm font-medium text-gray-700">Visitor’s key</label>
+      <form onSubmit={check} className="bg-white rounded-2xl shadow-card p-5 space-y-3">
+        <label htmlFor="gateCode" className="block text-sm font-medium text-neutral-700">Visitor’s key</label>
         <input
           id="gateCode"
           value={code}
@@ -121,12 +121,12 @@ const GateTab: React.FC<{ premise: api.Membership }> = ({ premise }) => {
       </form>
 
       {result && (
-        <div data-testid="gate-result" className="bg-white rounded-xl shadow p-5 space-y-3">
+        <div data-testid="gate-result" className="bg-white rounded-2xl shadow-card p-5 space-y-3">
           <div className="flex justify-between items-center">
             <p className="text-xl font-bold tracking-widest">{result.code.slice(0, 3)} {result.code.slice(3)}</p>
             <span className={`text-xs font-semibold px-2 py-1 rounded-full ${STATE_STYLE[result.data.state]}`}>{STATE_TEXT[result.data.state]}</span>
           </div>
-          <ul className="text-sm text-gray-700 space-y-1">
+          <ul className="text-sm text-neutral-700 space-y-1">
             <li>Visitor: <strong>{result.data.visitor.name}</strong></li>
             {result.data.visitor.host_label && <li>Visiting: {result.data.visitor.host_label}</li>}
             {result.data.visitor.purpose && <li>Purpose: {result.data.visitor.purpose}</li>}
@@ -134,11 +134,11 @@ const GateTab: React.FC<{ premise: api.Membership }> = ({ premise }) => {
           {result.data.can_admit ? (
             <>
               <div>
-                <label htmlFor="gateId" className="block text-sm font-medium text-gray-700">
-                  Visitor’s ID number <span className="text-gray-400">(from their ID)</span>
+                <label htmlFor="gateId" className="block text-sm font-medium text-neutral-700">
+                  Visitor’s ID number <span className="text-neutral-400">(from their ID)</span>
                 </label>
                 <input id="gateId" value={idNumber} onChange={(e) => setIdNumber(e.target.value)} autoComplete="off" maxLength={24} className={fieldClass} />
-                <p className="text-xs text-gray-500 mt-1">Ask for their ID and type the number. It is kept in the premise’s log only.</p>
+                <p className="text-xs text-neutral-500 mt-1">Ask for their ID and type the number. It is kept in the premise’s log only.</p>
               </div>
               <button onClick={admit} disabled={busy} className={primaryButton}>Admit visitor</button>
             </>
@@ -154,16 +154,16 @@ const GateTab: React.FC<{ premise: api.Membership }> = ({ premise }) => {
 
       {inside !== null && (
         <div className="space-y-2">
-          <h2 className="text-sm font-semibold text-gray-600 uppercase tracking-wide">Inside now ({inside.length})</h2>
-          {inside.length === 0 && <p className="text-sm text-gray-500">Nobody is checked in.</p>}
+          <h2 className="text-sm font-semibold text-neutral-600 uppercase tracking-wide">Inside now ({inside.length})</h2>
+          {inside.length === 0 && <p className="text-sm text-neutral-500">Nobody is checked in.</p>}
           {inside.map((v) => (
-            <div key={v.id} data-testid="inside-row" className="bg-white rounded-xl shadow p-4 flex justify-between items-center gap-3">
+            <div key={v.id} data-testid="inside-row" className="bg-white rounded-2xl shadow-card p-4 flex justify-between items-center gap-3">
               <div>
-                <p className="font-semibold text-gray-900">{v.visitor_name}</p>
-                <p className="text-xs text-gray-500">{[v.host_label, v.purpose].filter(Boolean).join(' · ')}</p>
-                <p className="text-xs text-gray-500">In at {clock(v.arrived_at)}</p>
+                <p className="font-semibold text-neutral-900">{v.visitor_name}</p>
+                <p className="text-xs text-neutral-500">{[v.host_label, v.purpose].filter(Boolean).join(' · ')}</p>
+                <p className="text-xs text-neutral-500">In at {clock(v.arrived_at)}</p>
               </div>
-              <button onClick={() => checkOut(v)} disabled={busy} className="shrink-0 border border-gray-300 text-gray-700 font-semibold text-sm py-2 px-3 rounded-lg">
+              <button onClick={() => checkOut(v)} disabled={busy} className="shrink-0 border border-neutral-300 text-neutral-700 font-semibold text-sm py-2 px-3 rounded-lg">
                 Check out
               </button>
             </div>

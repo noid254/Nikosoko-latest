@@ -29,9 +29,7 @@
     <link rel="manifest" href="/manifest.json" />
     <link rel="apple-touch-icon" href="https://nikosoko.com/images/nikosoko-icon.jpg" />
     
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="preload" href="/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     
     <link rel="stylesheet" href="/index.css">
   </head>
@@ -48,7 +46,7 @@
       #splash .sp-trail{fill:none;stroke:#fff;stroke-opacity:.8;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:.1 6}
       #splash .sp-reveal{fill:none;stroke:#fff;stroke-width:10;stroke-dasharray:100;stroke-dashoffset:100;animation:sp-draw .6s .2s ease-out forwards}
       #splash .sp-plane{transform-box:fill-box;transform-origin:center;animation:sp-plane .6s .2s cubic-bezier(.3,.7,.4,1) both}
-      #splash .sp-tag{margin:calc(var(--w) * 0.07) 0 0;font-family:Poppins,system-ui,sans-serif;font-weight:300;font-size:calc(var(--w) * 0.058);letter-spacing:.03em;color:#d6d6d6;white-space:nowrap;animation:sp-up .4s .6s ease-out both}
+      #splash .sp-tag{margin:calc(var(--w) * 0.07) 0 0;font-family:Figtree,system-ui,sans-serif;font-weight:400;font-size:calc(var(--w) * 0.058);letter-spacing:.03em;color:#d6d6d6;white-space:nowrap;animation:sp-up .4s .6s ease-out both}
       @keyframes sp-in{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
       @keyframes sp-draw{to{stroke-dashoffset:0}}
       @keyframes sp-plane{0%{opacity:0;transform:translate(6px,86px) scale(.45) rotate(25deg)}35%{opacity:1;transform:translate(26px,48px) scale(.7) rotate(-10deg)}70%{transform:translate(12px,12px) scale(.9) rotate(10deg)}100%{opacity:1;transform:none}}

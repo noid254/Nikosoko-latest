@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { Check } from 'lucide-react';
 import type { ServiceProvider } from '../types';
 import { uploadImageToStorage } from '../services/firebase';
 import { redeemReferralCode, ensureReferralCodes } from '../services/api';
@@ -14,8 +15,6 @@ interface Props {
   onClose: () => void;
   onOpenDashboard?: () => void;
 }
-
-const GREEN = '#22C27A';
 
 const CATEGORIES = [
   { value: 'PERSONAL', label: 'Personal services' },
@@ -246,7 +245,7 @@ const RegistrationFlow: React.FC<Props> = ({ kind, currentUser, onSave, onClose,
     return (
       <div className="fixed inset-0 z-[90] bg-white overflow-y-auto">
         <div className="max-w-xl mx-auto px-6 py-16 text-center">
-          <div className="w-14 h-14 rounded-full mx-auto flex items-center justify-center text-black text-2xl font-bold" style={{ background: GREEN }}>✓</div>
+          <div className="w-14 h-14 rounded-full mx-auto flex items-center justify-center text-black text-2xl font-bold bg-brand"><Check className="w-7 h-7" strokeWidth={2.5} aria-hidden="true" /></div>
           <h1 className="mt-6 text-3xl font-bold tracking-tight">{kind === 'organization' ? 'Your organization is set up' : 'Your profile is saved'}</h1>
           <p className="mt-3 text-neutral-600">You can change anything later from your profile.</p>
 
@@ -259,7 +258,7 @@ const RegistrationFlow: React.FC<Props> = ({ kind, currentUser, onSave, onClose,
           {kind === 'organization' && orgCode && (
             <div className="mt-8 rounded-2xl bg-black text-white p-6 text-left">
               <p className="text-sm text-white/70">Your organization code</p>
-              <p className="font-mono text-3xl font-bold tracking-widest mt-1" style={{ color: GREEN }}>{orgCode}</p>
+              <p className="font-mono text-3xl font-bold tracking-widest mt-1 text-brand">{orgCode}</p>
               <p className="text-sm text-white/70 mt-3">Give this to your members. When they enter it at signup they get the Verified badge with your name beside it. Each course you add gets its own code in your dashboard.</p>
               <button onClick={() => copy(orgCode)} className="mt-4 rounded-full bg-white text-black px-5 py-2 text-sm font-semibold">{copied ? 'Copied' : 'Copy code'}</button>
             </div>
@@ -288,7 +287,7 @@ const RegistrationFlow: React.FC<Props> = ({ kind, currentUser, onSave, onClose,
 
         <div className="mt-5" aria-label={`Step ${step + 1} of ${total}`}>
           <div className="h-1.5 rounded-full bg-neutral-200 overflow-hidden">
-            <div className="h-full rounded-full transition-all" style={{ width: `${((step + 1) / total) * 100}%`, background: GREEN }} />
+            <div className="h-full rounded-full transition-all bg-brand" style={{ width: `${((step + 1) / total) * 100}%` }} />
           </div>
           <p className="text-xs text-neutral-500 mt-2">Step {step + 1} of {total}</p>
         </div>
@@ -381,7 +380,7 @@ const RegistrationFlow: React.FC<Props> = ({ kind, currentUser, onSave, onClose,
           )}
         </div>
 
-        {note && <p className="mt-6 text-sm font-semibold" style={{ color: '#0B7A4B' }} role="status">{note}</p>}
+        {note && <p className="mt-6 text-sm font-semibold text-brand-700" role="status">{note}</p>}
         {error && <p className="mt-6 text-sm text-red-600" role="alert">{error}</p>}
 
         <div className="mt-10 space-y-3">

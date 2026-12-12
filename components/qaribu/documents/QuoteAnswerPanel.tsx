@@ -31,7 +31,7 @@ const QuoteAnswerPanel: React.FC<QuoteAnswerPanelProps> = ({ id, onAnswered }) =
 
   return (
     <div data-testid="quote-answer" className="bg-white border-t p-3 max-w-md w-full mx-auto space-y-2">
-      <p className="text-sm font-semibold text-gray-900">Your answer</p>
+      <p className="text-sm font-semibold text-neutral-900">Your answer</p>
       {error && <p className="text-red-500 text-xs">{error}</p>}
       {confirming === '' ? (
         <div className="grid grid-cols-2 gap-2">
@@ -40,9 +40,9 @@ const QuoteAnswerPanel: React.FC<QuoteAnswerPanelProps> = ({ id, onAnswered }) =
         </div>
       ) : (
         <div className="space-y-2">
-          <p className="text-xs text-gray-500">{confirming === 'accept' ? 'Accept this quote?' : 'Decline this quote?'} You answer once, and the shop is told. It cannot be undone.</p>
+          <p className="text-xs text-neutral-500">{confirming === 'accept' ? 'Accept this quote?' : 'Decline this quote?'} You answer once, and the shop is told. It cannot be undone.</p>
           <div className="flex gap-2">
-            <button type="button" onClick={() => setConfirming('')} className="shrink-0 border border-gray-300 text-gray-700 font-semibold py-3 px-4 rounded-lg">Back</button>
+            <button type="button" onClick={() => setConfirming('')} className="shrink-0 border border-neutral-300 text-neutral-700 font-semibold py-3 px-4 rounded-lg">Back</button>
             <button type="button" disabled={saving} onClick={() => send(confirming)} data-testid="answer-confirm" className={primaryButton}>
               {saving ? 'Saving…' : confirming === 'accept' ? 'Yes, accept' : 'Yes, decline'}
             </button>

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, X, Minus, Plus } from 'lucide-react';
 import * as api from '../../../services/visitorsApi';
 import Camera from '../Camera';
 import { fieldClass } from './shared';
@@ -89,9 +90,9 @@ const NewListing: React.FC<Props> = ({ premise, onClose, onDone }) => {
 
   const tiles = Math.max(SLOTS.length, shots.length);
   return (
-    <div className="fixed inset-0 z-40 bg-gray-50 overflow-y-auto" role="dialog" aria-label="New vacancy">
-      <div className="bg-brand-navy text-white px-4 py-3 flex items-center sticky top-0 z-10">
-        <button onClick={onClose} disabled={busy} className="mr-3 text-xl" aria-label="Close" data-testid="new-listing-close">&larr;</button>
+    <div className="fixed inset-0 z-40 bg-neutral-50 overflow-y-auto" role="dialog" aria-label="New vacancy">
+      <div className="bg-ink text-white px-4 py-3 flex items-center sticky top-0 z-10">
+        <button onClick={onClose} disabled={busy} className="mr-3 flex items-center" aria-label="Close" data-testid="new-listing-close"><ArrowLeft className="w-5 h-5" aria-hidden="true" /></button>
         <h2 className="text-lg font-bold flex-1">New vacancy</h2>
       </div>
 
@@ -100,8 +101,8 @@ const NewListing: React.FC<Props> = ({ premise, onClose, onDone }) => {
 
         <section className="space-y-2">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wide">1. Photos <span className="normal-case font-normal text-gray-400">(optional)</span></h3>
-            <span className="text-xs font-semibold px-2 py-1 rounded-full bg-green-100 text-green-800">
+            <h3 className="text-sm font-semibold text-neutral-600 uppercase tracking-wide">1. Photos <span className="normal-case font-normal text-neutral-400">(optional)</span></h3>
+            <span className="text-xs font-semibold px-2 py-1 rounded-full bg-brand-100 text-brand-800">
               {shots.length > 0 ? `${shots.length} added` : 'None yet'}
             </span>
           </div>
@@ -109,12 +110,12 @@ const NewListing: React.FC<Props> = ({ premise, onClose, onDone }) => {
             {Array.from({ length: tiles }).map((_, i) => {
               const shot = shots[i];
               return shot ? (
-                <div key={shot.url} className="relative aspect-[4/3] rounded-lg overflow-hidden bg-gray-100">
+                <div key={shot.url} className="relative aspect-[4/3] rounded-lg overflow-hidden bg-neutral-100">
                   <img src={shot.url} alt={`Photo ${i + 1}`} className="w-full h-full object-cover" />
-                  <button disabled={busy} onClick={() => setShots((l) => l.filter((_, j) => j !== i))} aria-label="Remove photo" className="absolute top-1 right-1 w-6 h-6 rounded-full bg-black/60 text-white text-sm leading-none">×</button>
+                  <button disabled={busy} onClick={() => setShots((l) => l.filter((_, j) => j !== i))} aria-label="Remove photo" className="absolute top-1 right-1 w-6 h-6 rounded-full bg-black/60 text-white flex items-center justify-center"><X className="w-4 h-4" aria-hidden="true" /></button>
                 </div>
               ) : (
-                <button key={`slot-${i}`} type="button" disabled={busy} onClick={() => setCamera(true)} className="aspect-[4/3] rounded-lg border-2 border-dashed border-gray-300 text-gray-500 text-xs font-semibold flex flex-col items-center justify-center gap-1 active-scale">
+                <button key={`slot-${i}`} type="button" disabled={busy} onClick={() => setCamera(true)} className="aspect-[4/3] rounded-lg border-2 border-dashed border-neutral-300 text-neutral-500 text-xs font-semibold flex flex-col items-center justify-center gap-1 active-scale">
                   <span className="text-2xl leading-none">+</span>
                   {SLOTS[i]}
                 </button>
@@ -122,27 +123,27 @@ const NewListing: React.FC<Props> = ({ premise, onClose, onDone }) => {
             })}
           </div>
           {shots.length < api.MAX_VACANCY_PHOTOS && (
-            <button type="button" disabled={busy} onClick={() => setCamera(true)} data-testid="new-listing-camera" className="w-full bg-brand-gold text-brand-navy font-bold py-3 rounded-lg active-scale">
+            <button type="button" disabled={busy} onClick={() => setCamera(true)} data-testid="new-listing-camera" className="w-full bg-brand text-ink font-bold py-3 rounded-lg active-scale">
               {shots.length === 0 ? 'Take photos' : 'Take more photos'}
             </button>
           )}
         </section>
 
-        <section className="bg-white rounded-xl shadow p-4 space-y-3">
-          <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wide">2. The basics</h3>
+        <section className="bg-white rounded-2xl shadow-card p-4 space-y-3">
+          <h3 className="text-sm font-semibold text-neutral-600 uppercase tracking-wide">2. The basics</h3>
           <div>
-            <label htmlFor="nlTitle" className="block text-sm font-medium text-gray-700">Name</label>
+            <label htmlFor="nlTitle" className="block text-sm font-medium text-neutral-700">Name</label>
             <input id="nlTitle" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} placeholder="House 4" autoComplete="off" className={fieldClass} />
           </div>
           <div>
-            <label htmlFor="nlRent" className="block text-sm font-medium text-gray-700">Rent a month <span className="text-gray-400">(KES)</span></label>
+            <label htmlFor="nlRent" className="block text-sm font-medium text-neutral-700">Rent a month <span className="text-neutral-400">(KES)</span></label>
             <input id="nlRent" value={rent} onChange={(e) => setRent(e.target.value)} inputMode="numeric" placeholder="15000" className={fieldClass} />
           </div>
           <div>
-            <p className="block text-sm font-medium text-gray-700">Bedrooms</p>
+            <p className="block text-sm font-medium text-neutral-700">Bedrooms</p>
             <div className="mt-2 flex gap-2">
               {BEDS.map((b) => (
-                <button key={b.value} type="button" aria-pressed={beds === b.value} onClick={() => setBeds(beds === b.value ? '' : b.value)} className={`flex-1 text-sm font-semibold rounded-lg py-2 border ${beds === b.value ? 'bg-brand-navy text-white border-brand-navy' : 'bg-white text-gray-700 border-gray-300'}`}>
+                <button key={b.value} type="button" aria-pressed={beds === b.value} onClick={() => setBeds(beds === b.value ? '' : b.value)} className={`flex-1 text-sm font-semibold rounded-lg py-2 border ${beds === b.value ? 'bg-ink text-white border-ink' : 'bg-white text-neutral-700 border-neutral-300'}`}>
                   {b.label}
                 </button>
               ))}
@@ -150,35 +151,35 @@ const NewListing: React.FC<Props> = ({ premise, onClose, onDone }) => {
           </div>
         </section>
 
-        <section className="bg-white rounded-xl shadow">
-          <button type="button" onClick={() => setMore(!more)} aria-expanded={more} className="w-full flex items-center justify-between p-4 text-sm font-semibold text-gray-700">
-            <span>More details <span className="font-normal text-gray-400">(optional)</span></span>
-            <span aria-hidden>{more ? '−' : '+'}</span>
+        <section className="bg-white rounded-2xl shadow-card">
+          <button type="button" onClick={() => setMore(!more)} aria-expanded={more} className="w-full flex items-center justify-between p-4 text-sm font-semibold text-neutral-700">
+            <span>More details <span className="font-normal text-neutral-400">(optional)</span></span>
+            {more ? <Minus className="w-4 h-4 text-neutral-500" aria-hidden="true" /> : <Plus className="w-4 h-4 text-neutral-500" aria-hidden="true" />}
           </button>
           {more && (
             <div className="px-4 pb-4 space-y-3">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="nlDeposit" className="block text-sm font-medium text-gray-700">Deposit</label>
+                  <label htmlFor="nlDeposit" className="block text-sm font-medium text-neutral-700">Deposit</label>
                   <input id="nlDeposit" value={deposit} onChange={(e) => setDeposit(e.target.value)} inputMode="numeric" placeholder="15000" className={fieldClass} />
                 </div>
                 <div>
-                  <label htmlFor="nlBaths" className="block text-sm font-medium text-gray-700">Bathrooms</label>
+                  <label htmlFor="nlBaths" className="block text-sm font-medium text-neutral-700">Bathrooms</label>
                   <input id="nlBaths" value={baths} onChange={(e) => setBaths(e.target.value)} inputMode="numeric" placeholder="1" className={fieldClass} />
                 </div>
               </div>
               <div>
-                <label htmlFor="nlKind" className="block text-sm font-medium text-gray-700">Kind</label>
+                <label htmlFor="nlKind" className="block text-sm font-medium text-neutral-700">Kind</label>
                 <input id="nlKind" list="nlKinds" value={kind} onChange={(e) => setKind(e.target.value)} maxLength={40} placeholder="Bedsitter" className={fieldClass} />
                 <datalist id="nlKinds">{KINDS.map((k) => <option key={k} value={k} />)}</datalist>
               </div>
               <div>
-                <p className="block text-sm font-medium text-gray-700">What it has <span className="text-gray-400">(up to {MAX_FEATURES})</span></p>
+                <p className="block text-sm font-medium text-neutral-700">What it has <span className="text-neutral-400">(up to {MAX_FEATURES})</span></p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {FEATURES.map((f) => {
                     const on = features.includes(f);
                     return (
-                      <button key={f} type="button" aria-pressed={on} disabled={!on && features.length >= MAX_FEATURES} onClick={() => setFeatures(on ? features.filter((x) => x !== f) : [...features, f])} className={`text-xs font-semibold rounded-full px-3 py-1.5 border disabled:opacity-40 ${on ? 'bg-brand-navy text-white border-brand-navy' : 'bg-white text-gray-700 border-gray-300'}`}>
+                      <button key={f} type="button" aria-pressed={on} disabled={!on && features.length >= MAX_FEATURES} onClick={() => setFeatures(on ? features.filter((x) => x !== f) : [...features, f])} className={`text-xs font-semibold rounded-full px-3 py-1.5 border disabled:opacity-40 ${on ? 'bg-ink text-white border-ink' : 'bg-white text-neutral-700 border-neutral-300'}`}>
                         {f}
                       </button>
                     );
@@ -186,11 +187,11 @@ const NewListing: React.FC<Props> = ({ premise, onClose, onDone }) => {
                 </div>
               </div>
               <div>
-                <label htmlFor="nlFrom" className="block text-sm font-medium text-gray-700">Available from <span className="text-gray-400">(empty if vacant now)</span></label>
+                <label htmlFor="nlFrom" className="block text-sm font-medium text-neutral-700">Available from <span className="text-neutral-400">(empty if vacant now)</span></label>
                 <input id="nlFrom" type="date" value={from} onChange={(e) => setFrom(e.target.value)} className={fieldClass} />
               </div>
               <div>
-                <label htmlFor="nlNotes" className="block text-sm font-medium text-gray-700">Notes</label>
+                <label htmlFor="nlNotes" className="block text-sm font-medium text-neutral-700">Notes</label>
                 <input id="nlNotes" value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={200} placeholder="Ground floor, own meter" className={fieldClass} />
               </div>
             </div>
@@ -198,13 +199,13 @@ const NewListing: React.FC<Props> = ({ premise, onClose, onDone }) => {
         </section>
       </div>
 
-      <div className="fixed bottom-0 inset-x-0 bg-white border-t border-gray-200 p-4">
+      <div className="fixed bottom-0 inset-x-0 bg-white border-t border-neutral-200 p-4">
         <div className="max-w-md mx-auto">
-          <button type="button" onClick={publish} disabled={!ready} data-testid="new-listing-publish" className="w-full bg-brand-navy text-white font-bold py-3 rounded-lg active-scale disabled:opacity-40">
+          <button type="button" onClick={publish} disabled={!ready} data-testid="new-listing-publish" className="w-full bg-ink text-white font-bold py-3 rounded-lg active-scale disabled:opacity-40">
             {busy ? progress || 'Publishing…' : 'Publish vacancy'}
           </button>
           {!busy && !ready && (
-            <p className="text-xs text-gray-500 text-center mt-2">Give it a name to publish.</p>
+            <p className="text-xs text-neutral-500 text-center mt-2">Give it a name to publish.</p>
           )}
         </div>
       </div>

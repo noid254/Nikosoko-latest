@@ -11,6 +11,7 @@ import {
 import { User } from 'firebase/auth';
 import { USE_PLATFORM } from '../services/backend';
 import * as platform from '../services/platform';
+import { ArrowRight, ArrowUpRight, Calendar, Check, ChevronLeft, Hourglass, Inbox, MapPin, Phone, TriangleAlert, X } from 'lucide-react';
 
 interface BookingsViewProps {
     currentUser: ServiceProvider | null;
@@ -21,32 +22,20 @@ interface BookingsViewProps {
     onUpdateCurrentUser?: (updated: ServiceProvider) => void;
 }
 
-const CalendarIcon = () => (
-    <svg className="w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-    </svg>
-);
+const CalendarIcon = () => <Calendar className="w-4 h-4 text-ink" aria-hidden="true" />;
 
-const BackIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-    </svg>
-);
+const BackIcon = () => <ChevronLeft className="w-4 h-4" aria-hidden="true" />;
 
-const PhoneIcon = () => (
-    <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-    </svg>
-);
+const PhoneIcon = () => <Phone className="w-3.5 h-3.5" aria-hidden="true" />;
 
 const WhatsAppIcon = () => (
-    <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+    <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.983.536 1.776.815 2.796.815 3.18 0 5.767-2.587 5.767-5.766.001-3.18-2.586-5.767-5.767-5.767zm3.393 8.163c-.144.405-.837.774-1.17.824-.312.045-.694.072-2.158-.535-1.871-.777-3.078-2.687-3.172-2.812-.092-.124-.757-.999-.757-1.905s.475-1.353.644-1.539c.169-.187.369-.234.493-.234.124 0 .248.001.356.006.113.005.265-.043.415.319.155.374.529 1.29.575 1.384.046.094.077.204.015.328-.061.124-.092.202-.183.309-.092.108-.194.241-.277.324-.093.093-.19.195-.082.381.109.186.483.797 1.036 1.289.711.633 1.31.829 1.496.922.186.093.295.078.404-.047.108-.124.464-.541.588-.727.124-.186.248-.155.418-.093.17.062 1.08.51 1.266.603.186.093.309.14.355.217.046.077.046.449-.098.854z" />
     </svg>
 );
 
 const MpesaBadge = () => (
-    <span className="font-extrabold text-[9px] tracking-wider text-emerald-700 bg-emerald-100 px-1 py-0.2 rounded border border-emerald-300">
+    <span className="font-extrabold text-3xs tracking-wider text-brand-700 bg-brand-100 px-1 py-0.2 rounded border border-brand-300">
         M-PESA
     </span>
 );
@@ -352,11 +341,11 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                     <div>
                         <h1 className="text-xs font-bold tracking-tight text-white uppercase flex items-center gap-1.5">
                             <span>Bookings & Requests</span>
-                            <span className="text-[9.5px] font-mono bg-neutral-900 border border-neutral-700 text-neutral-300 px-1.5 py-0.2 rounded-full">
+                            <span className="text-3xs font-mono bg-neutral-900 border border-neutral-700 text-neutral-300 px-1.5 py-0.2 rounded-full">
                                 Sync
                             </span>
                         </h1>
-                        <p className="text-[10px] text-neutral-400 font-normal">
+                        <p className="text-2xs text-neutral-400 font-normal">
                             Google Calendar & M-Pesa Integration
                         </p>
                     </div>
@@ -364,8 +353,8 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
 
                 {/* Google Calendar Status in Header */}
                 {googleUser ? (
-                    <div className="flex items-center gap-1 bg-emerald-950/80 border border-emerald-700/60 text-emerald-400 text-[10px] font-medium px-2 py-0.5 rounded-full">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <div className="flex items-center gap-1 bg-brand-950/80 border border-brand-700/60 text-brand-400 text-2xs font-medium px-2 py-0.5 rounded-full">
+                        <span className="w-1.5 h-1.5 rounded-full bg-brand-400 animate-pulse" />
                         <span className="truncate max-w-[80px]">{googleUser.email?.split('@')[0]}</span>
                     </div>
                 ) : (
@@ -373,7 +362,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                         type="button"
                         onClick={handleGoogleAuth}
                         disabled={isAuthenticating}
-                        className="bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full transition-colors cursor-pointer"
+                        className="bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-white text-2xs font-semibold px-2 py-0.5 rounded-full transition-colors cursor-pointer"
                     >
                         {isAuthenticating ? 'Connecting...' : '+ Google Sync'}
                     </button>
@@ -408,7 +397,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                 >
                     <span>Requests ({receivedBookings.length})</span>
                     {pendingReceivedCount > 0 && (
-                        <span className="text-[9px] font-bold bg-amber-500 text-white px-1.5 py-0.2 rounded-full animate-bounce">
+                        <span className="text-3xs font-bold bg-amber-500 text-white px-1.5 py-0.2 rounded-full animate-bounce">
                             {pendingReceivedCount}
                         </span>
                     )}
@@ -430,7 +419,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
 
             {/* Sub-Filters (All / Pending / Confirmed / Completed / Cancelled) */}
             {activeTab !== 'calendar_sync' && (
-                <div className="px-3 pt-2.5 pb-1 flex gap-1.5 overflow-x-auto no-scrollbar text-[11px] font-semibold border-b border-neutral-100">
+                <div className="px-3 pt-2.5 pb-1 flex gap-1.5 overflow-x-auto no-scrollbar text-2xs font-semibold border-b border-neutral-100">
                     {(['all', 'Pending', 'Confirmed', 'Completed', 'Cancelled'] as const).map((filterKey) => {
                         const count = activeList.filter(b => filterKey === 'all' ? true : b.status === filterKey).length;
                         const isSelected = statusFilter === filterKey;
@@ -470,7 +459,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                                     return (
                                         <div 
                                             key={b.id}
-                                            className={`border rounded-2xl p-3 bg-white shadow-2xs space-y-2.5 transition-all ${
+                                            className={`border rounded-2xl p-3 bg-white shadow-card space-y-2.5 transition-all ${
                                                 isCancelled 
                                                     ? 'border-neutral-200 bg-neutral-50/50 opacity-75' 
                                                     : isPending
@@ -493,30 +482,36 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                                                         <h3 className="font-bold text-xs text-neutral-900 truncate">
                                                             {b.providerName}
                                                         </h3>
-                                                        <p className="text-[11px] text-neutral-500 truncate">
+                                                        <p className="text-2xs text-neutral-500 truncate">
                                                             {b.serviceTitle || b.providerService}
                                                         </p>
                                                     </div>
                                                 </div>
 
                                                 {/* Status Badge */}
-                                                <span className={`text-[9.5px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${
+                                                <span className={`inline-flex items-center gap-1 text-3xs font-bold px-2 py-0.5 rounded-full border shrink-0 ${
                                                     isCancelled 
                                                         ? 'bg-red-50 text-red-700 border-red-200' 
                                                         : isPending
                                                         ? 'bg-amber-100 text-amber-900 border-amber-300'
                                                         : isCompleted
                                                         ? 'bg-neutral-100 text-black border-neutral-300'
-                                                        : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                                                        : 'bg-brand-50 text-brand-800 border-brand-200'
                                                 }`}>
-                                                    {isPending ? '⏳ Pending Request' : isCancelled ? '✕ Cancelled' : isConfirmed ? '✓ Confirmed' : b.status}
+                                                    {isPending ? (
+                                                        <><Hourglass className="w-3.5 h-3.5" aria-hidden="true" />Pending Request</>
+                                                    ) : isCancelled ? (
+                                                        <><X className="w-3.5 h-3.5" aria-hidden="true" />Cancelled</>
+                                                    ) : isConfirmed ? (
+                                                        <><Check className="w-3.5 h-3.5" strokeWidth={2.5} aria-hidden="true" />Confirmed</>
+                                                    ) : b.status}
                                                 </span>
                                             </div>
 
                                             {/* Date, Time & M-Pesa Deposit Info */}
                                             <div className="bg-neutral-50 rounded-xl p-2.5 border border-neutral-200/80 text-xs space-y-1.5">
                                                 <div className="flex items-center justify-between font-mono">
-                                                    <span className="font-sans text-neutral-600">📅 Appointment:</span>
+                                                    <span className="font-sans text-neutral-600 inline-flex items-center gap-1"><Calendar className="w-3.5 h-3.5" aria-hidden="true" />Appointment:</span>
                                                     <span className="font-bold text-neutral-900">{b.date} @ {b.time}</span>
                                                 </div>
                                                 
@@ -524,32 +519,32 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                                                     <span className="font-sans text-neutral-600 flex items-center gap-1">
                                                         <MpesaBadge /> Deposit:
                                                     </span>
-                                                    <span className="font-bold text-emerald-700">
+                                                    <span className="font-bold text-brand-700">
                                                         KES {b.paidDepositAmount.toLocaleString()} ({b.mpesaReceiptNumber || 'Paid'})
                                                     </span>
                                                 </div>
 
                                                 {b.location && (
-                                                    <div className="text-[11px] text-neutral-600 flex items-center gap-1 pt-0.5">
-                                                        <span>📍 Location:</span>
+                                                    <div className="text-2xs text-neutral-600 flex items-center gap-1 pt-0.5">
+                                                        <span className="inline-flex items-center gap-1"><MapPin className="w-3.5 h-3.5" aria-hidden="true" />Location:</span>
                                                         <span className="font-medium text-neutral-900">{b.location}</span>
                                                     </div>
                                                 )}
 
                                                 {b.notes && (
-                                                    <p className="text-[11px] text-neutral-600 pt-1 border-t border-neutral-200 italic">
+                                                    <p className="text-2xs text-neutral-600 pt-1 border-t border-neutral-200 italic">
                                                         "{b.notes}"
                                                     </p>
                                                 )}
 
                                                 {/* Cancellation Audit Box if Cancelled */}
                                                 {isCancelled && (
-                                                    <div className="pt-1.5 border-t border-red-200 text-[10.5px] bg-red-50/70 p-2 rounded-lg text-red-900 space-y-0.5">
+                                                    <div className="pt-1.5 border-t border-red-200 text-2xs bg-red-50/70 p-2 rounded-lg text-red-900 space-y-0.5">
                                                         <div className="font-bold flex items-center gap-1">
-                                                            <span>✕ Cancelled by:</span>
+                                                            <span className="inline-flex items-center gap-1"><X className="w-3.5 h-3.5" aria-hidden="true" />Cancelled by:</span>
                                                             <span className="capitalize">{b.cancelledBy || 'User'}</span>
                                                             {b.cancelledAt && (
-                                                                <span className="font-normal text-red-700 text-[9.5px]">
+                                                                <span className="font-normal text-red-700 text-3xs">
                                                                     ({new Date(b.cancelledAt).toLocaleDateString()})
                                                                 </span>
                                                             )}
@@ -571,14 +566,15 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                                                             href={b.googleCalendarHtmlLink}
                                                             target="_blank"
                                                             rel="noopener noreferrer"
-                                                            className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-1 rounded-lg border border-emerald-200 hover:bg-emerald-100 transition-colors"
+                                                            className="inline-flex items-center gap-1 text-2xs font-semibold text-brand-700 bg-brand-50 px-2 py-1 rounded-lg border border-brand-200 hover:bg-brand-100 transition-colors"
                                                         >
                                                             <span>Google Calendar</span>
-                                                            <span>↗</span>
+                                                            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                                                         </a>
                                                     ) : b.isCalendarSynced ? (
-                                                        <span className="text-[10px] text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                                                            ✓ Calendar Synced
+                                                        <span className="inline-flex items-center gap-1 text-2xs text-brand-700 font-semibold bg-brand-50 px-2 py-0.5 rounded-full border border-brand-200">
+                                                            <Check className="w-3.5 h-3.5" strokeWidth={2.5} aria-hidden="true" />
+                                                            Calendar Synced
                                                         </span>
                                                     ) : null}
                                                 </div>
@@ -597,7 +593,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                                                                 href={`https://wa.me/${b.providerPhone.replace(/\D/g, '')}`}
                                                                 target="_blank"
                                                                 rel="noopener noreferrer"
-                                                                className="p-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg transition-colors"
+                                                                className="p-1.5 bg-brand-50 hover:bg-brand-100 text-brand-700 rounded-lg transition-colors"
                                                                 title="WhatsApp Provider"
                                                             >
                                                                 <WhatsAppIcon />
@@ -609,7 +605,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                                                     {!isCancelled && !isCompleted && (
                                                         <button
                                                             onClick={() => handleInitiateCancel(b)}
-                                                            className="px-2.5 py-1 text-[10.5px] font-semibold text-red-600 hover:bg-red-50 border border-red-200 rounded-lg transition-colors cursor-pointer"
+                                                            className="px-2.5 py-1 text-2xs font-semibold text-red-600 hover:bg-red-50 border border-red-200 rounded-lg transition-colors cursor-pointer"
                                                         >
                                                             Cancel Booking
                                                         </button>
@@ -623,19 +619,20 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                         ) : (
                             <div className="text-center py-12 bg-white rounded-2xl border border-dashed border-neutral-200 p-5 space-y-2.5">
                                 <div className="w-10 h-10 bg-neutral-100 rounded-full flex items-center justify-center mx-auto text-lg text-neutral-500">
-                                    📅
+                                    <Calendar className="w-5 h-5" aria-hidden="true" />
                                 </div>
                                 <h3 className="text-xs font-bold uppercase text-black">
                                     {statusFilter === 'all' ? 'No Active Bookings' : `No ${statusFilter} Bookings`}
                                 </h3>
-                                <p className="text-[11px] text-neutral-500 font-normal max-w-xs mx-auto leading-relaxed">
+                                <p className="text-2xs text-neutral-500 font-normal max-w-xs mx-auto leading-relaxed">
                                     Book verified trades specialists and artisans on $kill Hub with instant Google Calendar sync and M-Pesa deposit protection.
                                 </p>
                                 <button
                                     onClick={() => onNavigate('skill_id')}
-                                    className="inline-block bg-black text-white font-semibold px-4 py-2 rounded-xl text-xs uppercase tracking-wider hover:bg-neutral-800 shadow-xs cursor-pointer transition-all active:scale-95"
+                                    className="inline-flex items-center gap-1.5 bg-black text-white font-semibold px-4 py-2 rounded-xl text-xs uppercase tracking-wider hover:bg-neutral-800 shadow-xs cursor-pointer transition-all active:scale-95"
                                 >
-                                    Browse $kill Hub &rarr;
+                                    Browse $kill Hub
+                                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
                                 </button>
                             </div>
                         )}
@@ -655,7 +652,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                                     return (
                                         <div 
                                             key={b.id}
-                                            className={`border rounded-2xl p-3 bg-white shadow-2xs space-y-2.5 ${
+                                            className={`border rounded-2xl p-3 bg-white shadow-card space-y-2.5 ${
                                                 isPending
                                                     ? 'border-amber-400 bg-amber-50/30'
                                                     : isCancelled
@@ -665,26 +662,30 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                                         >
                                             <div className="flex items-start justify-between gap-2">
                                                 <div>
-                                                    <span className="text-[9.5px] font-bold uppercase tracking-wider text-neutral-500 block">
+                                                    <span className="text-3xs font-bold uppercase tracking-wider text-neutral-500 block">
                                                         Client Request
                                                     </span>
                                                     <h3 className="font-bold text-xs text-neutral-900">
                                                         {b.clientName}
                                                     </h3>
-                                                    <p className="text-[11px] text-neutral-500 font-mono">
+                                                    <p className="text-2xs text-neutral-500 font-mono">
                                                         {b.clientPhone}
                                                     </p>
                                                 </div>
-                                                <span className={`text-[9.5px] font-bold px-2 py-0.5 rounded-full border ${
+                                                <span className={`inline-flex items-center gap-1 text-3xs font-bold px-2 py-0.5 rounded-full border ${
                                                     isPending
                                                         ? 'bg-amber-100 text-amber-900 border-amber-300'
                                                         : isCancelled
                                                         ? 'bg-red-50 text-red-700 border-red-200'
                                                         : isCompleted
                                                         ? 'bg-neutral-100 text-black border-neutral-300'
-                                                        : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                                                        : 'bg-brand-50 text-brand-800 border-brand-200'
                                                 }`}>
-                                                    {isPending ? '⏳ New Request' : isCancelled ? '✕ Cancelled' : b.status}
+                                                    {isPending ? (
+                                                        <><Hourglass className="w-3.5 h-3.5" aria-hidden="true" />New Request</>
+                                                    ) : isCancelled ? (
+                                                        <><X className="w-3.5 h-3.5" aria-hidden="true" />Cancelled</>
+                                                    ) : b.status}
                                                 </span>
                                             </div>
 
@@ -701,26 +702,28 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                                                     <span className="font-sans text-neutral-500 flex items-center gap-1">
                                                         <MpesaBadge /> Deposit:
                                                     </span>
-                                                    <span className="font-bold text-emerald-700">
+                                                    <span className="font-bold text-brand-700">
                                                         KES {b.paidDepositAmount.toLocaleString()} ({b.mpesaReceiptNumber || 'Paid'})
                                                     </span>
                                                 </div>
                                                 {b.location && (
-                                                    <div className="pt-1 font-sans text-[11px] text-neutral-700">
-                                                        📍 <strong>Location:</strong> {b.location}
+                                                    <div className="pt-1 font-sans text-2xs text-neutral-700 flex items-center gap-1">
+                                                        <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                                                        <span><strong>Location:</strong> {b.location}</span>
                                                     </div>
                                                 )}
                                                 {b.notes && (
-                                                    <div className="pt-1 font-sans text-[11px] text-neutral-600 italic">
+                                                    <div className="pt-1 font-sans text-2xs text-neutral-600 italic">
                                                         Task Notes: "{b.notes}"
                                                     </div>
                                                 )}
 
                                                 {/* Cancellation audit info */}
                                                 {isCancelled && (
-                                                    <div className="pt-1.5 border-t border-red-200 text-[10.5px] bg-red-50 p-2 rounded-lg text-red-900 font-sans space-y-0.5">
-                                                        <div className="font-bold">
-                                                            ✕ Cancelled by: <span className="capitalize">{b.cancelledBy || 'User'}</span>
+                                                    <div className="pt-1.5 border-t border-red-200 text-2xs bg-red-50 p-2 rounded-lg text-red-900 font-sans space-y-0.5">
+                                                        <div className="font-bold flex items-center gap-1">
+                                                            <X className="w-3.5 h-3.5" aria-hidden="true" />
+                                                            <span>Cancelled by: <span className="capitalize">{b.cancelledBy || 'User'}</span></span>
                                                         </div>
                                                         {b.cancellationReason && (
                                                             <p className="text-red-800 italic">
@@ -738,7 +741,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                                                         <>
                                                             <a
                                                                 href={`tel:${b.clientPhone}`}
-                                                                className="inline-flex items-center gap-1 px-2.5 py-1 bg-black text-white text-[10.5px] font-semibold rounded-lg hover:bg-neutral-800 transition-colors"
+                                                                className="inline-flex items-center gap-1 px-2.5 py-1 bg-black text-white text-2xs font-semibold rounded-lg hover:bg-neutral-800 transition-colors"
                                                             >
                                                                 <PhoneIcon />
                                                                 <span>Call</span>
@@ -747,7 +750,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                                                                 href={`https://wa.me/${b.clientPhone.replace(/\D/g, '')}`}
                                                                 target="_blank"
                                                                 rel="noopener noreferrer"
-                                                                className="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-600 text-white text-[10.5px] font-semibold rounded-lg hover:bg-emerald-700 transition-colors"
+                                                                className="inline-flex items-center gap-1 px-2.5 py-1 bg-brand-600 text-white text-2xs font-semibold rounded-lg hover:bg-brand-700 transition-colors"
                                                             >
                                                                 <WhatsAppIcon />
                                                                 <span>WhatsApp</span>
@@ -760,7 +763,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                                                     {isPending && (
                                                         <button
                                                             onClick={() => handleUpdateBookingStatus(b.id, 'Confirmed')}
-                                                            className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[10.5px] rounded-lg transition-colors cursor-pointer"
+                                                            className="px-2.5 py-1 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-2xs rounded-lg transition-colors cursor-pointer"
                                                         >
                                                             Accept & Confirm
                                                         </button>
@@ -769,7 +772,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                                                     {b.status === 'Confirmed' && (
                                                         <button
                                                             onClick={() => handleUpdateBookingStatus(b.id, 'Completed')}
-                                                            className="px-2.5 py-1 bg-neutral-900 hover:bg-black text-white font-semibold text-[10.5px] rounded-lg transition-colors cursor-pointer"
+                                                            className="px-2.5 py-1 bg-neutral-900 hover:bg-black text-white font-semibold text-2xs rounded-lg transition-colors cursor-pointer"
                                                         >
                                                             Mark Done
                                                         </button>
@@ -778,7 +781,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                                                     {!isCancelled && !isCompleted && (
                                                         <button
                                                             onClick={() => handleInitiateCancel(b)}
-                                                            className="px-2 py-1 text-red-600 hover:bg-red-50 text-[10.5px] font-semibold rounded-lg transition-colors cursor-pointer border border-red-200"
+                                                            className="px-2 py-1 text-red-600 hover:bg-red-50 text-2xs font-semibold rounded-lg transition-colors cursor-pointer border border-red-200"
                                                         >
                                                             {isPending ? 'Decline' : 'Cancel Slot'}
                                                         </button>
@@ -792,12 +795,12 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                         ) : (
                             <div className="text-center py-12 bg-white rounded-2xl border border-dashed border-neutral-200 p-5 space-y-2.5">
                                 <div className="w-10 h-10 bg-neutral-100 rounded-full flex items-center justify-center mx-auto text-lg text-neutral-500">
-                                    📥
+                                    <Inbox className="w-5 h-5" aria-hidden="true" />
                                 </div>
                                 <h3 className="text-xs font-bold uppercase text-black">
                                     {statusFilter === 'all' ? 'No Client Booking Requests' : `No ${statusFilter} Requests`}
                                 </h3>
-                                <p className="text-[11px] text-neutral-500 font-normal max-w-xs mx-auto leading-relaxed">
+                                <p className="text-2xs text-neutral-500 font-normal max-w-xs mx-auto leading-relaxed">
                                     When clients book your services from your profile or saved contacts, their requests, schedules, and M-Pesa deposits will appear here for one-click confirmation.
                                 </p>
                             </div>
@@ -818,11 +821,12 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                                     </h3>
                                 </div>
                                 {googleUser ? (
-                                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                                        ✓ Active
+                                    <span className="inline-flex items-center gap-1 text-2xs font-bold text-brand-700 bg-brand-50 px-2 py-0.5 rounded-full border border-brand-200">
+                                        <Check className="w-3.5 h-3.5" strokeWidth={2.5} aria-hidden="true" />
+                                        Active
                                     </span>
                                 ) : (
-                                    <span className="text-[10px] font-bold text-neutral-500 bg-neutral-200 px-2 py-0.5 rounded-full">
+                                    <span className="text-2xs font-bold text-neutral-500 bg-neutral-200 px-2 py-0.5 rounded-full">
                                         Offline
                                     </span>
                                 )}
@@ -830,20 +834,20 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
 
                             {googleUser ? (
                                 <div className="space-y-2">
-                                    <p className="text-[11px] text-neutral-600">
+                                    <p className="text-2xs text-neutral-600">
                                         Connected as <strong className="text-black">{googleUser.email}</strong>. Appointments booked via NikoSoko are automatically synced to this Google Calendar.
                                     </p>
                                     <button
                                         type="button"
                                         onClick={googleSignOut}
-                                        className="text-[10px] font-bold text-neutral-500 hover:text-black underline cursor-pointer"
+                                        className="text-2xs font-bold text-neutral-500 hover:text-black underline cursor-pointer"
                                     >
                                         Disconnect Google Calendar
                                     </button>
                                 </div>
                             ) : (
                                 <div className="space-y-2">
-                                    <p className="text-[11px] text-neutral-600">
+                                    <p className="text-2xs text-neutral-600">
                                         Connect your Google Calendar to allow instant schedule availability checks and automatic event creation.
                                     </p>
                                     <button
@@ -862,7 +866,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                         {googleUser && (
                             <div className="bg-white rounded-2xl p-3.5 border border-neutral-200 space-y-2.5">
                                 <div className="flex items-center justify-between">
-                                    <label className="text-[10.5px] font-bold uppercase tracking-wider text-neutral-700">
+                                    <label className="text-2xs font-bold uppercase tracking-wider text-neutral-700">
                                         Inspect Calendar Availability
                                     </label>
                                     <input 
@@ -874,16 +878,16 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                                 </div>
 
                                 {isCheckingCal ? (
-                                    <div className="text-center py-4 text-[11px] text-neutral-500">
+                                    <div className="text-center py-4 text-2xs text-neutral-500">
                                         Checking Google Calendar schedule...
                                     </div>
                                 ) : calendarEvents.length > 0 ? (
                                     <div className="space-y-1.5 pt-1">
-                                        <span className="text-[10px] text-neutral-500 font-semibold block">
+                                        <span className="text-2xs text-neutral-500 font-semibold block">
                                             Busy Slots on {checkDate}:
                                         </span>
                                         {calendarEvents.map((ev, i) => (
-                                            <div key={i} className="p-2 bg-neutral-50 border border-neutral-200 rounded-lg text-[11px] flex justify-between">
+                                            <div key={i} className="p-2 bg-neutral-50 border border-neutral-200 rounded-lg text-2xs flex justify-between">
                                                 <span className="font-semibold text-neutral-900 truncate pr-2">{ev.title}</span>
                                                 <span className="font-mono text-neutral-500 shrink-0">
                                                     {new Date(ev.start).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} - {new Date(ev.end).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
@@ -892,8 +896,9 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                                         ))}
                                     </div>
                                 ) : (
-                                    <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-[11px] text-emerald-800 font-medium text-center">
-                                        ✓ No conflicting events found on your Google Calendar for {checkDate}. All slots available!
+                                    <div className="p-3 bg-brand-50 border border-brand-200 rounded-xl text-2xs text-brand-800 font-medium text-center flex items-center justify-center gap-1.5">
+                                        <Check className="w-4 h-4" aria-hidden="true" />
+                                        <span>No conflicting events found on your Google Calendar for {checkDate}. All slots available!</span>
                                     </div>
                                 )}
                             </div>
@@ -906,7 +911,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                                     <h3 className="font-bold text-xs uppercase tracking-tight text-neutral-900">
                                         Your Minimum Booking Deposit (M-Pesa)
                                     </h3>
-                                    <p className="text-[10.5px] text-neutral-500 leading-tight mt-0.5">
+                                    <p className="text-2xs text-neutral-500 leading-tight mt-0.5">
                                         Set the required commitment fee clients must pay via M-Pesa to confirm a booking with you.
                                     </p>
                                 </div>
@@ -934,8 +939,9 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                                 </div>
 
                                 {depositSavedNotice && (
-                                    <p className="text-[10.5px] font-bold text-emerald-700">
-                                        ✓ Minimum booking fee updated to KES {customDeposit}!
+                                    <p className="text-2xs font-bold text-brand-700 flex items-center gap-1">
+                                        <Check className="w-3.5 h-3.5" strokeWidth={2.5} aria-hidden="true" />
+                                        <span>Minimum booking fee updated to KES {customDeposit}!</span>
                                     </p>
                                 )}
                             </div>
@@ -948,21 +954,22 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
             {/* CANCELLATION MODAL */}
             {cancellingBooking && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-                    <div className="bg-white rounded-3xl max-w-sm w-full p-4.5 shadow-2xl border border-neutral-200 space-y-3.5 animate-in fade-in zoom-in duration-150">
+                    <div className="bg-white rounded-3xl max-w-sm w-full p-4.5 shadow-raised border border-neutral-200 space-y-3.5 animate-in fade-in zoom-in duration-150">
                         <div className="flex items-center justify-between border-b border-neutral-100 pb-2.5">
                             <div>
                                 <h2 className="text-xs font-bold uppercase tracking-tight text-neutral-900">
                                     Cancel Booking
                                 </h2>
-                                <p className="text-[10.5px] text-neutral-500">
+                                <p className="text-2xs text-neutral-500">
                                     {cancellingBooking.providerName} • {cancellingBooking.date} @ {cancellingBooking.time}
                                 </p>
                             </div>
                             <button
                                 onClick={() => setCancellingBooking(null)}
+                                aria-label="Close"
                                 className="p-1 text-neutral-400 hover:text-black rounded-full cursor-pointer"
                             >
-                                ✕
+                                <X className="w-5 h-5" aria-hidden="true" />
                             </button>
                         </div>
 
@@ -974,13 +981,13 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                             </div>
                             <div className="flex justify-between">
                                 <span className="font-sans text-neutral-500">Deposit:</span>
-                                <span className="font-bold text-emerald-700">KES {cancellingBooking.paidDepositAmount} ({cancellingBooking.mpesaReceiptNumber})</span>
+                                <span className="font-bold text-brand-700">KES {cancellingBooking.paidDepositAmount} ({cancellingBooking.mpesaReceiptNumber})</span>
                             </div>
                         </div>
 
                         {/* Reason Selection */}
                         <div className="space-y-1.5">
-                            <label className="block text-[10.5px] font-bold uppercase tracking-wider text-neutral-700">
+                            <label className="block text-2xs font-bold uppercase tracking-wider text-neutral-700">
                                 Reason for Cancellation *
                             </label>
                             <select
@@ -996,7 +1003,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
 
                         {/* Custom Note */}
                         <div className="space-y-1.5">
-                            <label className="block text-[10.5px] font-bold uppercase tracking-wider text-neutral-700">
+                            <label className="block text-2xs font-bold uppercase tracking-wider text-neutral-700">
                                 Additional Notes (Optional)
                             </label>
                             <textarea
@@ -1009,8 +1016,8 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                         </div>
 
                         {/* Policy & Calendar Notice */}
-                        <div className="p-2 bg-amber-50 border border-amber-200 rounded-xl text-[10px] text-amber-900 space-y-0.5 leading-tight">
-                            <p className="font-bold">⚠️ Cancellation Policy:</p>
+                        <div className="p-2 bg-amber-50 border border-amber-200 rounded-xl text-2xs text-amber-900 space-y-0.5 leading-tight">
+                            <p className="font-bold flex items-center gap-1"><TriangleAlert className="w-3.5 h-3.5" aria-hidden="true" />Cancellation Policy:</p>
                             <p>
                                 Cancelling this appointment updates your booking record and unlinks the event from Google Calendar.
                             </p>

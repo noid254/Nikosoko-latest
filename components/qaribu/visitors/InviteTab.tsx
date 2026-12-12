@@ -75,9 +75,9 @@ const InviteTab: React.FC<{ premise: api.Membership }> = ({ premise }) => {
 
   if (invite) {
     return (
-      <div className="bg-white rounded-xl shadow p-5 space-y-4">
+      <div className="bg-white rounded-2xl shadow-card p-5 space-y-4">
         {invite.sms === 'sent' ? (
-          <p data-testid="sms-status" className="bg-green-50 text-green-800 text-sm rounded-lg p-3 text-center">
+          <p data-testid="sms-status" className="bg-brand-50 text-brand-800 text-sm rounded-lg p-3 text-center">
             Invite sent by SMS to {invite.visitor_phone}.
           </p>
         ) : (
@@ -87,25 +87,25 @@ const InviteTab: React.FC<{ premise: api.Membership }> = ({ premise }) => {
           </p>
         )}
 
-        <p className="text-center text-sm text-gray-600">Gate pass key for {invite.visitor_phone}</p>
+        <p className="text-center text-sm text-neutral-600">Gate pass key for {invite.visitor_phone}</p>
         <p className="text-center text-4xl font-bold tracking-widest">{invite.key}</p>
-        <p className="text-center text-xs text-gray-500">
+        <p className="text-center text-xs text-neutral-500">
           One use only. Valid until {new Date(invite.expires_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}.
         </p>
 
-        <p className="bg-gray-100 rounded-lg p-3 text-sm text-gray-700 break-words">{invite.message}</p>
+        <p className="bg-neutral-100 rounded-lg p-3 text-sm text-neutral-700 break-words">{invite.message}</p>
         {error && <p className="text-red-500 text-sm text-center">{error}</p>}
 
-        <p className="text-xs text-gray-500 text-center">{invite.sms === 'sent' ? 'Send it again from your phone:' : 'Send it yourself:'}</p>
+        <p className="text-xs text-neutral-500 text-center">{invite.sms === 'sent' ? 'Send it again from your phone:' : 'Send it yourself:'}</p>
         <div className="grid grid-cols-2 gap-2">
-          <a href={invite.sms_link} className="block text-center bg-brand-gold text-brand-navy font-bold py-3 px-2 rounded-lg active-scale">
+          <a href={invite.sms_link} className="block text-center bg-brand text-ink font-bold py-3 px-2 rounded-lg active-scale">
             My SMS
           </a>
-          <a href={invite.whatsapp_link} target="_blank" rel="noopener noreferrer" className="block text-center bg-green-600 text-white font-bold py-3 px-2 rounded-lg active-scale">
+          <a href={invite.whatsapp_link} target="_blank" rel="noopener noreferrer" className="block text-center bg-brand-600 text-white font-bold py-3 px-2 rounded-lg active-scale">
             WhatsApp
           </a>
         </div>
-        <button onClick={() => handleCopy(invite.message)} className="block w-full text-center border border-gray-300 text-gray-700 font-semibold py-2 px-4 rounded-lg">
+        <button onClick={() => handleCopy(invite.message)} className="block w-full text-center border border-neutral-300 text-neutral-700 font-semibold py-2 px-4 rounded-lg">
           {copied ? 'Copied' : 'Copy message'}
         </button>
         <button onClick={reset} className="block w-full text-center text-sm text-blue-600 hover:underline">
@@ -116,24 +116,24 @@ const InviteTab: React.FC<{ premise: api.Membership }> = ({ premise }) => {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow p-5 space-y-4">
+    <form onSubmit={handleSubmit} className="bg-white rounded-2xl shadow-card p-5 space-y-4">
       {error && <p className="text-red-500 text-sm text-center">{error}</p>}
 
       {canPickContacts() && (
-        <button type="button" onClick={pickContact} className="w-full border border-brand-gold text-brand-navy font-semibold py-2 px-4 rounded-lg">
+        <button type="button" onClick={pickContact} className="w-full border border-brand text-ink font-semibold py-2 px-4 rounded-lg">
           Choose from contacts
         </button>
       )}
 
       <div>
-        <label htmlFor="visitorName" className="block text-sm font-medium text-gray-700">Visitor’s name</label>
+        <label htmlFor="visitorName" className="block text-sm font-medium text-neutral-700">Visitor’s name</label>
         <input id="visitorName" value={visitorName} onChange={(e) => setVisitorName(e.target.value)} required maxLength={80} className={fieldClass} />
       </div>
 
       <div>
-        <label htmlFor="visitorPhone" className="block text-sm font-medium text-gray-700">Visitor’s phone</label>
-        <div className="flex items-center mt-1 bg-gray-100 rounded-lg shadow-inner focus-within:ring-2 focus-within:ring-brand-gold">
-          <span className="px-3 text-gray-500 border-r border-gray-300">+254</span>
+        <label htmlFor="visitorPhone" className="block text-sm font-medium text-neutral-700">Visitor’s phone</label>
+        <div className="flex items-center mt-1 bg-neutral-100 rounded-lg shadow-inner focus-within:ring-2 focus-within:ring-brand">
+          <span className="px-3 text-neutral-500 border-r border-neutral-300">+254</span>
           <input
             id="visitorPhone"
             type="tel"
@@ -147,14 +147,14 @@ const InviteTab: React.FC<{ premise: api.Membership }> = ({ premise }) => {
       </div>
 
       <div>
-        <label htmlFor="purpose" className="block text-sm font-medium text-gray-700">Purpose of the visit</label>
+        <label htmlFor="purpose" className="block text-sm font-medium text-neutral-700">Purpose of the visit</label>
         <input id="purpose" value={purpose} onChange={(e) => setPurpose(e.target.value)} required minLength={3} maxLength={100} placeholder="Dinner with family" className={fieldClass} />
       </div>
 
       <div>
-        <label htmlFor="hostLabel" className="block text-sm font-medium text-gray-700">Who is inviting? <span className="text-gray-400">(optional)</span></label>
+        <label htmlFor="hostLabel" className="block text-sm font-medium text-neutral-700">Who is inviting? <span className="text-neutral-400">(optional)</span></label>
         <input id="hostLabel" value={hostLabel} onChange={(e) => setHostLabel(e.target.value)} maxLength={80} placeholder="Maina, 2nd floor B2" className={fieldClass} />
-        <p className="text-xs text-gray-500 mt-1">Shown in the message, so the visitor knows who sent it.</p>
+        <p className="text-xs text-neutral-500 mt-1">Shown in the message, so the visitor knows who sent it.</p>
       </div>
 
       <button type="submit" disabled={isSending} className={primaryButton}>

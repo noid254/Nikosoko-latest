@@ -2,11 +2,10 @@ import React from 'react';
 import type { ServiceProvider } from '../types';
 import { normalizeSkills, isPlaceholderTitle, withProfessionTitles } from '../utils/skills';
 import { getDisplayRating } from '../utils/trustEngine';
+import { Star, Check, Building2 } from 'lucide-react';
 
 const StarIcon: React.FC<{ className?: string }> = ({ className = "w-3 h-3" }) => (
-    <svg className={className} fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
-    </svg>
+    <Star className={`${className} fill-current`} aria-hidden="true" />
 );
 
 const rateSuffix: Record<ServiceProvider['rateType'], string> = {
@@ -127,10 +126,10 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
     return (
         <div 
             onClick={onClick} 
-            className="bg-white cursor-pointer w-full group transition-all duration-150 flex flex-col border border-gray-200 hover:border-black rounded-xl shadow-2xs hover:shadow-md active:scale-[0.99] overflow-hidden relative z-0"
+            className="bg-white cursor-pointer w-full group transition-all duration-150 flex flex-col border border-neutral-200 hover:border-black rounded-2xl shadow-card hover:shadow-raised active:scale-[0.99] overflow-hidden relative z-0"
         >
             {/* THUMBNAIL PICTURE & OVERLAY BADGES */}
-            <div className="relative h-28 bg-gray-100 flex-shrink-0 border-b border-gray-200 overflow-hidden z-0">
+            <div className="relative h-28 bg-neutral-100 flex-shrink-0 border-b border-neutral-200 overflow-hidden z-0">
                 <img
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
                     src={displayImage}
@@ -139,14 +138,14 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
                 />
 
                 {/* DISTANCE BADGE (e.g. 4 Km away) */}
-                <div className="absolute bottom-1.5 left-1.5 bg-black text-emerald-400 font-mono text-[8.5px] px-1.5 py-0.5 rounded-full font-bold uppercase tracking-wider z-10 border border-emerald-500/30">
+                <div className="absolute bottom-1.5 left-1.5 bg-black text-brand-400 font-mono text-3xs px-1.5 py-0.5 rounded-full font-bold uppercase tracking-wider z-10 border border-brand-500/30">
                     {distanceDisplay}
                 </div>
 
                 {/* ONLINE INDICATOR BADGE */}
                 {Boolean(provider?.isOnline) && (
-                    <div className="absolute bottom-1.5 right-1.5 bg-black text-emerald-400 text-[8px] px-1.5 py-0.5 rounded-full font-bold flex items-center gap-1 z-10 border border-emerald-500/30">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <div className="absolute bottom-1.5 right-1.5 bg-black text-brand-400 text-3xs px-1.5 py-0.5 rounded-full font-bold flex items-center gap-1 z-10 border border-brand-500/30">
+                        <span className="w-1.5 h-1.5 rounded-full bg-brand-400 animate-pulse"></span>
                         <span>ONLINE</span>
                     </div>
                 )}
@@ -160,7 +159,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
                                 e.stopPropagation();
                                 if (onViewSacco && provider) onViewSacco(provider);
                             }}
-                            className="bg-black text-white text-[8px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider flex items-center gap-1 border border-white/20 active:scale-95 transition-transform cursor-pointer"
+                            className="bg-black text-white text-3xs px-2 py-0.5 rounded-full font-bold uppercase tracking-wider flex items-center gap-1 border border-white/20 active:scale-95 transition-transform cursor-pointer"
                             title={`Member of ${saccoName}`}
                         >
                             <span>●</span>
@@ -176,14 +175,14 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
                             className="w-5 h-5 rounded-full bg-blue-600 text-white font-black text-xs flex items-center justify-center border border-white shadow-xs"
                             title="Verified / Accredited"
                         >
-                            ✓
+                            <Check className="w-3.5 h-3.5" strokeWidth={2.5} aria-hidden="true" />
                         </div>
                     ) : (
                         <div 
-                            className="w-5 h-5 rounded-full bg-gray-400 text-white font-black text-xs flex items-center justify-center border border-white shadow-xs"
+                            className="w-5 h-5 rounded-full bg-neutral-400 text-white font-black text-xs flex items-center justify-center border border-white shadow-xs"
                             title="Unverified / Pending"
                         >
-                            ✓
+                            <Check className="w-3.5 h-3.5" strokeWidth={2.5} aria-hidden="true" />
                         </div>
                     )}
                 </div>
@@ -194,13 +193,13 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
                 <div>
                     {/* WHERE CARD CATEGORY WAS: REAL NAME IN SMALL DETAILS (e.g. mwangi kinyua) */}
                     <div className="flex items-center justify-between gap-1 mb-0.5 min-w-0">
-                        <div className="text-[10px] font-normal text-gray-500 lowercase tracking-tight truncate flex items-center gap-1">
-                            <span className="w-1 h-1 rounded-full bg-gray-400 inline-block shrink-0"></span>
+                        <div className="text-2xs font-normal text-neutral-500 lowercase tracking-tight truncate flex items-center gap-1">
+                            <span className="w-1 h-1 rounded-full bg-neutral-400 inline-block shrink-0"></span>
                             <span className="truncate font-medium">{realName}</span>
                             {displayCategory && (
                                 <>
-                                    <span className="text-gray-400">•</span>
-                                    <span className="text-[9px] text-gray-400 uppercase tracking-widest truncate">{displayCategory}</span>
+                                    <span className="text-neutral-400">•</span>
+                                    <span className="text-3xs text-neutral-400 uppercase tracking-widest truncate">{displayCategory}</span>
                                 </>
                             )}
                         </div>
@@ -214,10 +213,10 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
                             {isProfessionalProfile ? displayProfession : displayServiceTitle}
                         </h3>
 
-                        <div className="flex items-center gap-0.5 text-[9px] font-mono font-bold text-black border border-gray-200 px-1 py-0.5 bg-gray-50 flex-shrink-0">
+                        <div className="flex items-center gap-0.5 text-3xs font-mono font-bold text-black border border-neutral-200 px-1 py-0.5 bg-neutral-50 flex-shrink-0">
                             {displayRating.show ? (
                                 <>
-                                    <StarIcon className="text-black" />
+                                    <StarIcon className="w-3 h-3 text-black" />
                                     <span>{displayRating.value.toFixed(1)}</span>
                                 </>
                             ) : (
@@ -227,13 +226,13 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
                     </div>
 
                     {/* QUALIFICATION / SUBTITLE / DESCRIPTION */}
-                    <p className="text-[10px] text-gray-500 font-normal line-clamp-2 break-words leading-tight mt-1">
+                    <p className="text-2xs text-neutral-500 font-normal line-clamp-2 break-words leading-tight mt-1">
                         {displayDesc}
                     </p>
                 </div>
 
                 {/* BOTTOM METRICS / QUALIFICATION / PRICING */}
-                <div className="pt-2 mt-auto flex flex-col gap-1 border-t border-dashed border-gray-200">
+                <div className="pt-2 mt-auto flex flex-col gap-1 border-t border-dashed border-neutral-200">
                     <div className="flex items-center justify-between min-w-0">
                         {/* Qualification badge / institution */}
                         <div className="flex items-center gap-1 min-w-0 flex-1 truncate">
@@ -246,13 +245,14 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
                                             onViewOrg(matchedSkill.issuingSchool || 'Accredited Institution', matchedSkill);
                                         }
                                     }}
-                                    className="text-[8px] font-black uppercase text-black bg-neutral-100 hover:bg-black hover:text-white px-1.5 py-0.2 rounded border border-neutral-300 transition-colors flex items-center gap-0.5 cursor-pointer truncate max-w-full"
+                                    className="text-3xs font-black uppercase text-black bg-neutral-100 hover:bg-black hover:text-white px-1.5 py-0.2 rounded border border-neutral-300 transition-colors flex items-center gap-0.5 cursor-pointer truncate max-w-full"
                                     title={`View ${matchedSkill.issuingSchool} profile`}
                                 >
-                                    <span>🏢 {matchedSkill.issuingSchool}</span>
+                                    <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
+                                    <span className="truncate">{matchedSkill.issuingSchool}</span>
                                 </button>
                             ) : (
-                                <span className="text-[8.5px] font-medium text-gray-600 truncate">
+                                <span className="text-3xs font-medium text-neutral-600 truncate">
                                     {provider?.location || 'Nairobi County'}
                                 </span>
                             )}
@@ -260,18 +260,18 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
 
                         {/* Price / Rate display */}
                         {servicePrice ? (
-                            <span className="text-[10px] font-bold text-black font-mono flex-shrink-0 ml-1">
+                            <span className="text-2xs font-bold text-black font-mono flex-shrink-0 ml-1">
                                 {servicePrice}
                             </span>
                         ) : displayRate > 0 ? (
-                            <p className="text-[10px] font-bold text-black font-mono flex-shrink-0 ml-1">
+                            <p className="text-2xs font-bold text-black font-mono flex-shrink-0 ml-1">
                                 {displayCurrency} {(displayRate || 0).toLocaleString()}
-                                <span className="text-[8px] text-gray-500 font-normal ml-0.5">
+                                <span className="text-3xs text-neutral-500 font-normal ml-0.5">
                                     /{rateSuffix[provider?.rateType || 'per day'] || 'day'}
                                 </span>
                             </p>
                         ) : (
-                            <p className="text-[8.5px] font-bold text-black uppercase tracking-wider flex-shrink-0 ml-1">
+                            <p className="text-3xs font-bold text-black uppercase tracking-wider flex-shrink-0 ml-1">
                                 On Request
                             </p>
                         )}
@@ -279,7 +279,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
 
                     {/* Sacco affiliation line */}
                     {isSaccoConfirmed && (
-                        <p className="text-[8.5px] text-gray-500 font-medium truncate">
+                        <p className="text-3xs text-neutral-500 font-medium truncate">
                             a member of{' '}
                             <button
                                 type="button"

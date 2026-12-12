@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import * as api from '../services/api';
+import { X } from 'lucide-react';
 import type { ServiceProvider } from '../types';
 import TermsAndConditionsModal from './TermsAndConditionsModal';
 
@@ -152,7 +153,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onLogin }) => {
 
   return (
     <div className="fixed inset-0 bg-black/70 flex justify-center items-center z-[150] p-3 backdrop-blur-xs animate-fade-in font-sans">
-      <div className={`bg-white rounded-xl border border-black shadow-xl w-full max-w-xs overflow-hidden relative my-auto max-h-[90vh] flex flex-col transition-all duration-150`}>
+      <div className={`bg-white rounded-2xl border border-black shadow-raised w-full max-w-xs overflow-hidden relative my-auto max-h-[90vh] flex flex-col transition-all duration-150`}>
         
         {/* Minimal Black Header */}
         <div className="bg-black text-white px-4 py-3 flex justify-between items-center shrink-0 border-b border-neutral-800">
@@ -160,7 +161,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onLogin }) => {
             <h2 className="text-sm font-black uppercase tracking-wider text-amber-400 leading-none">
               Karibu Soko
             </h2>
-            <p className="text-[10px] text-neutral-300 font-medium mt-1">
+            <p className="text-2xs text-neutral-300 font-medium mt-1">
               {step === 1 && 'Enter phone number to continue'}
               {step === 2 && 'Demand OTP verification code'}
               {step === 3 && 'Continue with Nickname'}
@@ -170,13 +171,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onLogin }) => {
             onClick={onClose} 
             className="text-neutral-400 hover:text-white transition-colors text-sm font-bold font-mono p-1 cursor-pointer"
             title="Close"
+            aria-label="Close"
           >
-            ✕
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
         {error && (
-          <div className="bg-red-50 text-red-600 text-[11px] p-2.5 mx-3.5 mt-2.5 rounded text-center font-bold border border-red-200 shrink-0">
+          <div className="bg-red-50 text-red-600 text-2xs p-2.5 mx-3.5 mt-2.5 rounded text-center font-bold border border-red-200 shrink-0">
             {error}
           </div>
         )}
@@ -188,7 +190,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onLogin }) => {
             <div className="space-y-3.5">
               <form onSubmit={handleSendOtp} className="space-y-3">
                 <div className="space-y-1.5">
-                  <label className="block text-[10px] font-extrabold text-black uppercase tracking-wider">
+                  <label className="block text-2xs font-extrabold text-black uppercase tracking-wider">
                     Mobile Phone Number *
                   </label>
                   <div className="flex items-center border border-black rounded bg-white overflow-hidden focus-within:ring-2 focus-within:ring-black">
@@ -210,14 +212,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onLogin }) => {
                 <button 
                   type="submit" 
                   disabled={isLoading} 
-                  className="w-full bg-black text-white hover:bg-neutral-800 font-extrabold py-3 rounded transition-all uppercase text-[11px] tracking-wider cursor-pointer disabled:bg-neutral-300 flex items-center justify-center gap-1 shadow-xs active:scale-[0.99]"
+                  className="w-full bg-black text-white hover:bg-neutral-800 font-extrabold py-3 rounded transition-all uppercase text-2xs tracking-wider cursor-pointer disabled:bg-neutral-300 flex items-center justify-center gap-1 shadow-xs active:scale-[0.99]"
                 >
                   {isLoading ? 'Sending OTP Code...' : 'Continue & Send OTP \u2192'}
                 </button>
                 <button
                   type="button"
                   onClick={handleUseAuthenticator}
-                  className="w-full text-[11px] font-bold text-black underline hover:text-neutral-700 cursor-pointer py-1"
+                  className="w-full text-2xs font-bold text-black underline hover:text-neutral-700 cursor-pointer py-1"
                 >
                   Use authenticator app instead
                 </button>
@@ -232,7 +234,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onLogin }) => {
                     onChange={e => setTermsAccepted(e.target.checked)}
                     className="mt-0.5 rounded border-neutral-400 text-black focus:ring-black cursor-pointer"
                   />
-                  <span className="text-[9.5px] text-neutral-600 leading-tight">
+                  <span className="text-3xs text-neutral-600 leading-tight">
                     I accept the{' '}
                     <button
                       type="button"
@@ -252,23 +254,23 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onLogin }) => {
           {step === 2 && (
             <form onSubmit={handleVerifyOtp} className="space-y-3.5">
               <div className="text-center bg-neutral-50 p-2.5 rounded border border-neutral-300">
-                <span className="text-[10px] text-neutral-600 font-bold uppercase block">
+                <span className="text-2xs text-neutral-600 font-bold uppercase block">
                   {useApp ? 'Signing in as' : 'OTP Sent To'}: <strong className="text-black font-mono">{otpSentTarget || (phone ? `+254 ${phone}` : '')}</strong>
                 </span>
                 <button 
                   type="button" 
                   onClick={() => { setStep(1); setError(''); }} 
-                  className="text-[10px] text-black font-bold underline mt-1 cursor-pointer hover:text-neutral-700"
+                  className="text-2xs text-black font-bold underline mt-1 cursor-pointer hover:text-neutral-700"
                 >
                   Change Phone Number
                 </button>
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-[10px] font-extrabold text-black uppercase tracking-wider text-center">
+                <label className="block text-2xs font-extrabold text-black uppercase tracking-wider text-center">
                   {useApp ? 'Code from your authenticator app *' : 'Enter OTP Verification Code *'}
                 </label>
-                {useApp && <p className="text-[10px] text-neutral-500 text-center">Open Authenticator and type the 6 digits shown for NikoSoko. Lost your phone? Use one of your backup codes.</p>}
+                {useApp && <p className="text-2xs text-neutral-500 text-center">Open Authenticator and type the 6 digits shown for NikoSoko. Lost your phone? Use one of your backup codes.</p>}
                 <input 
                   type={useApp ? 'text' : 'tel'} 
                   autoComplete="one-time-code"
@@ -283,11 +285,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onLogin }) => {
               </div>
 
               {useApp ? (
-                <p className="text-center text-[10px] text-neutral-500 pt-0.5">
+                <p className="text-center text-2xs text-neutral-500 pt-0.5">
                   No SMS is sent for this number because it is protected by an authenticator app. Lost it? Type one of your backup codes above, or ask the admin to reset it.
                 </p>
               ) : (
-              <div className="flex items-center justify-between text-[9.5px] pt-0.5">
+              <div className="flex items-center justify-between text-3xs pt-0.5">
                 <span className="text-neutral-500 font-medium">
                   {resendTimer > 0 ? `Resend in ${resendTimer}s` : 'Did not receive SMS?'}
                 </span>
@@ -305,7 +307,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onLogin }) => {
               <button 
                 type="submit" 
                 disabled={isLoading} 
-                className="w-full bg-black text-white hover:bg-neutral-800 font-extrabold py-3 rounded transition-all uppercase text-[11px] tracking-wider cursor-pointer disabled:bg-neutral-300 flex items-center justify-center gap-1 shadow-xs active:scale-[0.99]"
+                className="w-full bg-black text-white hover:bg-neutral-800 font-extrabold py-3 rounded transition-all uppercase text-2xs tracking-wider cursor-pointer disabled:bg-neutral-300 flex items-center justify-center gap-1 shadow-xs active:scale-[0.99]"
               >
                 {isLoading ? 'Verifying OTP...' : 'Verify OTP Code \u2192'}
               </button>
@@ -317,13 +319,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onLogin }) => {
             <form onSubmit={handleNicknameSubmit} className="space-y-3 animate-fade-in">
               <div className="text-center">
                 <h3 className="text-xs font-black text-black uppercase tracking-wider">Enter Nickname</h3>
-                <p className="text-[10px] text-neutral-500 font-medium">
+                <p className="text-2xs text-neutral-500 font-medium">
                   Enter an alias to start immediately.
                 </p>
               </div>
 
               <div className="space-y-1">
-                <label className="block text-[9px] font-extrabold text-black uppercase tracking-wider">
+                <label className="block text-3xs font-extrabold text-black uppercase tracking-wider">
                   Nickname / Alias *
                 </label>
                 <input 
@@ -339,7 +341,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onLogin }) => {
 
               <button 
                 type="submit" 
-                className="w-full bg-black text-white hover:bg-neutral-800 font-bold py-2.5 rounded transition-all uppercase text-[10px] tracking-wider cursor-pointer"
+                className="w-full bg-black text-white hover:bg-neutral-800 font-bold py-2.5 rounded transition-all uppercase text-2xs tracking-wider cursor-pointer"
               >
                 Continue &rarr;
               </button>

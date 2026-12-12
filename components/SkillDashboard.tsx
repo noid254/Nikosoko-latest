@@ -9,7 +9,9 @@ import {
   Star,
   MapPin,
   ArrowLeft,
-  X
+  X,
+  Check,
+  BadgeCheck
 } from 'lucide-react';
 
 export interface SkillItem {
@@ -29,7 +31,7 @@ export interface SkillItem {
 
 // Everything built from this list is sample content, shown so people can see how the hub will look.
 const SampleTag: React.FC = () => (
-  <span className="inline-flex items-center text-[9px] font-black uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-300 px-1.5 py-0.5 rounded">Sample</span>
+  <span className="inline-flex items-center text-3xs font-black uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-300 px-1.5 py-0.5 rounded">Sample</span>
 );
 
 
@@ -228,7 +230,7 @@ export const SkillDashboard: React.FC<SkillDashboardProps> = ({
     setFormSchool('');
     setFormLicenseNo('');
     setFormDesc('');
-    showToast('✓ Skill added');
+    showToast('Skill added');
   };
 
   // Compute 5-Pillar Trust and Ranking Breakdown
@@ -258,11 +260,11 @@ export const SkillDashboard: React.FC<SkillDashboardProps> = ({
   }, [primaryCategory]);
 
   return (
-    <div className="bg-gray-50 min-h-screen font-sans text-black w-full max-w-5xl mx-auto border-x border-gray-200 pb-20">
+    <div className="bg-neutral-50 min-h-screen font-sans text-black w-full max-w-5xl mx-auto border-x border-neutral-200 pb-20">
       {/* Toast */}
       {toastMessage && (
-        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-[220] bg-black text-white text-xs font-bold px-4 py-2 rounded-xl shadow-2xl flex items-center gap-2">
-          <span className="text-emerald-400 font-black">✓</span>
+        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-[220] bg-black text-white text-xs font-bold px-4 py-2 rounded-xl shadow-raised flex items-center gap-2">
+          <Check className="w-4 h-4 text-brand-400" strokeWidth={2.5} aria-hidden="true" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -273,21 +275,21 @@ export const SkillDashboard: React.FC<SkillDashboardProps> = ({
           <button
             onClick={onBack}
             aria-label="Back"
-            className="p-1.5 text-white hover:text-gray-300 transition-colors flex items-center justify-center rounded-lg hover:bg-white/10 cursor-pointer"
+            className="p-1.5 text-white hover:text-neutral-300 transition-colors flex items-center justify-center rounded-lg hover:bg-white/10 cursor-pointer"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           </button>
           <div>
             <h1 className="text-sm font-black uppercase tracking-wider text-white">Skill Hub</h1>
-            <p className="text-[11px] text-gray-400">Your trust score and skills</p>
+            <p className="text-2xs text-neutral-400">Your trust score and skills</p>
           </div>
         </div>
 
         <button
           onClick={() => setShowAddModal(true)}
-          className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition-all cursor-pointer flex items-center gap-1.5 active:scale-95"
+          className="bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition-all cursor-pointer flex items-center gap-1.5 active:scale-95"
         >
-          <Plus className="w-3.5 h-3.5" />
+          <Plus className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Add Skill</span>
         </button>
       </header>
@@ -295,18 +297,18 @@ export const SkillDashboard: React.FC<SkillDashboardProps> = ({
       <main className="p-4 sm:p-6 space-y-5">
 
         {/* RATING GAUGE HERO */}
-        <section className="bg-white border border-gray-200 rounded-2xl p-5 shadow-2xs">
+        <section className="bg-white border border-neutral-200 rounded-2xl p-5 shadow-2xs">
           <div className="flex flex-col md:flex-row items-center gap-6">
             <div className="shrink-0 text-center">
               <RatingGauge score={trustBreakdown.totalScore} />
               <div className="-mt-2">
                 <span className="text-3xl font-black text-black">{trustBreakdown.totalScore.toFixed(1)}</span>
-                <span className="text-sm text-gray-400 font-bold"> / 5.0</span>
+                <span className="text-sm text-neutral-400 font-bold"> / 5.0</span>
               </div>
-              <span className="inline-block mt-1.5 text-[10px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full">
+              <span className="inline-block mt-1.5 text-2xs font-black uppercase tracking-wider bg-brand-50 text-brand-700 border border-brand-200 px-2.5 py-1 rounded-full">
                 {level.label}
               </span>
-              <p className="text-[11px] text-gray-500 mt-1 max-w-[220px] mx-auto">{level.detail}</p>
+              <p className="text-2xs text-neutral-500 mt-1 max-w-[220px] mx-auto">{level.detail}</p>
             </div>
 
             <div className="flex-1 w-full space-y-4">
@@ -316,7 +318,7 @@ export const SkillDashboard: React.FC<SkillDashboardProps> = ({
                 </div>
                 <div className="min-w-0">
                   <h2 className="text-base font-black text-black truncate">{currentUser?.name || 'Artisan Member'}</h2>
-                  <p className="text-xs text-gray-500 font-medium truncate">
+                  <p className="text-xs text-neutral-500 font-medium truncate">
                     {currentUser?.service || 'Skilled Trades Contractor'} • {currentUser?.location || 'Nairobi County'}
                   </p>
                 </div>
@@ -326,32 +328,32 @@ export const SkillDashboard: React.FC<SkillDashboardProps> = ({
                 {[1, 2, 3, 4, 5].map(i => (
                   <Star
                     key={i}
-                    className={`w-4 h-4 ${i <= Math.round(clientRating) ? 'fill-emerald-500 text-emerald-500' : 'fill-gray-200 text-gray-200'}`}
+                    className={`w-4 h-4 ${i <= Math.round(clientRating) ? 'fill-brand-500 text-brand-500' : 'fill-neutral-200 text-neutral-200'}`}
                   />
                 ))}
                 <span className="text-sm font-black text-black ml-1">{reviewsCount > 0 ? clientRating.toFixed(1) : 'New'}</span>
-                <span className="text-xs text-gray-400 font-medium">{reviewsCount > 0 ? `(${reviewsCount} reviews)` : '(no reviews yet)'}</span>
+                <span className="text-xs text-neutral-400 font-medium">{reviewsCount > 0 ? `(${reviewsCount} reviews)` : '(no reviews yet)'}</span>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                <div className="bg-gray-50 p-2.5 border border-gray-200 rounded-xl">
-                  <span className="text-[9px] text-gray-400 uppercase font-bold block">Active Skills</span>
+                <div className="bg-neutral-50 p-2.5 border border-neutral-200 rounded-xl">
+                  <span className="text-3xs text-neutral-400 uppercase font-bold block">Active Skills</span>
                   <span className="text-sm font-black text-black block">{skillsList.length} listed</span>
                 </div>
-                <div className="bg-gray-50 p-2.5 border border-gray-200 rounded-xl">
-                  <span className="text-[9px] text-gray-400 uppercase font-bold block">Daily Rate</span>
+                <div className="bg-neutral-50 p-2.5 border border-neutral-200 rounded-xl">
+                  <span className="text-3xs text-neutral-400 uppercase font-bold block">Daily Rate</span>
                   <span className="text-sm font-black text-black block">{currentUser?.hourlyRate ? `KES ${currentUser.hourlyRate}` : 'Not set yet'}</span>
                 </div>
                 <button
                   type="button"
                   data-testid="sacco-tile"
                   onClick={() => { setSaccoError(''); setShowSacco(true); void refreshSacco(); }}
-                  className="text-left bg-gray-50 p-2.5 border border-gray-200 rounded-xl col-span-2 sm:col-span-1 cursor-pointer hover:border-emerald-400 active:scale-[0.99] transition"
+                  className="text-left bg-neutral-50 p-2.5 border border-neutral-200 rounded-xl col-span-2 sm:col-span-1 cursor-pointer hover:border-brand-400 active:scale-[0.99] transition"
                 >
-                  <span className="text-[9px] text-gray-400 uppercase font-bold block">Sacco</span>
-                  {saccoStatus === 'approved' && <span className="text-sm font-black text-emerald-700 block truncate">{saccoOrgName} ✓</span>}
+                  <span className="text-3xs text-neutral-400 uppercase font-bold block">Sacco</span>
+                  {saccoStatus === 'approved' && <span className="text-sm font-black text-brand-700 flex items-center gap-1 min-w-0"><span className="truncate">{saccoOrgName}</span><BadgeCheck className="w-4 h-4 shrink-0" aria-hidden="true" /></span>}
                   {saccoStatus === 'pending' && <span className="text-sm font-black text-amber-700 block truncate">Waiting for {saccoOrgName || 'verification'}</span>}
-                  {(saccoStatus === 'none' || saccoStatus === 'rejected') && <span className="text-sm font-black text-emerald-700 block truncate underline">{saccoStatus === 'rejected' ? 'Not accepted · try again' : 'Not linked · tap to join'}</span>}
+                  {(saccoStatus === 'none' || saccoStatus === 'rejected') && <span className="text-sm font-black text-brand-700 block truncate underline">{saccoStatus === 'rejected' ? 'Not accepted · try again' : 'Not linked · tap to join'}</span>}
                 </button>
               </div>
             </div>
@@ -359,23 +361,23 @@ export const SkillDashboard: React.FC<SkillDashboardProps> = ({
         </section>
 
         {/* DEMAND HEATMAP */}
-        <section className="bg-white border border-gray-200 rounded-2xl p-5 space-y-3">
+        <section className="bg-white border border-neutral-200 rounded-2xl p-5 space-y-3">
           <div className="flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-emerald-600" />
+            <MapPin className="w-4 h-4 text-brand-600" aria-hidden="true" />
             <h3 className="text-xs font-black uppercase tracking-wider text-black">Where You're Needed Most</h3>
             <SampleTag />
           </div>
-          <p className="text-[11px] text-gray-500 -mt-1.5">
+          <p className="text-2xs text-neutral-500 -mt-1.5">
             Sample demand figures for <span className="font-bold text-black">{primaryCategory}</span> by area.
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
             {heatmapData.map(({ area, intensity }) => {
               const pct = Math.round(intensity * 100);
-              const bg = intensity > 0.66 ? 'bg-emerald-600 text-white' : intensity > 0.33 ? 'bg-emerald-100 text-emerald-900' : 'bg-gray-100 text-gray-600';
+              const bg = intensity > 0.66 ? 'bg-brand-600 text-white' : intensity > 0.33 ? 'bg-brand-100 text-brand-900' : 'bg-neutral-100 text-neutral-600';
               return (
                 <div key={area} className={`rounded-xl p-2.5 text-center ${bg}`}>
-                  <span className="text-[11px] font-bold block truncate">{area}</span>
-                  <span className="text-[10px] font-black opacity-80">{pct}%</span>
+                  <span className="text-2xs font-bold block truncate">{area}</span>
+                  <span className="text-2xs font-black opacity-80">{pct}%</span>
                 </div>
               );
             })}
@@ -383,13 +385,13 @@ export const SkillDashboard: React.FC<SkillDashboardProps> = ({
         </section>
 
         {/* 5-PILLAR TRUST AND RANKING BREAKDOWN */}
-        <section className="bg-white border border-gray-200 rounded-2xl p-5 space-y-3">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-200 pb-3">
+        <section className="bg-white border border-neutral-200 rounded-2xl p-5 space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-neutral-200 pb-3">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
+              <ShieldCheck className="w-4 h-4 text-brand-600" aria-hidden="true" />
               <h3 className="text-xs font-black uppercase tracking-wider text-black">Trust & Ranking Breakdown</h3>
             </div>
-            <span className="bg-black text-white px-3 py-1 rounded-full text-[11px] font-black">
+            <span className="bg-black text-white px-3 py-1 rounded-full text-2xs font-black">
               {trustBreakdown.totalScore.toFixed(2)} / 5.0
             </span>
           </div>
@@ -402,21 +404,21 @@ export const SkillDashboard: React.FC<SkillDashboardProps> = ({
               { label: '4. Referral Network', max: '0.5', score: trustBreakdown.referralScore.toFixed(2), explain: trustBreakdown.referralExplanation },
               { label: '5. Client Ratings & Performance', max: '2.0', score: trustBreakdown.performanceScore.toFixed(2), explain: trustBreakdown.performanceExplanation },
             ].map(pillar => (
-              <div key={pillar.label} className="p-3 bg-gray-50 border border-gray-200 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+              <div key={pillar.label} className="p-3 bg-neutral-50 border border-neutral-200 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-bold text-black">{pillar.label}</span>
-                    <span className="text-[9px] bg-gray-200 text-gray-700 px-1.5 py-0.2 rounded-full font-bold">Max {pillar.max}</span>
+                    <span className="text-2xs font-bold text-black">{pillar.label}</span>
+                    <span className="text-3xs bg-neutral-200 text-neutral-700 px-1.5 py-0.2 rounded-full font-bold">Max {pillar.max}</span>
                   </div>
-                  <p className="text-[11px] text-gray-500">{pillar.explain}</p>
+                  <p className="text-2xs text-neutral-500">{pillar.explain}</p>
                 </div>
-                <span className="text-sm font-black text-emerald-700 shrink-0">+{pillar.score}</span>
+                <span className="text-sm font-black text-brand-700 shrink-0">+{pillar.score}</span>
               </div>
             ))}
           </div>
 
-          <div className="pt-2 border-t border-gray-200">
-            <span className="text-[10px] text-gray-400 uppercase font-bold block mb-2">Badges Earned</span>
+          <div className="pt-2 border-t border-neutral-200">
+            <span className="text-2xs text-neutral-400 uppercase font-bold block mb-2">Badges Earned</span>
             <div className="flex flex-wrap items-center gap-2">
               {trustBreakdown.badges.map(b => (
                 <span
@@ -428,7 +430,7 @@ export const SkillDashboard: React.FC<SkillDashboardProps> = ({
                 </span>
               ))}
               {trustBreakdown.badges.length === 0 && (
-                <span className="text-xs text-gray-400">No badges earned yet. Complete verifications above.</span>
+                <span className="text-xs text-neutral-400">No badges earned yet. Complete verifications above.</span>
               )}
             </div>
           </div>
@@ -438,45 +440,45 @@ export const SkillDashboard: React.FC<SkillDashboardProps> = ({
         <section className="space-y-2.5">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-black uppercase tracking-wider text-black flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
+              <ShieldCheck className="w-4 h-4 text-brand-600" aria-hidden="true" />
               <span>Your Skills ({skillsList.length})</span>
             </h3>
           </div>
 
           <div className="space-y-2.5">
             {skillsList.length === 0 && (
-              <div className="bg-white border border-dashed border-gray-300 rounded-xl p-6 text-center space-y-2" data-testid="no-skills">
+              <div className="bg-white border border-dashed border-neutral-300 rounded-xl p-6 text-center space-y-2" data-testid="no-skills">
                 <p className="text-sm font-bold text-black">No skills listed yet</p>
-                <p className="text-xs text-gray-500">Add the skills you work in. Adding a certificate name and the school that issued it counts toward your trust score.</p>
+                <p className="text-xs text-neutral-500">Add the skills you work in. Adding a certificate name and the school that issued it counts toward your trust score.</p>
               </div>
             )}
             {skillsList.map((skill) => (
-              <div key={skill.id} className="bg-white border border-gray-200 rounded-xl p-4 space-y-2 hover:border-emerald-300 transition-colors">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-100 pb-2.5">
+              <div key={skill.id} className="bg-white border border-neutral-200 rounded-xl p-4 space-y-2 hover:border-brand-300 transition-colors">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-neutral-100 pb-2.5">
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
                       <h4 className="font-bold text-sm text-black">{skill.skillTitle}</h4>
                       {skill.verificationStatus === 'verified'
-                        ? <span className="text-[9px] uppercase bg-emerald-600 text-white px-2 py-0.5 rounded-full font-black">Verified</span>
-                        : <span className="text-[9px] uppercase bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full font-black">Not verified yet</span>}
+                        ? <span className="text-3xs uppercase bg-brand-600 text-white px-2 py-0.5 rounded-full font-black">Verified</span>
+                        : <span className="text-3xs uppercase bg-neutral-100 text-neutral-600 px-2 py-0.5 rounded-full font-black">Not verified yet</span>}
                     </div>
-                    <p className="text-xs text-gray-500 mt-0.5">
+                    <p className="text-xs text-neutral-500 mt-0.5">
                       <span className="font-bold text-black">{skill.category}</span>{skill.issuingSchool ? <> • {skill.issuingSchool}</> : null}
                     </p>
                   </div>
                   {(skill.certificationName || skill.licenseNumber) && (
                     <div className="text-left sm:text-right text-xs">
-                      {skill.certificationName && <span className="text-emerald-800 font-bold">{skill.certificationName}</span>}
-                      {skill.licenseNumber && <p className="text-[11px] text-gray-400">License #: {skill.licenseNumber}{skill.yearObtained ? ` (${skill.yearObtained})` : ''}</p>}
+                      {skill.certificationName && <span className="text-brand-800 font-bold">{skill.certificationName}</span>}
+                      {skill.licenseNumber && <p className="text-2xs text-neutral-400">License #: {skill.licenseNumber}{skill.yearObtained ? ` (${skill.yearObtained})` : ''}</p>}
                     </div>
                   )}
                 </div>
-                {skill.description && <p className="text-xs text-gray-600 leading-relaxed">{skill.description}</p>}
+                {skill.description && <p className="text-xs text-neutral-600 leading-relaxed">{skill.description}</p>}
                 {(skill.hourlyRate > 0 || (skill.endorsementsCount ?? 0) > 0) && (
-                  <div className="flex items-center justify-between text-[11px] text-gray-500 pt-2 border-t border-gray-100">
+                  <div className="flex items-center justify-between text-2xs text-neutral-500 pt-2 border-t border-neutral-100">
                     {skill.hourlyRate > 0 ? <span>Standard Rate: <strong className="text-black">KES {skill.hourlyRate} / day</strong></span> : <span />}
                     {(skill.endorsementsCount ?? 0) > 0 && (
-                      <span className="bg-gray-100 px-2 py-0.5 rounded-full text-gray-700 font-bold">{skill.endorsementsCount} peer endorsements</span>
+                      <span className="bg-neutral-100 px-2 py-0.5 rounded-full text-neutral-700 font-bold">{skill.endorsementsCount} peer endorsements</span>
                     )}
                   </div>
                 )}
@@ -494,14 +496,14 @@ export const SkillDashboard: React.FC<SkillDashboardProps> = ({
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h3 className="text-sm font-black uppercase text-black">Your Sacco</h3>
-                <p className="text-xs text-gray-500 mt-0.5">Join with the referral code your sacco gave you.</p>
+                <p className="text-xs text-neutral-500 mt-0.5">Join with the referral code your sacco gave you.</p>
               </div>
-              <button type="button" aria-label="Close" onClick={() => setShowSacco(false)} className="text-gray-400 hover:text-black cursor-pointer"><X className="w-5 h-5" /></button>
+              <button type="button" aria-label="Close" onClick={() => setShowSacco(false)} className="text-neutral-400 hover:text-black cursor-pointer"><X className="w-5 h-5" aria-hidden="true" /></button>
             </div>
 
             {saccoStatus === 'approved' && (
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
-                <p className="font-black">You are a verified member of {saccoOrgName} ✓</p>
+              <div className="rounded-xl border border-brand-200 bg-brand-50 p-4 text-sm text-brand-900">
+                <p className="font-black flex items-center gap-1.5">You are a verified member of {saccoOrgName} <BadgeCheck className="w-4 h-4 shrink-0" aria-hidden="true" /></p>
                 <p className="mt-1 text-xs">Your profile shows this sacco and it counts toward your trust score.</p>
               </div>
             )}
@@ -523,7 +525,7 @@ export const SkillDashboard: React.FC<SkillDashboardProps> = ({
                     {saccoOrgName || 'The sacco'} did not confirm your last request. Check the code with them, or try another.
                   </p>
                 )}
-                <label htmlFor="saccoCode" className="block text-xs font-bold text-gray-700">Referral code</label>
+                <label htmlFor="saccoCode" className="block text-xs font-bold text-neutral-700">Referral code</label>
                 <input
                   id="saccoCode"
                   value={saccoCodeInput}
@@ -532,13 +534,13 @@ export const SkillDashboard: React.FC<SkillDashboardProps> = ({
                   autoCapitalize="characters"
                   autoComplete="off"
                   placeholder="Type the code"
-                  className="w-full border border-gray-300 rounded-xl px-3 py-3 text-base font-bold tracking-wider focus:outline-none focus:border-emerald-500"
+                  className="w-full border border-neutral-300 rounded-xl px-3 py-3 text-base font-bold tracking-wider focus:outline-none focus:border-brand-500"
                 />
                 {saccoError && <p className="text-xs font-semibold text-red-700" role="alert">{saccoError}</p>}
                 <button type="submit" disabled={saccoBusy || !saccoCodeInput.trim()} className="w-full bg-black text-white font-black text-sm py-3 rounded-xl disabled:opacity-40 cursor-pointer">
                   {saccoBusy ? 'Sending…' : 'Send for verification'}
                 </button>
-                <p className="text-[11px] text-gray-500">The sacco sees your name and phone number to check you. Nobody else does.</p>
+                <p className="text-2xs text-neutral-500">The sacco sees your name and phone number to check you. Nobody else does.</p>
               </form>
             )}
           </div>
@@ -548,37 +550,37 @@ export const SkillDashboard: React.FC<SkillDashboardProps> = ({
       {/* ADD SKILL MODAL */}
       {showAddModal && (
         <div className="fixed inset-0 z-[200] bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl p-5 w-full max-w-lg space-y-4 text-black shadow-2xl">
-            <div className="flex items-center justify-between border-b border-gray-200 pb-3">
+          <div className="bg-white rounded-2xl p-5 w-full max-w-lg space-y-4 text-black shadow-raised">
+            <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                <ShieldCheck className="w-4 h-4 text-brand-600" aria-hidden="true" />
                 <h3 className="text-sm font-black uppercase tracking-wider text-black">Add Trade Skill</h3>
               </div>
-              <button onClick={() => setShowAddModal(false)} className="text-gray-400 hover:text-black cursor-pointer">
-                <X className="w-4 h-4" />
+              <button onClick={() => setShowAddModal(false)} className="text-neutral-400 hover:text-black cursor-pointer">
+                <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
             <form onSubmit={handleAddSkillSubmit} className="space-y-3 text-xs">
               <div>
-                <label className="text-gray-600 uppercase text-[10px] font-bold block mb-1">Skill Title / Specialty</label>
+                <label className="text-neutral-600 uppercase text-2xs font-bold block mb-1">Skill Title / Specialty</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. EPRA Solar PV Inverter Wiring"
                   value={formTitle}
                   onChange={e => setFormTitle(e.target.value)}
-                  className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg text-black outline-none focus:border-emerald-500"
+                  className="w-full p-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-black outline-none focus:border-brand-500"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-gray-600 uppercase text-[10px] font-bold block mb-1">Trade Category</label>
+                  <label className="text-neutral-600 uppercase text-2xs font-bold block mb-1">Trade Category</label>
                   <select
                     value={formCategory}
                     onChange={e => setFormCategory(e.target.value)}
-                    className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg text-black outline-none"
+                    className="w-full p-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-black outline-none"
                   >
                     <option value="Woodwork & Joinery">Woodwork & Joinery</option>
                     <option value="Electrical & Solar">Electrical & Solar</option>
@@ -589,68 +591,68 @@ export const SkillDashboard: React.FC<SkillDashboardProps> = ({
                   </select>
                 </div>
                 <div>
-                  <label className="text-gray-600 uppercase text-[10px] font-bold block mb-1">Year Obtained</label>
+                  <label className="text-neutral-600 uppercase text-2xs font-bold block mb-1">Year Obtained</label>
                   <input
                     type="text"
                     value={formYear}
                     onChange={e => setFormYear(e.target.value)}
-                    className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg text-black outline-none"
+                    className="w-full p-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-black outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-gray-600 uppercase text-[10px] font-bold block mb-1">Certification Name</label>
+                <label className="text-neutral-600 uppercase text-2xs font-bold block mb-1">Certification Name</label>
                 <input
                   type="text"
                   placeholder="e.g. NITA Grade II Trade Test Certificate"
                   value={formCertName}
                   onChange={e => setFormCertName(e.target.value)}
-                  className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg text-black outline-none"
+                  className="w-full p-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-black outline-none"
                 />
               </div>
 
               <div>
-                <label className="text-gray-600 uppercase text-[10px] font-bold block mb-1">Issuing School / Institution</label>
+                <label className="text-neutral-600 uppercase text-2xs font-bold block mb-1">Issuing School / Institution</label>
                 <input
                   type="text"
                   placeholder="e.g. NITA Kenya / EPRA"
                   value={formSchool}
                   onChange={e => setFormSchool(e.target.value)}
-                  className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg text-black outline-none"
+                  className="w-full p-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-black outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-gray-600 uppercase text-[10px] font-bold block mb-1">License / Cert #</label>
+                  <label className="text-neutral-600 uppercase text-2xs font-bold block mb-1">License / Cert #</label>
                   <input
                     type="text"
                     placeholder="e.g. NITA-2023-994"
                     value={formLicenseNo}
                     onChange={e => setFormLicenseNo(e.target.value)}
-                    className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg text-black outline-none"
+                    className="w-full p-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-black outline-none"
                   />
                 </div>
                 <div>
-                  <label className="text-gray-600 uppercase text-[10px] font-bold block mb-1">Base Rate (KES/Day)</label>
+                  <label className="text-neutral-600 uppercase text-2xs font-bold block mb-1">Base Rate (KES/Day)</label>
                   <input
                     type="number"
                     value={formRate}
                     onChange={e => setFormRate(e.target.value)}
-                    className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg text-black outline-none"
+                    className="w-full p-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-black outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-gray-600 uppercase text-[10px] font-bold block mb-1">Scope & Key Details</label>
+                <label className="text-neutral-600 uppercase text-2xs font-bold block mb-1">Scope & Key Details</label>
                 <textarea
                   rows={2}
                   placeholder="Details of trade capabilities, machinery handled, or installation scope..."
                   value={formDesc}
                   onChange={e => setFormDesc(e.target.value)}
-                  className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg text-black outline-none"
+                  className="w-full p-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-black outline-none"
                 />
               </div>
 
@@ -658,13 +660,13 @@ export const SkillDashboard: React.FC<SkillDashboardProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="px-3.5 py-1.5 bg-gray-100 hover:bg-gray-200 text-black rounded-full font-bold cursor-pointer"
+                  className="px-3.5 py-1.5 bg-neutral-100 hover:bg-neutral-200 text-black rounded-full font-bold cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-full cursor-pointer"
+                  className="px-4 py-1.5 bg-brand-600 hover:bg-brand-500 text-white font-bold rounded-full cursor-pointer"
                 >
                   Save Skill
                 </button>

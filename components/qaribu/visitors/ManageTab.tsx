@@ -19,8 +19,8 @@ const Switch: React.FC<{ label: string; help: string; on: boolean; busy: boolean
 }) => (
   <div className="flex items-start justify-between gap-3">
     <div>
-      <p className="font-semibold text-gray-900">{label}</p>
-      <p className="text-xs text-gray-500">{help}</p>
+      <p className="font-semibold text-neutral-900">{label}</p>
+      <p className="text-xs text-neutral-500">{help}</p>
     </div>
     <button
       role="switch"
@@ -29,7 +29,7 @@ const Switch: React.FC<{ label: string; help: string; on: boolean; busy: boolean
       data-testid={testId}
       disabled={busy}
       onClick={onToggle}
-      className={`shrink-0 w-12 h-7 rounded-full p-1 transition-colors ${on ? 'bg-green-600' : 'bg-gray-300'} disabled:opacity-50`}
+      className={`shrink-0 w-12 h-7 rounded-full p-1 transition-colors ${on ? 'bg-brand-600' : 'bg-neutral-300'} disabled:opacity-50`}
     >
       <span className={`block w-5 h-5 bg-white rounded-full transition-transform ${on ? 'translate-x-5' : ''}`} />
     </button>
@@ -121,16 +121,16 @@ const ManageTab: React.FC<ManageTabProps> = ({ premise, onChanged }) => {
     }
   };
 
-  if (!data) return <p className="text-center text-gray-500">{error || 'Loading…'}</p>;
+  if (!data) return <p className="text-center text-neutral-500">{error || 'Loading…'}</p>;
   const { gate_pass: gate } = data;
 
   return (
     <div className="space-y-4">
       {error && <p data-testid="manage-error" className="bg-red-50 text-red-700 text-sm rounded-lg p-3 text-center">{error}</p>}
-      {notice && <p data-testid="manage-notice" className="bg-green-50 text-green-800 text-sm rounded-lg p-3 text-center">{notice}</p>}
+      {notice && <p data-testid="manage-notice" className="bg-brand-50 text-brand-800 text-sm rounded-lg p-3 text-center">{notice}</p>}
 
-      <section className="bg-white rounded-xl shadow p-5 space-y-4">
-        <h2 className="text-sm font-semibold text-gray-600 uppercase tracking-wide">Gate pass</h2>
+      <section className="bg-white rounded-2xl shadow-card p-5 space-y-4">
+        <h2 className="text-sm font-semibold text-neutral-600 uppercase tracking-wide">Gate pass</h2>
         <Switch
           testId="switch-gate-pass"
           label="Gate pass"
@@ -150,9 +150,9 @@ const ManageTab: React.FC<ManageTabProps> = ({ premise, onChanged }) => {
       </section>
 
       {gate.enabled && (
-        <section className="bg-white rounded-xl shadow p-5 space-y-3">
-          <h2 className="text-sm font-semibold text-gray-600 uppercase tracking-wide">Guard link</h2>
-          <p className="text-xs text-gray-500">
+        <section className="bg-white rounded-2xl shadow-card p-5 space-y-3">
+          <h2 className="text-sm font-semibold text-neutral-600 uppercase tracking-wide">Guard link</h2>
+          <p className="text-xs text-neutral-500">
             For a shared gate phone that is not signed in. Anyone with this link can check visitors in, so keep it private. Gatemen you add below sign in
             with their own number instead, and their name is recorded.
           </p>
@@ -160,7 +160,7 @@ const ManageTab: React.FC<ManageTabProps> = ({ premise, onChanged }) => {
             <>
               <input readOnly value={data.guard_link} aria-label="Guard link" data-testid="guard-link" className={`${fieldClass} text-xs`} onFocus={(e) => e.currentTarget.select()} />
               <div className="grid grid-cols-2 gap-2">
-                <button onClick={() => copy(data.guard_link!)} className="border border-gray-300 text-gray-700 font-semibold py-2 px-3 rounded-lg">
+                <button onClick={() => copy(data.guard_link!)} className="border border-neutral-300 text-neutral-700 font-semibold py-2 px-3 rounded-lg">
                   {copied ? 'Copied' : 'Copy link'}
                 </button>
                 {!confirmRotate ? (
@@ -184,13 +184,13 @@ const ManageTab: React.FC<ManageTabProps> = ({ premise, onChanged }) => {
         </section>
       )}
 
-      <section className="bg-white rounded-xl shadow p-5 space-y-3">
-        <h2 className="text-sm font-semibold text-gray-600 uppercase tracking-wide">Team ({data.team.length})</h2>
+      <section className="bg-white rounded-2xl shadow-card p-5 space-y-3">
+        <h2 className="text-sm font-semibold text-neutral-600 uppercase tracking-wide">Team ({data.team.length})</h2>
         {data.team.map((t) => (
-          <div key={t.id} data-testid="team-row" className="flex justify-between items-center gap-3 border-b border-gray-100 pb-2 last:border-0">
+          <div key={t.id} data-testid="team-row" className="flex justify-between items-center gap-3 border-b border-neutral-100 pb-2 last:border-0">
             <div>
-              <p className="font-semibold text-gray-900">{t.name || t.phone}</p>
-              <p className="text-xs text-gray-500">{t.phone} · {roleLabel(t.role)}</p>
+              <p className="font-semibold text-neutral-900">{t.name || t.phone}</p>
+              <p className="text-xs text-neutral-500">{t.phone} · {roleLabel(t.role)}</p>
             </div>
             {data.assignable_roles.includes(t.role) &&
               (confirmRemove === t.id ? (
@@ -198,7 +198,7 @@ const ManageTab: React.FC<ManageTabProps> = ({ premise, onChanged }) => {
                   Remove now
                 </button>
               ) : (
-                <button onClick={() => setConfirmRemove(t.id)} className="shrink-0 border border-gray-300 text-gray-700 text-sm font-semibold py-1 px-3 rounded-lg">
+                <button onClick={() => setConfirmRemove(t.id)} className="shrink-0 border border-neutral-300 text-neutral-700 text-sm font-semibold py-1 px-3 rounded-lg">
                   Remove
                 </button>
               ))}
@@ -206,20 +206,20 @@ const ManageTab: React.FC<ManageTabProps> = ({ premise, onChanged }) => {
         ))}
 
         <form onSubmit={addPerson} className="pt-2 space-y-3">
-          <h3 className="text-sm font-semibold text-gray-700">Add a person</h3>
+          <h3 className="text-sm font-semibold text-neutral-700">Add a person</h3>
           {canPickContacts() && (
-            <button type="button" onClick={pickContact} className="w-full border border-brand-gold text-brand-navy font-semibold py-2 px-4 rounded-lg">
+            <button type="button" onClick={pickContact} className="w-full border border-brand text-ink font-semibold py-2 px-4 rounded-lg">
               Choose from contacts
             </button>
           )}
           <div>
-            <label htmlFor="memberName" className="block text-sm font-medium text-gray-700">Name</label>
+            <label htmlFor="memberName" className="block text-sm font-medium text-neutral-700">Name</label>
             <input id="memberName" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} className={fieldClass} />
           </div>
           <div>
-            <label htmlFor="memberPhone" className="block text-sm font-medium text-gray-700">Phone</label>
-            <div className="flex items-center mt-1 bg-gray-100 rounded-lg shadow-inner focus-within:ring-2 focus-within:ring-brand-gold">
-              <span className="px-3 text-gray-500 border-r border-gray-300">+254</span>
+            <label htmlFor="memberPhone" className="block text-sm font-medium text-neutral-700">Phone</label>
+            <div className="flex items-center mt-1 bg-neutral-100 rounded-lg shadow-inner focus-within:ring-2 focus-within:ring-brand">
+              <span className="px-3 text-neutral-500 border-r border-neutral-300">+254</span>
               <input
                 id="memberPhone"
                 type="tel"
@@ -232,13 +232,13 @@ const ManageTab: React.FC<ManageTabProps> = ({ premise, onChanged }) => {
             </div>
           </div>
           <div>
-            <label htmlFor="memberRole" className="block text-sm font-medium text-gray-700">Role</label>
+            <label htmlFor="memberRole" className="block text-sm font-medium text-neutral-700">Role</label>
             <select id="memberRole" value={role} onChange={(e) => setRole(e.target.value)} className={fieldClass}>
               {data.assignable_roles.map((r) => (
                 <option key={r} value={r}>{roleLabel(r)}</option>
               ))}
             </select>
-            <p className="text-xs text-gray-500 mt-1">Tenants invite visitors. Gatemen run the gate. Managers help run the premise.</p>
+            <p className="text-xs text-neutral-500 mt-1">Tenants invite visitors. Gatemen run the gate. Managers help run the premise.</p>
           </div>
           <button type="submit" disabled={busy || !role} className={primaryButton}>Add to team</button>
         </form>

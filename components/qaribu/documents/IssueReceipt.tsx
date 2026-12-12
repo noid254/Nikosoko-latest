@@ -73,23 +73,23 @@ const IssueReceipt: React.FC<{ onIssued: () => void }> = ({ onIssued }) => {
 
   if (receipt) {
     return (
-      <div data-testid="receipt-issued" className="bg-white rounded-xl shadow p-5 space-y-4">
-        <p className="bg-green-50 text-green-800 text-sm rounded-lg p-3 text-center">
+      <div data-testid="receipt-issued" className="bg-white rounded-2xl shadow-card p-5 space-y-4">
+        <p className="bg-brand-50 text-brand-800 text-sm rounded-lg p-3 text-center">
           Receipt {receipt.number} for {formatKsh(receipt.amount)} is ready for {receipt.customer_phone}.
-          <span className="block text-xs text-green-700 mt-1">ID {receipt.uid}. It cannot be edited or deleted.</span>
+          <span className="block text-xs text-brand-700 mt-1">ID {receipt.uid}. It cannot be edited or deleted.</span>
         </p>
         <button onClick={() => setShowPreview(true)} data-testid="view-issued" className={primaryButton}>View the receipt</button>
-        <p className="bg-gray-100 rounded-lg p-3 text-sm text-gray-700 break-words">{receipt.message}</p>
+        <p className="bg-neutral-100 rounded-lg p-3 text-sm text-neutral-700 break-words">{receipt.message}</p>
         {error && <p className="text-red-500 text-sm text-center">{error}</p>}
-        <p className="text-xs text-gray-500 text-center">SMS is not sent by Qaribu yet. Send it from your phone:</p>
+        <p className="text-xs text-neutral-500 text-center">SMS is not sent by Qaribu yet. Send it from your phone:</p>
         <div className="grid grid-cols-2 gap-2">
-          <a href={receipt.sms_link} className="block text-center bg-brand-gold text-brand-navy font-bold py-3 px-2 rounded-lg active-scale">My SMS</a>
-          <a href={receipt.whatsapp_link} target="_blank" rel="noopener noreferrer" className="block text-center bg-green-600 text-white font-bold py-3 px-2 rounded-lg active-scale">WhatsApp</a>
+          <a href={receipt.sms_link} className="block text-center bg-brand text-ink font-bold py-3 px-2 rounded-lg active-scale">My SMS</a>
+          <a href={receipt.whatsapp_link} target="_blank" rel="noopener noreferrer" className="block text-center bg-brand-600 text-white font-bold py-3 px-2 rounded-lg active-scale">WhatsApp</a>
         </div>
-        <button onClick={() => copy(receipt.message)} className="block w-full text-center border border-gray-300 text-gray-700 font-semibold py-2 px-4 rounded-lg">
+        <button onClick={() => copy(receipt.message)} className="block w-full text-center border border-neutral-300 text-neutral-700 font-semibold py-2 px-4 rounded-lg">
           {copied ? 'Copied' : 'Copy message'}
         </button>
-        <p className="text-xs text-gray-500 text-center">The link opens once for your customer, then asks for a code. Look at it here, not through the link.</p>
+        <p className="text-xs text-neutral-500 text-center">The link opens once for your customer, then asks for a code. Look at it here, not through the link.</p>
         <button onClick={reset} className="block w-full text-center text-sm text-blue-600 hover:underline">Issue another receipt</button>
         {showPreview && (
           <ReceiptPreview id={receipt.id} number={receipt.number} smsLink={receipt.sms_link} whatsappLink={receipt.whatsapp_link} onClose={() => setShowPreview(false)} />
@@ -100,29 +100,29 @@ const IssueReceipt: React.FC<{ onIssued: () => void }> = ({ onIssued }) => {
 
   return (
     <form onSubmit={submit} className="space-y-4">
-      {error && <p data-testid="receipt-error" className="text-red-500 text-sm text-center bg-white rounded-xl shadow p-3">{error}</p>}
+      {error && <p data-testid="receipt-error" className="text-red-500 text-sm text-center bg-white rounded-2xl shadow-card p-3">{error}</p>}
 
       <LineEditor lines={lines} setLines={setLines} />
 
-      <div className="bg-white rounded-xl shadow p-4 flex justify-between items-baseline">
-        <span className="text-sm font-semibold uppercase tracking-wide text-gray-600">Total</span>
-        <span data-testid="grand-total" className="text-2xl font-bold text-brand-navy">{formatKsh(total)}</span>
+      <div className="bg-white rounded-2xl shadow-card p-4 flex justify-between items-baseline">
+        <span className="text-sm font-semibold uppercase tracking-wide text-neutral-600">Total</span>
+        <span data-testid="grand-total" className="text-2xl font-bold text-ink">{formatKsh(total)}</span>
       </div>
 
-      <div className="bg-white rounded-xl shadow p-4 space-y-3">
+      <div className="bg-white rounded-2xl shadow-card p-4 space-y-3">
         <div>
-          <label htmlFor="rcName" className="block text-sm font-medium text-gray-700">Customer’s name <span className="text-gray-400">(optional)</span></label>
+          <label htmlFor="rcName" className="block text-sm font-medium text-neutral-700">Customer’s name <span className="text-neutral-400">(optional)</span></label>
           <input id="rcName" value={customerName} onChange={(e) => setCustomerName(e.target.value)} maxLength={80} placeholder="Printed as ‘Received from’" className={fieldClass} />
         </div>
         {canPickContacts() && (
-          <button type="button" onClick={pickContact} className="w-full border border-brand-gold text-brand-navy font-semibold py-2 px-4 rounded-lg">
+          <button type="button" onClick={pickContact} className="w-full border border-brand text-ink font-semibold py-2 px-4 rounded-lg">
             Choose customer from contacts
           </button>
         )}
         <div>
-          <label htmlFor="rcPhone" className="block text-sm font-medium text-gray-700">Customer’s phone</label>
-          <div className="flex items-center mt-1 bg-gray-100 rounded-lg shadow-inner focus-within:ring-2 focus-within:ring-brand-gold">
-            <span className="px-3 text-gray-500 border-r border-gray-300">+254</span>
+          <label htmlFor="rcPhone" className="block text-sm font-medium text-neutral-700">Customer’s phone</label>
+          <div className="flex items-center mt-1 bg-neutral-100 rounded-lg shadow-inner focus-within:ring-2 focus-within:ring-brand">
+            <span className="px-3 text-neutral-500 border-r border-neutral-300">+254</span>
             <input
               id="rcPhone"
               type="tel"

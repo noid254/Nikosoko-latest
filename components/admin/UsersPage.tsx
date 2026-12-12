@@ -158,11 +158,11 @@ const UsersPage: React.FC<UsersPageProps> = ({
       {suspendingUser && (
         <div className="fixed inset-0 z-[200] bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl border-2 border-rose-300 shadow-2xl p-6 w-full max-w-lg space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
               <div className="flex items-center gap-2 text-rose-600 font-black text-base">
                 <span>🛑 Suspend & Flag Account</span>
               </div>
-              <button onClick={() => setSuspendingUser(null)} className="text-slate-400 hover:text-slate-600 font-bold">✕</button>
+              <button onClick={() => setSuspendingUser(null)} className="text-neutral-400 hover:text-neutral-600 font-bold">✕</button>
             </div>
 
             <div className="bg-rose-50 border border-rose-200 rounded-xl p-3 text-xs text-rose-950 font-medium space-y-1">
@@ -172,7 +172,7 @@ const UsersPage: React.FC<UsersPageProps> = ({
 
             <form onSubmit={handleConfirmSuspension} className="space-y-3">
               <div>
-                <label className="block text-xs font-black uppercase text-slate-700 mb-1">
+                <label className="block text-xs font-black uppercase text-neutral-700 mb-1">
                   Reason / Note for Suspension <span className="text-rose-600">*</span>
                 </label>
                 <textarea
@@ -184,16 +184,16 @@ const UsersPage: React.FC<UsersPageProps> = ({
                     setSuspensionReason(e.target.value);
                     setSuspensionError('');
                   }}
-                  className="w-full p-3 bg-slate-50 border-2 border-slate-200 focus:border-rose-600 rounded-xl text-xs font-semibold text-slate-900 outline-none"
+                  className="w-full p-3 bg-neutral-50 border-2 border-neutral-200 focus:border-rose-600 rounded-xl text-xs font-semibold text-neutral-900 outline-none"
                 />
-                {suspensionError && <p className="text-rose-600 text-[11px] font-bold mt-1">{suspensionError}</p>}
+                {suspensionError && <p className="text-rose-600 text-2xs font-bold mt-1">{suspensionError}</p>}
               </div>
 
               <div className="flex items-center justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setSuspendingUser(null)}
-                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl"
+                  className="px-4 py-2 bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-xs font-bold rounded-xl"
                 >
                   Cancel
                 </button>
@@ -210,14 +210,14 @@ const UsersPage: React.FC<UsersPageProps> = ({
       )}
 
       {/* Header & Quick Filter Pills */}
-      <div className="bg-white rounded-2xl border-2 border-slate-200 shadow-sm p-6 space-y-4">
+      <div className="bg-white rounded-2xl border-2 border-neutral-200 shadow-sm p-6 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h1 className="text-xl font-black text-slate-900 flex items-center gap-2">
+            <h1 className="text-xl font-black text-neutral-900 flex items-center gap-2">
               <span>👥 User & Service Provider Registry</span>
-              <span className="bg-slate-100 text-slate-800 text-xs px-2.5 py-0.5 rounded-full font-bold">{filteredProviders.length} Users</span>
+              <span className="bg-neutral-100 text-neutral-800 text-xs px-2.5 py-0.5 rounded-full font-bold">{filteredProviders.length} Users</span>
             </h1>
-            <p className="text-xs text-slate-500 mt-0.5">Manage accounts, suspend/flag accounts with notes, inspect intelligence bios & issue verification badges.</p>
+            <p className="text-xs text-neutral-500 mt-0.5">Manage accounts, suspend/flag accounts with notes, inspect intelligence bios & issue verification badges.</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -227,8 +227,8 @@ const UsersPage: React.FC<UsersPageProps> = ({
                 onClick={() => setUserFilter(f)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
                   userFilter === f
-                    ? 'bg-slate-900 text-white shadow-sm'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    ? 'bg-neutral-900 text-white shadow-sm'
+                    : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
                 }`}
               >
                 {f} ({f === 'All' ? counts.all : f === 'Verified' ? counts.verified : f === 'Unverified' ? counts.unverified : counts.suspended})
@@ -240,22 +240,22 @@ const UsersPage: React.FC<UsersPageProps> = ({
         {/* Search & Sort Controls */}
         <div className="flex flex-col md:flex-row gap-3 pt-2">
           <div className="relative flex-1">
-            <span className="absolute left-3.5 top-3 text-slate-400">🔍</span>
+            <span className="absolute left-3.5 top-3 text-neutral-400">🔍</span>
             <input
               type="text"
               placeholder="Search by name, service, location, or phone number..."
               value={userSearchTerm}
               onChange={e => setUserSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border-2 border-slate-200 focus:border-indigo-600 rounded-xl text-sm font-semibold text-slate-900 placeholder-slate-400 outline-none transition-all"
+              className="w-full pl-10 pr-4 py-2.5 bg-neutral-50 border-2 border-neutral-200 focus:border-indigo-600 rounded-xl text-sm font-semibold text-neutral-900 placeholder-neutral-400 outline-none transition-all"
             />
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs font-extrabold text-slate-500 uppercase shrink-0">Sort By:</span>
+            <span className="text-xs font-extrabold text-neutral-500 uppercase shrink-0">Sort By:</span>
             <select
               value={sortBy}
               onChange={e => setSortBy(e.target.value as any)}
-              className="px-3 py-2.5 bg-slate-50 border-2 border-slate-200 focus:border-indigo-600 rounded-xl text-xs font-black text-slate-800 outline-none cursor-pointer"
+              className="px-3 py-2.5 bg-neutral-50 border-2 border-neutral-200 focus:border-indigo-600 rounded-xl text-xs font-black text-neutral-800 outline-none cursor-pointer"
             >
               <option value="views">Most Viewed</option>
               <option value="newest">Newest First</option>
@@ -267,12 +267,12 @@ const UsersPage: React.FC<UsersPageProps> = ({
       </div>
 
       {/* Desktop Grid / Data Table */}
-      <div className="bg-white rounded-2xl border-2 border-slate-200 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border-2 border-neutral-200 shadow-sm overflow-hidden">
         {/* Desktop Table View */}
         <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-900 text-white text-[11px] font-black uppercase tracking-wider">
+              <tr className="bg-neutral-900 text-white text-2xs font-black uppercase tracking-wider">
                 <th className="py-3 px-4">User Details</th>
                 <th className="py-3 px-4">Service & Category</th>
                 <th className="py-3 px-4">Role</th>
@@ -281,7 +281,7 @@ const UsersPage: React.FC<UsersPageProps> = ({
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-xs">
+            <tbody className="divide-y divide-neutral-100 text-xs">
               {filteredProviders.map(user => {
                 const disputeCount = user.ratingDisputes?.length || 0;
                 const isSuspended = user.isSuspended || (user.flagCount || 0) > 0;
@@ -290,7 +290,7 @@ const UsersPage: React.FC<UsersPageProps> = ({
                     key={user.id} 
                     onClick={() => setSelectedAdminUser(user)}
                     className={`transition-colors cursor-pointer group ${
-                      isSuspended ? 'bg-rose-50/50 hover:bg-rose-50' : 'hover:bg-slate-50'
+                      isSuspended ? 'bg-rose-50/50 hover:bg-rose-50' : 'hover:bg-neutral-50'
                     }`}
                   >
                     {/* User Details */}
@@ -300,36 +300,36 @@ const UsersPage: React.FC<UsersPageProps> = ({
                           <img
                             src={user.avatarUrl}
                             alt={user.name}
-                            className="w-10 h-10 rounded-xl object-cover border border-slate-200 shadow-xs"
+                            className="w-10 h-10 rounded-xl object-cover border border-neutral-200 shadow-xs"
                           />
                           <span className={`absolute -top-1 -right-1 w-3 h-3 rounded-full border-2 border-white ${
-                            isSuspended ? 'bg-rose-600' : user.isOnline ? 'bg-emerald-500' : 'bg-slate-300'
+                            isSuspended ? 'bg-rose-600' : user.isOnline ? 'bg-brand-500' : 'bg-neutral-300'
                           }`}></span>
                         </div>
                         <div>
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <p className="font-black text-slate-900 group-hover:text-indigo-600 transition-colors">
+                            <p className="font-black text-neutral-900 group-hover:text-indigo-600 transition-colors">
                               {user.name}
                             </p>
                             {isSuspended && (
-                              <span className="bg-rose-600 text-white text-[9px] font-black px-1.5 py-0.2 rounded uppercase" title={user.suspendedReason || 'Account suspended'}>
+                              <span className="bg-rose-600 text-white text-3xs font-black px-1.5 py-0.2 rounded uppercase" title={user.suspendedReason || 'Account suspended'}>
                                 🛑 Suspended / Flagged
                               </span>
                             )}
                             {disputeCount > 0 && (
-                              <span className="bg-amber-400 text-slate-950 text-[8.5px] font-black px-1.5 py-0.2 rounded uppercase border border-amber-500">
+                              <span className="bg-amber-400 text-neutral-950 text-3xs font-black px-1.5 py-0.2 rounded uppercase border border-amber-500">
                                 ⚖️ {disputeCount} Cases
                               </span>
                             )}
                             {user.adminNotes && user.adminNotes.length > 0 && (
-                              <span className="bg-amber-100 text-amber-900 text-[8.5px] font-bold px-1.5 py-0.2 rounded uppercase border border-amber-300">
+                              <span className="bg-amber-100 text-amber-900 text-3xs font-bold px-1.5 py-0.2 rounded uppercase border border-amber-300">
                                 ✍️ {user.adminNotes.length} Notes
                               </span>
                             )}
                           </div>
-                          <p className="text-[11px] text-slate-500 font-mono mt-0.5">📞 {user.phone} • 📍 {user.location}</p>
+                          <p className="text-2xs text-neutral-500 font-mono mt-0.5">📞 {user.phone} • 📍 {user.location}</p>
                           {isSuspended && user.suspendedReason && (
-                            <p className="text-[10px] text-rose-700 font-semibold mt-0.5 bg-rose-100 px-1.5 py-0.5 rounded">
+                            <p className="text-2xs text-rose-700 font-semibold mt-0.5 bg-rose-100 px-1.5 py-0.5 rounded">
                               Reason: {user.suspendedReason}
                             </p>
                           )}
@@ -339,10 +339,10 @@ const UsersPage: React.FC<UsersPageProps> = ({
 
                     {/* Service & Category */}
                     <td className="py-3.5 px-4">
-                      <span className="font-extrabold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-lg text-xs">
+                      <span className="font-extrabold text-neutral-800 bg-neutral-100 px-2.5 py-1 rounded-lg text-xs">
                         {user.service}
                       </span>
-                      <p className="text-[10px] text-slate-400 mt-1 uppercase tracking-wider">{user.category || 'General Service'}</p>
+                      <p className="text-2xs text-neutral-400 mt-1 uppercase tracking-wider">{user.category || 'General Service'}</p>
                     </td>
 
                     {/* Role Selector */}
@@ -350,7 +350,7 @@ const UsersPage: React.FC<UsersPageProps> = ({
                       <select
                         value={user.role || 'Member'}
                         onChange={e => handleRoleChange(user, e.target.value)}
-                        className="bg-slate-50 border border-slate-300 text-[11px] font-black uppercase text-slate-800 px-2.5 py-1 rounded-lg outline-none focus:ring-2 focus:ring-indigo-600 cursor-pointer"
+                        className="bg-neutral-50 border border-neutral-300 text-2xs font-black uppercase text-neutral-800 px-2.5 py-1 rounded-lg outline-none focus:ring-2 focus:ring-indigo-600 cursor-pointer"
                       >
                         <option value="Member">Member</option>
                         <option value="Provider">Provider</option>
@@ -362,10 +362,10 @@ const UsersPage: React.FC<UsersPageProps> = ({
 
                     {/* Engagement (Views & Rating) */}
                     <td className="py-3.5 px-4 text-center">
-                      <span className="font-black text-slate-900 bg-slate-100 px-2 py-0.5 rounded text-[11px]">
+                      <span className="font-black text-neutral-900 bg-neutral-100 px-2 py-0.5 rounded text-2xs">
                         👀 {user.views || 0}
                       </span>
-                      <div className="text-[10px] font-extrabold text-amber-600 mt-0.5">
+                      <div className="text-2xs font-extrabold text-amber-600 mt-0.5">
                         ★ {user.rating || '5.0'}
                       </div>
                     </td>
@@ -374,9 +374,9 @@ const UsersPage: React.FC<UsersPageProps> = ({
                     <td className="py-3.5 px-4" onClick={e => e.stopPropagation()}>
                       <button
                         onClick={() => toggleVerification(user)}
-                        className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer border ${
+                        className={`px-3 py-1 rounded-full text-2xs font-black uppercase tracking-wider transition-all cursor-pointer border ${
                           user.isVerified
-                            ? 'bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100'
+                            ? 'bg-brand-50 text-brand-700 border-brand-300 hover:bg-brand-100'
                             : 'bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100'
                         }`}
                       >
@@ -389,7 +389,7 @@ const UsersPage: React.FC<UsersPageProps> = ({
                       <div className="flex items-center justify-end gap-1.5">
                         <button
                           onClick={() => setSelectedAdminUser(user)}
-                          className="bg-slate-900 hover:bg-slate-800 text-amber-400 font-black px-2.5 py-1 rounded-lg text-xs transition-colors cursor-pointer shadow-xs"
+                          className="bg-neutral-900 hover:bg-neutral-800 text-amber-400 font-black px-2.5 py-1 rounded-lg text-xs transition-colors cursor-pointer shadow-xs"
                         >
                           🧠 Bio
                         </button>
@@ -401,8 +401,8 @@ const UsersPage: React.FC<UsersPageProps> = ({
                             disabled={!isSuperAdmin}
                             className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                               isSuperAdmin
-                                ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                                : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                                ? 'bg-brand-600 hover:bg-brand-700 text-white'
+                                : 'bg-neutral-200 text-neutral-400 cursor-not-allowed'
                             }`}
                             title={!isSuperAdmin ? 'Only a Super Admin can unsuspend accounts' : 'Unsuspend Account'}
                           >
@@ -423,7 +423,7 @@ const UsersPage: React.FC<UsersPageProps> = ({
                               onDeleteProvider(user.id);
                             }
                           }}
-                          className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                          className="p-1.5 text-neutral-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
                           title="Delete User"
                         >
                           <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -440,7 +440,7 @@ const UsersPage: React.FC<UsersPageProps> = ({
         </div>
 
         {/* Mobile Responsive Cards */}
-        <div className="block md:hidden divide-y divide-slate-100">
+        <div className="block md:hidden divide-y divide-neutral-100">
           {filteredProviders.map(user => {
             const isSuspended = user.isSuspended || (user.flagCount || 0) > 0;
             return (
@@ -449,25 +449,25 @@ const UsersPage: React.FC<UsersPageProps> = ({
                   <img 
                     src={user.avatarUrl} 
                     alt={user.name} 
-                    className="w-12 h-12 rounded-xl object-cover border border-slate-200 cursor-pointer" 
+                    className="w-12 h-12 rounded-xl object-cover border border-neutral-200 cursor-pointer" 
                     onClick={() => setSelectedAdminUser(user)}
                   />
                   <div className="flex-1 min-w-0">
-                    <h4 className="font-bold text-slate-900 truncate flex items-center gap-1.5" onClick={() => setSelectedAdminUser(user)}>
+                    <h4 className="font-bold text-neutral-900 truncate flex items-center gap-1.5" onClick={() => setSelectedAdminUser(user)}>
                       {user.name}
-                      {isSuspended && <span className="text-[8px] bg-rose-600 text-white px-1 rounded">SUSPENDED</span>}
+                      {isSuspended && <span className="text-3xs bg-rose-600 text-white px-1 rounded">SUSPENDED</span>}
                     </h4>
-                    <p className="text-xs text-slate-500">{user.service} • {user.phone}</p>
+                    <p className="text-xs text-neutral-500">{user.service} • {user.phone}</p>
                     {isSuspended && user.suspendedReason && (
-                      <p className="text-[10px] text-rose-700 mt-0.5">Note: {user.suspendedReason}</p>
+                      <p className="text-2xs text-rose-700 mt-0.5">Note: {user.suspendedReason}</p>
                     )}
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-100">
+                <div className="flex items-center justify-between text-xs pt-2 border-t border-neutral-100">
                   <button
                     onClick={() => setSelectedAdminUser(user)}
-                    className="bg-slate-900 text-amber-400 font-bold text-[10px] px-2.5 py-1 rounded-lg"
+                    className="bg-neutral-900 text-amber-400 font-bold text-2xs px-2.5 py-1 rounded-lg"
                   >
                     View Bio & Notes
                   </button>
@@ -475,8 +475,8 @@ const UsersPage: React.FC<UsersPageProps> = ({
                     <button
                       onClick={() => handleUnsuspend(user)}
                       disabled={!isSuperAdmin}
-                      className={`px-3 py-1 rounded-full font-bold text-[10px] ${
-                        isSuperAdmin ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-400'
+                      className={`px-3 py-1 rounded-full font-bold text-2xs ${
+                        isSuperAdmin ? 'bg-brand-600 text-white' : 'bg-neutral-200 text-neutral-400'
                       }`}
                     >
                       {isSuperAdmin ? 'Unsuspend' : '🔒 SuperAdmin'}
@@ -484,7 +484,7 @@ const UsersPage: React.FC<UsersPageProps> = ({
                   ) : (
                     <button
                       onClick={() => initiateSuspend(user)}
-                      className="bg-rose-600 text-white px-3 py-1 rounded-full font-bold text-[10px]"
+                      className="bg-rose-600 text-white px-3 py-1 rounded-full font-bold text-2xs"
                     >
                       Suspend
                     </button>
@@ -496,9 +496,9 @@ const UsersPage: React.FC<UsersPageProps> = ({
         </div>
 
         {filteredProviders.length === 0 && (
-          <div className="py-20 text-center text-slate-400 space-y-2">
+          <div className="py-20 text-center text-neutral-400 space-y-2">
             <div className="text-4xl">🔍</div>
-            <p className="font-bold text-sm text-slate-700">No users found matching your filter parameters.</p>
+            <p className="font-bold text-sm text-neutral-700">No users found matching your filter parameters.</p>
             <p className="text-xs">Try clearing search terms or selecting 'All' status filter.</p>
           </div>
         )}
