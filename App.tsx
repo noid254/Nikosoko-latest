@@ -918,8 +918,9 @@ function App() {
   };
 
   const publicProviders = React.useMemo(() => {
-    return providers.filter(p => !p.isSuspended && (p.flagCount || 0) === 0);
-  }, [providers]);
+    // The admin account stays out of the public lists, also where an older copy is still saved in the browser.
+    return providers.filter(p => !p.isSuspended && (p.flagCount || 0) === 0 && (p.role !== 'SuperAdmin' || p.id === currentUser?.id));
+  }, [providers, currentUser?.id]);
 
   const renderContent = () => {
     // While the first data loads, the splash in index.html stays on top; this black page sits under it.
