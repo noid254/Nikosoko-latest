@@ -1330,13 +1330,43 @@ async function startServer() {
     if (!fs.existsSync(file)) return res.status(404).json({ error: 'Not found.' });
     sendPrivateImage(res, file);
   });
-  // Scans uploaded before this fix sit in the public folder, which no longer serves them; the admin reaches them here.
+  // Scans uploaded before the private folder existed were saved in the public folder as .../id_* or .../selfie_*.
+  // At start-up they are moved to private_uploads/legacy/, keeping their path, so no public route can reach them,
+  // whatever the address looks like. Their saved addresses do not change: the admin reaches them here.
+  const LEGACY_ID_DIR = path.join(PRIVATE_UPLOAD_DIR, 'legacy');
+  const isIdFileName = (name: string) => /^(id|selfie)_/i.test(name);
+  const moveOldIdScans = () => {
+    const publicDir = path.join(process.cwd(), 'uploads');
+    let moved = 0;
+    const walk = (dir: string) => {
+      let entries: any[] = [];
+      try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return; }
+      for (const e of entries) {
+        const full = path.join(dir, e.name);
+        if (e.isDirectory()) { walk(full); continue; }
+        if (!e.isFile() || !isIdFileName(e.name)) continue;
+        const target = path.join(LEGACY_ID_DIR, path.relative(publicDir, full));
+        try {
+          fs.mkdirSync(path.dirname(target), { recursive: true, mode: 0o700 });
+          try { fs.renameSync(full, target); } catch { fs.copyFileSync(full, target); fs.unlinkSync(full); }
+          fs.chmodSync(target, 0o600);
+          moved++;
+        } catch (err: any) {
+          console.error(`[uploads] Could not move an old ID scan out of the public folder: ${err?.message || err}`);
+        }
+      }
+    };
+    walk(publicDir);
+    if (moved) console.log(`[uploads] Moved ${moved} old ID scan(s) and selfie(s) from uploads/ to private_uploads/legacy/.`);
+  };
+  moveOldIdScans();
+
   app.get('/api/admin/legacy-id-file', requireAuth, (req: any, res) => {
     if (!isAdminAuth(req.auth)) return res.status(404).json({ error: 'Not found.' });
     const rel = String(req.query.path || '').replace(/^\/uploads\//, '');
-    if (!/^users\/[a-zA-Z0-9_-]+\/(id|selfie)_[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/.test(rel)) return res.status(404).json({ error: 'Not found.' });
-    const file = path.join(process.cwd(), 'uploads', rel);
-    if (!fs.existsSync(file)) return res.status(404).json({ error: 'Not found.' });
+    if (!/^users\/[a-zA-Z0-9_-]+\/(id|selfie)_[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(rel)) return res.status(404).json({ error: 'Not found.' });
+    const file = [path.join(LEGACY_ID_DIR, rel), path.join(process.cwd(), 'uploads', rel)].find(f => fs.existsSync(f));
+    if (!file) return res.status(404).json({ error: 'Not found.' });
     sendPrivateImage(res, file);
   });
 
@@ -2017,7 +2047,11 @@ async function startServer() {
     app.use('/assets', express.static(path.join(distPath, 'assets'), { maxAge: '365d', immutable: true }));
     // Never serve old ID scans or selfies, and never let an uploaded file run as a page or a script.
     app.use('/uploads', (req, res, next) => {
-      if (/(^|\/)(id|selfie)_[^/]*$/i.test(req.path) || !/\.(jpe?g|png|webp|gif)$/i.test(req.path)) return res.status(404).end();
+      // Check the address the way the file server reads it: decoded, so /uploads/.../%69d_x.jpg is caught too.
+      let filePath: string;
+      try { filePath = decodeURIComponent(req.path); } catch { return res.status(404).end(); }
+      if (filePath.includes('\\') || filePath.includes('\0')) return res.status(404).end();
+      if (/(^|\/)(id|selfie)_[^/]*$/i.test(filePath) || !/\.(jpe?g|png|webp|gif)$/i.test(filePath)) return res.status(404).end();
       res.setHeader('X-Content-Type-Options', 'nosniff');
       res.setHeader('Content-Security-Policy', "default-src 'none'; img-src 'self'; sandbox");
       next();

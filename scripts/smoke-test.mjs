@@ -44,6 +44,25 @@ const checks = [
     const r = await get('/api/providers');
     return (r.status === 200 && Array.isArray(json(r.text))) || `got ${r.status} ${r.text.slice(0, 80)}`;
   }],
+  // Only where the test can write to the server's uploads folder (CI sets SMOKE_UPLOADS_DIR); never against the live site.
+  ...(process.env.SMOKE_UPLOADS_DIR ? [['ID scans in the public folder stay hidden, however the address is written', async () => {
+    const { mkdirSync, writeFileSync, rmSync } = await import('node:fs');
+    const dir = `${process.env.SMOKE_UPLOADS_DIR}/users/smoke-test`;
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(`${dir}/photo.jpg`, Buffer.from([0xff, 0xd8, 0xff, 0xe0]));
+    writeFileSync(`${dir}/id_scan.jpg`, Buffer.from([0xff, 0xd8, 0xff, 0xe0]));
+    try {
+      const photo = await get('/uploads/users/smoke-test/photo.jpg');
+      if (photo.status !== 200) return `an ordinary photo answered ${photo.status} (expected 200)`;
+      for (const p of ['id_scan.jpg', '%69d_scan.jpg', '%49D_scan.jpg', 'id%5Fscan.jpg', '%2569d_scan.jpg']) {
+        const r = await get(`/uploads/users/smoke-test/${p}`);
+        if (r.status === 200) return `/uploads/users/smoke-test/${p} served the ID scan`;
+      }
+      return true;
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }]] : []),
   ['bookings need sign-in', async () => {
     const r = await get('/api/bookings');
     return r.status === 401 || `got ${r.status} (expected 401)`;
