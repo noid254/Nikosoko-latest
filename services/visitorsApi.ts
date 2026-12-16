@@ -262,3 +262,54 @@ export const uploadVacancyPhoto = (slug: string, id: string, photo: Blob): Promi
     call(`${vacPath(slug)}/${encodeURIComponent(id)}/photos`, { method: 'POST', body: photo }, 'image/jpeg');
 export const deleteVacancyPhoto = (slug: string, id: string, ref: string): Promise<VacancyItem> =>
     call(`${vacPath(slug)}/${encodeURIComponent(id)}/photos/${encodeURIComponent(ref)}`, { method: 'DELETE' });
+
+// --- The premise's menu and a QR code on every table (owner and manager; Qaribu architecture section 30) ---
+export interface MenuDish {
+    id: string;
+    name: string;
+    section: string;
+    price: number | null; // whole shillings; none shows "Ask for the price"
+    description: string;
+    available: boolean; // false shows "Not available today"
+    photo: string | null; // address of the photo
+    photo_ref: string | null;
+}
+
+export interface MenuTable {
+    id: string;
+    name: string;
+    link: string; // what the table's QR opens
+    qr: string; // the QR picture
+    sticker: string; // a printable card for this one table
+}
+
+export interface MenuView {
+    premise: { slug: string; name: string };
+    links: { menu: string; tables_sheet: string } | null;
+    sections: string[];
+    items: MenuDish[];
+    tables: MenuTable[];
+}
+
+export interface MenuDishFields { name: string; section: string; price: string; description: string; available: boolean; }
+
+const menuPath = (slug: string) => `${premisePath(slug)}/menu`;
+
+export const getMenu = (slug: string): Promise<MenuView> => call(menuPath(slug));
+export const addMenuDish = (slug: string, fields: MenuDishFields): Promise<MenuDish> =>
+    call(`${menuPath(slug)}/items`, { method: 'POST', body: JSON.stringify(fields) });
+export const updateMenuDish = (slug: string, id: string, fields: MenuDishFields): Promise<MenuDish> =>
+    call(`${menuPath(slug)}/items/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify(fields) });
+export const setMenuDishAvailable = (slug: string, id: string, available: boolean): Promise<MenuDish> =>
+    call(`${menuPath(slug)}/items/${encodeURIComponent(id)}/available`, { method: 'POST', body: JSON.stringify({ available }) });
+export const uploadMenuDishPhoto = (slug: string, id: string, photo: Blob): Promise<MenuDish> =>
+    call(`${menuPath(slug)}/items/${encodeURIComponent(id)}/photo`, { method: 'POST', body: photo }, 'image/jpeg');
+export const deleteMenuDishPhoto = (slug: string, id: string): Promise<MenuDish> =>
+    call(`${menuPath(slug)}/items/${encodeURIComponent(id)}/photo`, { method: 'DELETE' });
+export const removeMenuDish = (slug: string, id: string): Promise<{ ok: boolean }> =>
+    call(`${menuPath(slug)}/items/${encodeURIComponent(id)}`, { method: 'DELETE' });
+// {count: 10} adds Table 1 to Table 10 (or on from the highest), {name: 'Terrace 2'} adds one by name.
+export const addMenuTables = (slug: string, add: { count: number } | { name: string }): Promise<MenuView> =>
+    call(`${menuPath(slug)}/tables`, { method: 'POST', body: JSON.stringify(add) });
+export const removeMenuTable = (slug: string, id: string): Promise<MenuView> =>
+    call(`${menuPath(slug)}/tables/${encodeURIComponent(id)}`, { method: 'DELETE' });
