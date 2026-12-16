@@ -895,7 +895,11 @@ async function startServer() {
           latitude: typeof r.latitude === 'number' ? r.latitude : (raw.latitude ?? null),
           longitude: typeof r.longitude === 'number' ? r.longitude : (raw.longitude ?? null)
         });
-      }).map(p => forDirectory(p, viewer, viewerIds));
+      })
+        // The admin account is not a professional for hire, so the public list leaves it out.
+        // The admin (signed in with the authenticator) and the account's own owner still get it.
+        .filter(p => p.role !== 'SuperAdmin' || (viewer && (isAdminAuth(viewer) || viewerIds.includes(String(p.id)))))
+        .map(p => forDirectory(p, viewer, viewerIds));
       res.json(formatted);
     } catch (e: any) {
       res.status(500).json({ error: e.message });

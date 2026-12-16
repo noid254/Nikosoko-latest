@@ -44,6 +44,10 @@ const checks = [
     const r = await get('/api/providers');
     return (r.status === 200 && Array.isArray(json(r.text))) || `got ${r.status} ${r.text.slice(0, 80)}`;
   }],
+  ['directory leaves out the admin account', async () => {
+    const list = json((await get('/api/providers')).text);
+    return (Array.isArray(list) && !list.some(p => p && p.role === 'SuperAdmin')) || 'the admin account is in the public list';
+  }],
   ['bookings need sign-in', async () => {
     const r = await get('/api/bookings');
     return r.status === 401 || `got ${r.status} (expected 401)`;
