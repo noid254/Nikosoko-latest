@@ -14,6 +14,8 @@ interface SideMenuProps {
   onOpenCompleteSignUp?: () => void;
   onOpenSecurity?: () => void;
   onUpdateUser?: (updated: ServiceProvider) => void;
+  /** How many people are waiting for this organisation to confirm them. */
+  orgPendingCount?: number;
 }
 
 const XIcon = () => (
@@ -45,7 +47,8 @@ const SideMenu: React.FC<SideMenuProps> = ({
   onLogout,
   onOpenCompleteSignUp,
   onOpenSecurity,
-  onUpdateUser
+  onUpdateUser,
+  orgPendingCount
 }) => {
   const isOnline = Boolean(currentUser?.isOnline);
   const [showLocationPrompt, setShowLocationPrompt] = useState(false);
@@ -84,14 +87,8 @@ const SideMenu: React.FC<SideMenuProps> = ({
     setShowLocationPrompt(false);
   };
 
-  // Only profiles signed up as org/sacco account can see Org Console (like super admin sees admin console)
-  const isOrgAccount = Boolean(
-    currentUser && (
-      currentUser.accountType === 'organization' ||
-      currentUser.saccoCode ||
-      currentUser.saccoMember
-    )
-  );
+  // Only organisation accounts see the Org Console. A member who used an organisation's code is not one.
+  const isOrgAccount = Boolean(currentUser && currentUser.accountType === 'organization');
 
   return (
     <div className="fixed inset-0 z-[110] flex font-sans">
@@ -289,6 +286,11 @@ const SideMenu: React.FC<SideMenuProps> = ({
                 <BuildingIcon />
               </span>
               <span className="text-xs font-semibold leading-none">Org Console</span>
+              {orgPendingCount ? (
+                <span className="ml-auto rounded-full bg-amber-500 text-white text-2xs font-bold px-1.5 py-0.5" aria-label={`${orgPendingCount} waiting for you`}>
+                  {orgPendingCount}
+                </span>
+              ) : null}
             </button>
           )}
 

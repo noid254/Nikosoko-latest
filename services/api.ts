@@ -440,6 +440,23 @@ export const getPendingSaccoRequests = async (orgId: string): Promise<PendingSac
     } catch { return []; }
 };
 
+export interface OrgMember { userId: string; userName: string; userPhone: string; service: string; code: string; courseTitle: string | null; createdAt: string }
+
+export const getOrgMembers = async (orgId: string): Promise<OrgMember[]> => {
+    try {
+        const res = await fetch(`/api/referral-codes/members/${encodeURIComponent(orgId)}`);
+        return res.ok ? await res.json() : [];
+    } catch { return []; }
+};
+
+export const removeOrgMember = async (userId: string): Promise<{ success: true } | { error: string }> => {
+    try {
+        const res = await fetch('/api/referral-codes/remove', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ userId }) });
+        const data = await res.json().catch(() => null);
+        return res.ok ? { success: true } : { error: data?.error || 'That did not go through. Try again.' };
+    } catch { return { error: 'No connection. Try again.' }; }
+};
+
 export const decideSaccoRequest = async (userId: string, decision: 'approve' | 'reject'): Promise<{ success: true } | { error: string }> => {
     try {
         const res = await fetch('/api/referral-codes/decide', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ userId, decision }) });
