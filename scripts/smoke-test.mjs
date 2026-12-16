@@ -53,10 +53,11 @@ const checks = [
     writeFileSync(`${dir}/id_scan.jpg`, Buffer.from([0xff, 0xd8, 0xff, 0xe0]));
     try {
       const photo = await get('/uploads/users/smoke-test/photo.jpg');
-      if (photo.status !== 200) return `an ordinary photo answered ${photo.status} (expected 200)`;
+      if (photo.status !== 200 || !photo.type.startsWith('image/')) return `an ordinary photo answered ${photo.status} ${photo.type} (expected an image)`;
       for (const p of ['id_scan.jpg', '%69d_scan.jpg', '%49D_scan.jpg', 'id%5Fscan.jpg', '%2569d_scan.jpg']) {
         const r = await get(`/uploads/users/smoke-test/${p}`);
-        if (r.status === 200) return `/uploads/users/smoke-test/${p} served the ID scan`;
+        // A path with no file falls through to the app's own page (HTML), which is fine; an image back is the scan.
+        if (r.status === 200 && r.type.startsWith('image/')) return `/uploads/users/smoke-test/${p} served the ID scan`;
       }
       return true;
     } finally {
