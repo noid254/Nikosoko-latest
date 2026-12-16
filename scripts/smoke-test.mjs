@@ -48,6 +48,26 @@ const checks = [
     const list = json((await get('/api/providers')).text);
     return (Array.isArray(list) && !list.some(p => p && p.role === 'SuperAdmin')) || 'the admin account is in the public list';
   }],
+  // Only where the test can write to the server's uploads folder (CI sets SMOKE_UPLOADS_DIR); never against the live site.
+  ...(process.env.SMOKE_UPLOADS_DIR ? [['ID scans in the public folder stay hidden, however the address is written', async () => {
+    const { mkdirSync, writeFileSync, rmSync } = await import('node:fs');
+    const dir = `${process.env.SMOKE_UPLOADS_DIR}/users/smoke-test`;
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(`${dir}/photo.jpg`, Buffer.from([0xff, 0xd8, 0xff, 0xe0]));
+    writeFileSync(`${dir}/id_scan.jpg`, Buffer.from([0xff, 0xd8, 0xff, 0xe0]));
+    try {
+      const photo = await get('/uploads/users/smoke-test/photo.jpg');
+      if (photo.status !== 200 || !photo.type.startsWith('image/')) return `an ordinary photo answered ${photo.status} ${photo.type} (expected an image)`;
+      for (const p of ['id_scan.jpg', '%69d_scan.jpg', '%49D_scan.jpg', 'id%5Fscan.jpg', '%2569d_scan.jpg']) {
+        const r = await get(`/uploads/users/smoke-test/${p}`);
+        // A path with no file falls through to the app's own page (HTML), which is fine; an image back is the scan.
+        if (r.status === 200 && r.type.startsWith('image/')) return `/uploads/users/smoke-test/${p} served the ID scan`;
+      }
+      return true;
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }]] : []),
   ['bookings need sign-in', async () => {
     const r = await get('/api/bookings');
     return r.status === 401 || `got ${r.status} (expected 401)`;

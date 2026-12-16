@@ -50,8 +50,13 @@ jobs:
         env:
           NODE_ENV: production
         run: |
+          # An ID scan left in the public folder the old way: the server must move it to private_uploads/legacy/ at start-up.
+          mkdir -p uploads/users/ci-old && printf '\xff\xd8\xff\xe0old' > uploads/users/ci-old/id_old.jpg
           node dist/server.cjs > server.log 2>&1 &
-          SMOKE_WAIT_SECONDS=30 node scripts/smoke-test.mjs http://127.0.0.1:3002 || { echo "--- server log ---"; cat server.log; exit 1; }
+          SMOKE_WAIT_SECONDS=30 SMOKE_UPLOADS_DIR="$PWD/uploads" node scripts/smoke-test.mjs http://127.0.0.1:3002 || { echo "--- server log ---"; cat server.log; exit 1; }
+          test ! -e uploads/users/ci-old/id_old.jpg || { echo "the old ID scan is still in the public folder"; exit 1; }
+          test -f private_uploads/legacy/users/ci-old/id_old.jpg || { echo "the old ID scan did not reach private_uploads/legacy"; exit 1; }
+          echo "ok    old ID scan moved out of the public folder"
 
       # Runs the nightly backup script against the database the smoke test just used, then reads the copy back,
       # so a change that breaks backups shows here and not on the server weeks later.
