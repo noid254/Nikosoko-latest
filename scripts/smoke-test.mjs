@@ -44,6 +44,10 @@ const checks = [
     const r = await get('/api/providers');
     return (r.status === 200 && Array.isArray(json(r.text))) || `got ${r.status} ${r.text.slice(0, 80)}`;
   }],
+  ['directory leaves out the admin account', async () => {
+    const list = json((await get('/api/providers')).text);
+    return (Array.isArray(list) && !list.some(p => p && p.role === 'SuperAdmin')) || 'the admin account is in the public list';
+  }],
   // Only where the test can write to the server's uploads folder (CI sets SMOKE_UPLOADS_DIR); never against the live site.
   ...(process.env.SMOKE_UPLOADS_DIR ? [['ID scans in the public folder stay hidden, however the address is written', async () => {
     const { mkdirSync, writeFileSync, rmSync } = await import('node:fs');

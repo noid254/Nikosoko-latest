@@ -548,7 +548,7 @@ async function startServer() {
           smsSent = true;
           console.log(`[Twilio Verify API] Verification SID ${verification.sid} sent to ${formattedPhone}`);
         } catch (err: any) {
-          console.error('Twilio Verify API error:', err);
+          console.error(`[sms] Twilio Verify refused the code (Twilio error ${err?.code ?? 'unknown'}):`, err?.message);
           twilioError = err.message || 'Twilio Verify request failed';
         }
       } else if (cfg.accountSid && cfg.authToken && cfg.phoneNumber) {
@@ -564,14 +564,25 @@ async function startServer() {
           });
           smsSent = true;
         } catch (err: any) {
-          console.error('Twilio Messaging API error:', err);
+          // 21612 here usually means the sender cannot reach this country (Kenya does not accept long-code senders).
+          console.error(`[sms] Twilio refused the code (Twilio error ${err?.code ?? 'unknown'}):`, err?.message);
           twilioError = err.message;
+          activeServerOtps.delete(cleanTarget);
         }
       } else {
         // Credentials not configured yet fallback
         const code = Math.floor(100000 + Math.random() * 900000).toString();
         activeServerOtps.set(cleanTarget, { code, expiresAt: Date.now() + 10 * 60 * 1000 });
         if (process.env.NODE_ENV !== 'production') console.log(`[Twilio not configured] Local OTP for ${cleanTarget}: ${code}`);
+      }
+
+      // In production a code that was never texted cannot be used, so say so instead of "code sent" and leaving the
+      // person waiting for a text that will not come. The reason stays in the server log, not on the screen.
+      // The admin's emergency recovery code is typed on the next screen, so the admin still gets there.
+      const adminCanRecover = existing?.role === 'SuperAdmin' && (process.env.ADMIN_RECOVERY_CODE || '').length >= 12;
+      if (!smsSent && process.env.NODE_ENV === 'production' && !adminCanRecover) {
+        if (!twilioError) console.error('[sms] No SMS sender is set up (Twilio settings are empty), so no code was sent.');
+        return res.status(502).json({ error: 'We could not send a text to this number right now. Try again in a few minutes. If it keeps happening, contact NikoSoko support.' });
       }
 
       res.json({
@@ -884,7 +895,11 @@ async function startServer() {
           latitude: typeof r.latitude === 'number' ? r.latitude : (raw.latitude ?? null),
           longitude: typeof r.longitude === 'number' ? r.longitude : (raw.longitude ?? null)
         });
-      }).map(p => forDirectory(p, viewer, viewerIds));
+      })
+        // The admin account is not a professional for hire, so the public list leaves it out.
+        // The admin (signed in with the authenticator) and the account's own owner still get it.
+        .filter(p => p.role !== 'SuperAdmin' || (viewer && (isAdminAuth(viewer) || viewerIds.includes(String(p.id)))))
+        .map(p => forDirectory(p, viewer, viewerIds));
       res.json(formatted);
     } catch (e: any) {
       res.status(500).json({ error: e.message });

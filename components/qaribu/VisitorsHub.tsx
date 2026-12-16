@@ -6,6 +6,7 @@ import ExpectedTab from './visitors/ExpectedTab';
 import GateTab from './visitors/GateTab';
 import InviteTab from './visitors/InviteTab';
 import ManageTab from './visitors/ManageTab';
+import MenuTab from './visitors/MenuTab';
 import MyDetails from './visitors/MyDetails';
 import SignUpPremise from './visitors/SignUpPremise';
 import PremisePageEditor from './visitors/PremisePageEditor';
@@ -18,7 +19,7 @@ interface VisitorsHubProps {
   onBack: () => void;
 }
 
-type TabKey = 'invite' | 'expected' | 'gate' | 'page' | 'vacancies' | 'manage';
+type TabKey = 'invite' | 'expected' | 'gate' | 'page' | 'vacancies' | 'menu' | 'manage';
 
 // What a person can do on a premise follows their role there. The server checks the role again on every call;
 // this only decides which tabs to show, so nobody is offered a button that would be refused.
@@ -28,6 +29,8 @@ const tabsFor = (m: api.Membership): { key: TabKey; label: string }[] => {
   if (m.gate_pass_enabled && m.can_run_gate) tabs.push({ key: 'gate', label: 'Gate' });
   if (m.can_manage) tabs.push({ key: 'page', label: 'My page' });
   if (m.can_manage_vacancies) tabs.push({ key: 'vacancies', label: 'Vacancies' });
+  // A hotel or restaurant's menu, with a QR code on every table.
+  if (m.can_manage) tabs.push({ key: 'menu', label: 'Menu' });
   if (m.can_manage) tabs.push({ key: 'manage', label: 'Manage' });
   return tabs;
 };
@@ -157,6 +160,7 @@ const VisitorsHub: React.FC<VisitorsHubProps> = ({ isAuthenticated, onSignIn, on
             {activeTab === 'gate' && <GateTab key={premise.slug} premise={premise} />}
             {activeTab === 'page' && <PremisePageEditor key={premise.slug} premise={premise} />}
             {activeTab === 'vacancies' && <VacanciesTab key={premise.slug} premise={premise} />}
+            {activeTab === 'menu' && <MenuTab key={premise.slug} premise={premise} />}
             {activeTab === 'manage' && <ManageTab key={premise.slug} premise={premise} onChanged={() => void refresh()} />}
 
             <button onClick={() => setRegistering(true)} data-testid="register-another" className="block w-full text-center text-sm text-blue-600 hover:underline pt-2">
