@@ -823,10 +823,10 @@ const ProfileView: React.FC<ProfileViewProps> = ({
                             <span className="p-2 bg-white/10 rounded-2xl"><Building2 className="w-6 h-6" aria-hidden="true" /></span>
                             <div>
                                 <h3 className="text-xs font-black uppercase tracking-wider text-blue-200">
-                                    Sacco & Organization Portal
+                                    Organisation console
                                 </h3>
                                 <p className="text-2xs text-neutral-300">
-                                    Add/remove members, approve requests & update public Sacco profile.
+                                    Confirm the people who used your code, manage courses and edit your public profile.
                                 </p>
                             </div>
                         </div>

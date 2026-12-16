@@ -1051,7 +1051,7 @@ async function startServer() {
   };
   const listOrgCodes = (orgId: string) => queryAll(
     `SELECT c.code, c.kind, c.itemId, c.label, c.createdAt,
-            (SELECT COUNT(*) FROM referral_redemptions r WHERE r.code = c.code) AS redeemed
+            (SELECT COUNT(*) FROM referral_redemptions r WHERE r.code = c.code AND COALESCE(r.status, 'approved') = 'approved') AS redeemed
      FROM referral_codes c WHERE c.orgId = ? ORDER BY c.kind DESC, c.createdAt`, [orgId]);
 
   app.post('/api/referral-codes/ensure', requireAuth, (req, res) => {
@@ -1176,6 +1176,40 @@ async function startServer() {
         setSaccoState(userId, (raw) => ({ ...raw, isSaccoVerified: false, saccoMember: { ...(raw.saccoMember || {}), status: 'Rejected' } }));
       }
       res.json({ success: true, status: decision === 'approve' ? 'approved' : 'rejected' });
+    } catch (e: any) {
+      res.status(500).json({ error: e.message });
+    }
+  });
+
+  // The organisation's confirmed members, for its own console only. Only people the organisation itself approved.
+  app.get('/api/referral-codes/members/:orgId', requireAuth, (req: any, res) => {
+    try {
+      const orgId = String(req.params.orgId);
+      if (!ownsProfile(req.auth, orgId)) return res.status(403).json({ error: 'Only the organization can see its members.' });
+      res.json(queryAll(
+        `SELECT r.userId, r.code, r.createdAt, c.label AS courseTitle, p.name AS userName, p.phone AS userPhone, p.service AS service
+           FROM referral_redemptions r JOIN providers p ON p.id = r.userId LEFT JOIN referral_codes c ON c.code = r.code
+          WHERE r.orgId = ? AND COALESCE(r.status, 'approved') = 'approved' ORDER BY p.name`, [orgId]));
+    } catch (e: any) {
+      res.status(500).json({ error: e.message });
+    }
+  });
+
+  // The organisation takes back a verification it gave. The person keeps their profile and may ask again later.
+  // Their general Verified flag is left alone, since an admin may have set it for another reason (an ID check).
+  app.post('/api/referral-codes/remove', requireAuth, (req: any, res) => {
+    try {
+      const userId = String(req.body?.userId || '');
+      if (!userId) return res.status(400).json({ error: 'Say who to remove.' });
+      const r = queryOne("SELECT * FROM referral_redemptions WHERE userId = ? AND COALESCE(status, 'approved') = 'approved'", [userId]);
+      if (!r) return res.status(404).json({ error: 'That person is not a confirmed member.' });
+      if (!ownsProfile(req.auth, r.orgId)) return res.status(403).json({ error: 'Only the organization can remove its members.' });
+      runSql("UPDATE referral_redemptions SET status = 'removed' WHERE userId = ?", [userId]);
+      setSaccoState(userId, (raw) => {
+        const { verifiedByOrgId: _a, verifiedByOrgName: _b, verifiedForCourse: _c, referralCodeUsed: _d, ...rest } = raw;
+        return { ...rest, isReferred: false, isSaccoVerified: false, saccoMember: { ...(raw.saccoMember || {}), status: 'Removed' } };
+      });
+      res.json({ success: true });
     } catch (e: any) {
       res.status(500).json({ error: e.message });
     }

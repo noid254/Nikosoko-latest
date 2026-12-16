@@ -92,6 +92,8 @@ function App() {
     }
   });
   const [isSideMenuOpen, setIsSideMenuOpen] = useState(false);
+  // An organisation sees how many people wait for it to confirm them, on the Org Console line of the side menu.
+  const [orgPendingCount, setOrgPendingCount] = useState(0);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [registrationKind, setRegistrationKind] = useState<null | 'individual' | 'organization'>(null);
   const [pendingRegistration, setPendingRegistration] = useState<null | 'individual' | 'organization'>(null);
@@ -901,6 +903,14 @@ function App() {
       return true;
   };
 
+  useEffect(() => {
+    const orgId = currentUser?.accountType === 'organization' ? currentUser.id : '';
+    if (!orgId) { setOrgPendingCount(0); return; }
+    let live = true;
+    void api.getPendingSaccoRequests(orgId).then(rows => { if (live) setOrgPendingCount(rows.length); });
+    return () => { live = false; };
+  }, [currentUser?.id, currentUser?.accountType, isSideMenuOpen, currentPage]);
+
   const handleUpdateProviderAdmin = async (provider: ServiceProvider) => {
       const saved = await api.updateProvider(provider);
       setProviders(prev => prev.map(p => p.id === saved.id ? saved : p));
@@ -1427,6 +1437,7 @@ function App() {
         isSuperAdmin={isSuperAdmin} 
         onLogout={handleLogout} 
         onOpenCompleteSignUp={handleOpenCompleteSignUp}
+        orgPendingCount={orgPendingCount}
         onOpenSecurity={() => (totpEnabled ? alert('The authenticator app is already on for this account.') : setShowAuthenticator(true))}
         onUpdateUser={(updated) => {
             setCurrentUser(updated);
