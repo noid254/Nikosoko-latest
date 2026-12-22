@@ -19,14 +19,17 @@ const call = async (path: string, options: RequestInit = {}) => {
   return data;
 };
 
-// The kinds the ledger knows. A boda boda, a delivery van or a car is a vehicle, and its plate is its serial.
-export type AssetKind = 'vehicle' | 'tool' | 'electronics' | 'other';
+// The kinds the ledger knows. A boda boda, a delivery van or a car is a vehicle, and its plate is its serial. A pet tag or
+// a key holder has no serial of its own, so the app makes a code for it.
+export type AssetKind = 'vehicle' | 'tool' | 'electronics' | 'pet' | 'keys' | 'other';
 
 export const KINDS: { key: AssetKind; label: string; hint: string }[] = [
   { key: 'vehicle', label: 'Vehicle', hint: 'Motorbike, van, car, tuk-tuk' },
   { key: 'tool', label: 'Tool / machine', hint: 'Drill, welder, CNC, printer' },
   { key: 'electronics', label: 'Electronics', hint: 'Phone, laptop, TV' },
-  { key: 'other', label: 'Other', hint: 'Anything with a serial number' },
+  { key: 'pet', label: 'Pet', hint: 'A tag on a collar' },
+  { key: 'keys', label: 'Keys', hint: 'A key holder or tag' },
+  { key: 'other', label: 'Other', hint: 'Anything else worth a page' },
 ];
 
 export const kindLabel = (k: AssetKind): string => KINDS.find((x) => x.key === k)?.label ?? 'Other';
@@ -41,7 +44,18 @@ export interface Asset {
   notes: string;
   verification: 'unverified' | 'verified';
   source: 'self' | 'receipt';
+  serial_is_code?: boolean; // the serial is a code the app made, for an item with none of its own
+  page_public?: boolean;
   created_at: string;
+}
+
+// The item's own page: a link that is never its serial or IMEI, a sticker to print with its QR, and whether the page
+// shows the item's details (public) or only that it has an owner (private).
+export interface AssetPage {
+  link: string;
+  sticker: string;
+  qr: string;
+  public: boolean;
 }
 
 export interface AssetEvent {
@@ -58,7 +72,7 @@ export interface AssetInput {
   name: string;
   make_model?: string;
   year?: string;
-  serial: string;
+  serial: string; // may be empty for anything but a vehicle: the app then makes a code
   notes?: string;
   consent_show_name: boolean; // the owner agrees their name or nickname is shown to people who check this item
 }
@@ -77,3 +91,12 @@ export const getAsset = (id: string): Promise<{ asset: Asset; history: AssetEven
 
 // Before buying: is this serial number or plate registered, and to whom?
 export const checkSerial = (serial: string): Promise<OwnershipCheck> => call(`/assets/check?serial=${encodeURIComponent(serial)}`);
+
+export const getAssetPage = (id: string): Promise<{ page: AssetPage }> => call(`/assets/${encodeURIComponent(id)}/page`);
+
+export const setAssetPagePublic = (id: string, isPublic: boolean): Promise<{ page: AssetPage }> =>
+  call(`/assets/${encodeURIComponent(id)}/page`, { method: 'PUT', body: JSON.stringify({ public: isPublic }) });
+
+// A new code: the old link and any sticker printed with it stop working at once.
+export const newAssetPageCode = (id: string): Promise<{ page: AssetPage }> =>
+  call(`/assets/${encodeURIComponent(id)}/page/new-code`, { method: 'POST' });
