@@ -46,6 +46,8 @@ export interface Asset {
   source: 'self' | 'receipt';
   serial_is_code?: boolean; // the serial is a code the app made, for an item with none of its own
   page_public?: boolean;
+  lost_at?: string | null; // set while the owner has marked it lost
+  lost_note?: string;
   created_at: string;
 }
 
@@ -79,7 +81,7 @@ export interface AssetInput {
 
 export interface OwnershipCheck {
   registered: boolean;
-  matches: { kind: AssetKind; name: string; verified: boolean; owner: string; since: string }[];
+  matches: { kind: AssetKind; name: string; verified: boolean; owner: string; since: string; lost_at?: string | null; lost_note?: string }[];
 }
 
 export const getMyAssets = (): Promise<{ assets: Asset[] }> => call('/assets');
@@ -87,7 +89,19 @@ export const getMyAssets = (): Promise<{ assets: Asset[] }> => call('/assets');
 export const registerAsset = (input: AssetInput): Promise<{ asset: Asset }> =>
   call('/assets', { method: 'POST', body: JSON.stringify(input) });
 
-export const getAsset = (id: string): Promise<{ asset: Asset; history: AssetEvent[] }> => call(`/assets/${encodeURIComponent(id)}`);
+// A transfer the owner has started and not finished: waiting for their code (pending) or for the buyer (in_progress).
+export interface OpenTransfer {
+  id: string;
+  status: 'pending' | 'in_progress';
+  buyer: string; // the buyer's phone as its last digits
+  expires_at: string;
+  link?: string; // once the owner has confirmed: the buyer's link, and ways to send it again by hand
+  message?: string;
+  sms_link?: string;
+  whatsapp_link?: string;
+}
+
+export const getAsset = (id: string): Promise<{ asset: Asset; history: AssetEvent[]; transfer: OpenTransfer | null }> => call(`/assets/${encodeURIComponent(id)}`);
 
 // Before buying: is this serial number or plate registered, and to whom?
 export const checkSerial = (serial: string): Promise<OwnershipCheck> => call(`/assets/check?serial=${encodeURIComponent(serial)}`);
@@ -100,3 +114,129 @@ export const setAssetPagePublic = (id: string, isPublic: boolean): Promise<{ pag
 // A new code: the old link and any sticker printed with it stop working at once.
 export const newAssetPageCode = (id: string): Promise<{ page: AssetPage }> =>
   call(`/assets/${encodeURIComponent(id)}/page/new-code`, { method: 'POST' });
+
+// Lost and found. Only the owner can mark an item; while it is lost it cannot change hands.
+export const markLost = (id: string, note: string): Promise<{ asset: Asset }> =>
+  call(`/assets/${encodeURIComponent(id)}/lost`, { method: 'POST', body: JSON.stringify({ note }) });
+
+export const markFound = (id: string): Promise<{ asset: Asset }> => call(`/assets/${encodeURIComponent(id)}/found`, { method: 'POST' });
+
+// Messages to an item's owner. Neither side is ever shown the other's phone number.
+export interface PageInfo {
+  kind: AssetKind;
+  label: string;
+  verified: boolean;
+  owner: string;
+  lost_at: string | null;
+  lost_note: string;
+}
+
+export interface Conversation {
+  id: string;
+  role: 'owner' | 'writer';
+  item_kind: AssetKind;
+  item_label: string;
+  other: string;
+  last_at: string;
+  messages: { mine: boolean; text: string; at: string }[];
+}
+
+export const getPageInfo = (code: string): Promise<{ item: PageInfo }> => call(`/assets/page-info?page=${encodeURIComponent(code)}`);
+
+export const messageOwner = (target: { serial?: string; page?: string }, text: string): Promise<{ conversation_id: string }> =>
+  call('/assets/message', { method: 'POST', body: JSON.stringify({ ...target, text }) });
+
+export const getConversations = (): Promise<{ conversations: Conversation[] }> => call('/asset-messages');
+
+export const replyTo = (conversationId: string, text: string): Promise<{ sent: boolean }> =>
+  call(`/asset-messages/${encodeURIComponent(conversationId)}`, { method: 'POST', body: JSON.stringify({ text }) });
+
+// Use or hire. The owner offers an item with its type, price, days and hours, and area; people nearby find it by type.
+// Only the area and a point rounded to about a kilometre are kept, never the item's exact place.
+export const HIRE_TYPES: { key: string; label: string }[] = [
+  { key: 'printer', label: 'Printer' },
+  { key: '3d_printer', label: '3D printer' },
+  { key: 'photocopier', label: 'Photocopier' },
+  { key: 'drill', label: 'Drill' },
+  { key: 'welder', label: 'Welder' },
+  { key: 'generator', label: 'Generator' },
+  { key: 'sewing_machine', label: 'Sewing machine' },
+  { key: 'projector', label: 'Projector' },
+  { key: 'camera', label: 'Camera' },
+  { key: 'tractor', label: 'Tractor' },
+  { key: 'ladder', label: 'Ladder' },
+  { key: 'other', label: 'Other' },
+];
+
+export interface HireOffer {
+  type: string;
+  type_label: string;
+  title: string;
+  price: number | null;
+  price_unit: 'hour' | 'day' | 'job' | 'page';
+  days: number[];
+  from: string;
+  to: string;
+  hours_text: string;
+  open_now: boolean;
+  area: string;
+  has_location: boolean;
+  note: string;
+  available: boolean;
+}
+
+export interface HireInput {
+  type: string;
+  price: number | null;
+  price_unit: string;
+  days: number[];
+  from: string;
+  to: string;
+  area: string;
+  lat?: number;
+  lng?: number;
+  note: string;
+  available: boolean;
+}
+
+export interface NearbyOffer extends HireOffer {
+  owner: string;
+  distance_km: number | null;
+  mine: boolean;
+  page: string | null;
+  page_link: string | null;
+}
+
+export const getHire = (id: string): Promise<{ offer: HireOffer | null }> => call(`/assets/${encodeURIComponent(id)}/hire`);
+
+export const setHire = (id: string, input: HireInput): Promise<{ offer: HireOffer }> =>
+  call(`/assets/${encodeURIComponent(id)}/hire`, { method: 'PUT', body: JSON.stringify(input) });
+
+export const stopHire = (id: string): Promise<{ offer: null }> => call(`/assets/${encodeURIComponent(id)}/hire`, { method: 'DELETE' });
+
+export const findNearby = (type: string, here: { lat: number; lng: number } | null): Promise<{ offers: NearbyOffer[] }> => {
+  const q = new URLSearchParams();
+  if (type) q.set('type', type);
+  if (here) {
+    q.set('lat', String(here.lat));
+    q.set('lng', String(here.lng));
+  }
+  return call(`/hire/nearby?${q.toString()}`);
+};
+
+// Handing an item over (sell or give): the owner types the new owner's phone and confirms with a code sent to their own
+// phone; the new owner then accepts on their own link with a code to theirs. Only then does the item move.
+export const startTransfer = (id: string, buyerPhone: string): Promise<{ transfer: { id: string; status: string; buyer: string; expires_at: string }; code_sent: boolean }> =>
+  call(`/assets/${encodeURIComponent(id)}/transfer`, { method: 'POST', body: JSON.stringify({ buyer_phone: buyerPhone }) });
+
+export const resendTransferCode = (transferId: string): Promise<{ code_sent: boolean }> =>
+  call(`/transfers/${encodeURIComponent(transferId)}/code`, { method: 'POST' });
+
+export const confirmTransfer = (
+  transferId: string,
+  code: string,
+): Promise<{ status: string; link: string; message: string; sms: 'sent' | 'failed' | 'not_configured'; sms_link: string; whatsapp_link: string }> =>
+  call(`/transfers/${encodeURIComponent(transferId)}/confirm`, { method: 'POST', body: JSON.stringify({ code }) });
+
+export const cancelTransfer = (transferId: string): Promise<{ status: string }> =>
+  call(`/transfers/${encodeURIComponent(transferId)}/cancel`, { method: 'POST' });
