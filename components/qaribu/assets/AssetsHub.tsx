@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AlertTriangle, ArrowLeft, BadgeCheck, ExternalLink, MessageCircle, Printer, QrCode, X } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, BadgeCheck, ExternalLink, MapPin, MessageCircle, Printer, QrCode, X } from 'lucide-react';
 import { markQaribuUsed } from '../../../services/qaribuPrefetch';
 import * as api from '../../../services/assetsApi';
 
@@ -11,12 +11,13 @@ interface AssetsHubProps {
   onBack: () => void;
 }
 
-type TabKey = 'mine' | 'add' | 'check' | 'messages';
+type TabKey = 'mine' | 'add' | 'check' | 'nearby' | 'messages';
 
 const TABS: { key: TabKey; label: string }[] = [
-  { key: 'mine', label: 'My assets' },
+  { key: 'mine', label: 'Mine' },
   { key: 'add', label: 'Add' },
   { key: 'check', label: 'Check' },
+  { key: 'nearby', label: 'Nearby' },
   { key: 'messages', label: 'Messages' },
 ];
 
@@ -29,6 +30,8 @@ const EVENT_LABEL: Record<string, string> = {
   page_code_replaced: 'New QR code made',
   reported_lost: 'Marked lost',
   reported_found: 'Marked found',
+  offered_for_hire: 'Offered to use or hire',
+  hire_stopped: 'Stopped offering it',
 };
 
 // What the serial is called for each kind of item.
@@ -92,7 +95,7 @@ const AssetsHub: React.FC<AssetsHubProps> = ({ startItemCode, isAuthenticated, o
                   role="tab"
                   aria-selected={tab === t.key}
                   onClick={() => setTab(t.key)}
-                  className={`flex-1 text-sm font-semibold py-2 rounded-md ${tab === t.key ? 'bg-white text-ink shadow' : 'text-neutral-600'}`}
+                  className={`flex-1 text-xs font-semibold py-2 rounded-md ${tab === t.key ? 'bg-white text-ink shadow' : 'text-neutral-600'}`}
                 >
                   {t.label}
                 </button>
@@ -111,6 +114,7 @@ const AssetsHub: React.FC<AssetsHubProps> = ({ startItemCode, isAuthenticated, o
               />
             )}
             {tab === 'check' && <CheckSerial />}
+            {tab === 'nearby' && <Nearby />}
             {tab === 'messages' && <Messages startItemCode={startItemCode ?? null} />}
           </>
         )}
@@ -370,6 +374,7 @@ const AssetDetail: React.FC<{ asset: api.Asset; onClose: () => void; onChanged: 
         {asset.notes && <p className="text-sm text-neutral-700">{asset.notes}</p>}
         <LostOrFound asset={asset} onChanged={onChanged} />
         <ItemPage assetId={asset.id} />
+        {!asset.lost_at && <HireOffer assetId={asset.id} kind={asset.kind} />}
         <div>
           <p className="text-sm font-semibold text-neutral-800 mb-2">History</p>
           {error && <p className="text-red-500 text-sm">{error}</p>}
@@ -691,6 +696,290 @@ const Thread: React.FC<{ conversation: api.Conversation; onSent: () => void }> =
       <button type="button" disabled={!text.trim() || busy} onClick={send} className="w-full bg-ink text-white font-semibold py-2 rounded-lg text-sm disabled:opacity-50">
         {busy ? 'Sending…' : 'Send'}
       </button>
+    </div>
+  );
+};
+
+const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const UNITS: { key: string; label: string }[] = [
+  { key: 'hour', label: 'per hour' },
+  { key: 'day', label: 'per day' },
+  { key: 'job', label: 'per job' },
+  { key: 'page', label: 'per page' },
+];
+
+// The phone's location, asked only when the person taps for it. It is rounded on the server and never shown to anyone.
+const askLocation = (): Promise<{ lat: number; lng: number }> =>
+  new Promise((resolve, reject) => {
+    if (!navigator.geolocation) return reject(new Error('This phone cannot share its location.'));
+    navigator.geolocation.getCurrentPosition(
+      (p) => resolve({ lat: p.coords.latitude, lng: p.coords.longitude }),
+      () => reject(new Error('Location was not shared. You can still name the area.')),
+      { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 },
+    );
+  });
+
+// Offer an item to use or hire: its type, price, days and hours, and the area it is in.
+const HireOffer: React.FC<{ assetId: string; kind: api.AssetKind }> = ({ assetId, kind }) => {
+  const [offer, setOffer] = useState<api.HireOffer | null | undefined>(undefined);
+  const [editing, setEditing] = useState(false);
+  const [type, setType] = useState(kind === 'electronics' ? 'printer' : 'drill');
+  const [price, setPrice] = useState('');
+  const [unit, setUnit] = useState('hour');
+  const [days, setDays] = useState<number[]>([1, 2, 3, 4, 5]);
+  const [from, setFrom] = useState('09:00');
+  const [to, setTo] = useState('17:00');
+  const [area, setArea] = useState('');
+  const [here, setHere] = useState<{ lat: number; lng: number } | null>(null);
+  const [note, setNote] = useState('');
+  const [available, setAvailable] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    api
+      .getHire(assetId)
+      .then((r) => setOffer(r.offer))
+      .catch((err: Error) => {
+        setOffer(null);
+        setError(err.message);
+      });
+  }, [assetId]);
+
+  const startEdit = () => {
+    if (offer) {
+      setType(offer.type);
+      setPrice(offer.price === null ? '' : String(offer.price));
+      setUnit(offer.price_unit);
+      setDays(offer.days);
+      setFrom(offer.from);
+      setTo(offer.to);
+      setArea(offer.area);
+      setNote(offer.note);
+      setAvailable(offer.available);
+    }
+    setEditing(true);
+  };
+
+  const save = () => {
+    setBusy(true);
+    setError('');
+    api
+      .setHire(assetId, { type, price: price.trim() === '' ? null : Number(price), price_unit: unit, days, from, to, area, note, available, ...(here ?? {}) })
+      .then((r) => {
+        setOffer(r.offer);
+        setEditing(false);
+      })
+      .catch((err: Error) => setError(err.message))
+      .finally(() => setBusy(false));
+  };
+
+  const stop = () => {
+    setBusy(true);
+    setError('');
+    api
+      .stopHire(assetId)
+      .then(() => {
+        setOffer(null);
+        setEditing(false);
+      })
+      .catch((err: Error) => setError(err.message))
+      .finally(() => setBusy(false));
+  };
+
+  const field = 'w-full border border-neutral-300 rounded-lg px-3 py-2 text-sm';
+  if (offer === undefined) return null;
+
+  if (!editing)
+    return (
+      <div className="border border-neutral-200 rounded-xl p-3 space-y-2">
+        <p className="text-sm font-semibold text-neutral-800">Use or hire</p>
+        {offer ? (
+          <>
+            <p className="text-sm text-neutral-700">{offer.type_label} · {offer.hours_text}</p>
+            <p className="text-sm text-neutral-700">{offer.area}{offer.price !== null ? ` · KES ${offer.price.toLocaleString('en-KE')} per ${offer.price_unit}` : ' · price on request'}</p>
+            {!offer.available && <p className="text-xs text-amber-700">Shown as not available at the moment.</p>}
+            <button type="button" onClick={startEdit} className="w-full border border-neutral-300 rounded-lg py-2 text-sm font-semibold">Change the offer</button>
+          </>
+        ) : (
+          <>
+            <p className="text-xs text-neutral-600">Let people nearby find this item and ask to use or hire it, for example a printer Monday to Friday, 9 to 5.</p>
+            <button type="button" onClick={startEdit} className="w-full bg-ink text-white rounded-lg py-2 text-sm font-semibold">Offer it to use or hire</button>
+          </>
+        )}
+        {error && <p className="text-red-500 text-sm">{error}</p>}
+      </div>
+    );
+
+  return (
+    <div className="border border-neutral-200 rounded-xl p-3 space-y-3">
+      <p className="text-sm font-semibold text-neutral-800">Offer it to use or hire</p>
+      <label className="block">
+        <span className="text-xs font-semibold text-neutral-700">What is it?</span>
+        <select className={field} value={type} onChange={(e) => setType(e.target.value)}>
+          {api.HIRE_TYPES.map((t) => (
+            <option key={t.key} value={t.key}>{t.label}</option>
+          ))}
+        </select>
+      </label>
+      <div className="grid grid-cols-2 gap-2">
+        <label className="block">
+          <span className="text-xs font-semibold text-neutral-700">Price (KES)</span>
+          <input className={field} inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value.replace(/[^0-9.]/g, ''))} placeholder="Leave empty to ask" />
+        </label>
+        <label className="block">
+          <span className="text-xs font-semibold text-neutral-700">Charged</span>
+          <select className={field} value={unit} onChange={(e) => setUnit(e.target.value)}>
+            {UNITS.map((u) => (
+              <option key={u.key} value={u.key}>{u.label}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <div>
+        <span className="text-xs font-semibold text-neutral-700">Days</span>
+        <div className="flex flex-wrap gap-1 mt-1">
+          {DAYS.map((d, i) => (
+            <button
+              key={d}
+              type="button"
+              aria-pressed={days.includes(i)}
+              onClick={() => setDays((prev) => (prev.includes(i) ? prev.filter((x) => x !== i) : [...prev, i].sort()))}
+              className={`px-2 py-1 rounded-md text-xs font-semibold border ${days.includes(i) ? 'bg-ink text-white border-ink' : 'border-neutral-300 text-neutral-700'}`}
+            >
+              {d}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        <label className="block">
+          <span className="text-xs font-semibold text-neutral-700">Opens</span>
+          <input type="time" className={field} value={from} onChange={(e) => setFrom(e.target.value)} />
+        </label>
+        <label className="block">
+          <span className="text-xs font-semibold text-neutral-700">Closes</span>
+          <input type="time" className={field} value={to} onChange={(e) => setTo(e.target.value)} />
+        </label>
+      </div>
+      <label className="block">
+        <span className="text-xs font-semibold text-neutral-700">Area</span>
+        <input className={field} value={area} maxLength={60} onChange={(e) => setArea(e.target.value)} placeholder="e.g. Kahawa West, near the stage" />
+      </label>
+      <button
+        type="button"
+        onClick={() =>
+          askLocation()
+            .then(setHere)
+            .catch((err: Error) => setError(err.message))
+        }
+        className="flex items-center gap-1 text-xs font-semibold text-ink underline"
+      >
+        <MapPin className="w-4 h-4" aria-hidden="true" /> {here ? 'Location added (shown only as distance, to about 1 km)' : 'Add my location so people nearby find it'}
+      </button>
+      <label className="block">
+        <span className="text-xs font-semibold text-neutral-700">Note</span>
+        <input className={field} value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} placeholder="Optional, e.g. A4 and A3, bring your own paper" />
+      </label>
+      <label className="flex items-center gap-2 text-sm text-neutral-700">
+        <input type="checkbox" checked={available} onChange={(e) => setAvailable(e.target.checked)} /> Available now
+      </label>
+      {error && <p className="text-red-500 text-sm">{error}</p>}
+      <div className="flex gap-2">
+        <button type="button" disabled={busy || days.length === 0 || area.trim().length < 2} onClick={save} className="flex-1 bg-ink text-white rounded-lg py-2 text-sm font-semibold disabled:opacity-50">
+          {busy ? 'Saving…' : 'Save offer'}
+        </button>
+        {offer ? (
+          <button type="button" disabled={busy} onClick={stop} className="flex-1 border border-red-200 text-red-700 rounded-lg py-2 text-sm font-semibold">Stop offering</button>
+        ) : (
+          <button type="button" onClick={() => setEditing(false)} className="flex-1 border border-neutral-300 rounded-lg py-2 text-sm font-semibold">Cancel</button>
+        )}
+      </div>
+    </div>
+  );
+};
+
+// Tools and machines offered nearby, by type, nearest first.
+const Nearby: React.FC = () => {
+  const [type, setType] = useState('');
+  const [here, setHere] = useState<{ lat: number; lng: number } | null>(null);
+  const [list, setList] = useState<api.NearbyOffer[] | null>(null);
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [writing, setWriting] = useState<string | null>(null);
+
+  const search = (where: { lat: number; lng: number } | null = here) => {
+    setBusy(true);
+    setError('');
+    api
+      .findNearby(type, where)
+      .then((r) => setList(r.offers))
+      .catch((err: Error) => setError(err.message))
+      .finally(() => setBusy(false));
+  };
+
+  useEffect(() => {
+    search();
+  }, [type]);
+
+  return (
+    <div className="space-y-3">
+      <div className="bg-white rounded-2xl shadow-card p-4 space-y-2">
+        <p className="text-sm text-neutral-700">Find a printer, 3D printer, drill, tractor or other machine people near you offer to use or hire.</p>
+        <select className="w-full border border-neutral-300 rounded-lg px-3 py-2 text-sm" value={type} onChange={(e) => setType(e.target.value)}>
+          <option value="">All kinds</option>
+          {api.HIRE_TYPES.map((t) => (
+            <option key={t.key} value={t.key}>{t.label}</option>
+          ))}
+        </select>
+        <button
+          type="button"
+          onClick={() =>
+            askLocation()
+              .then((p) => {
+                setHere(p);
+                search(p);
+              })
+              .catch((err: Error) => setError(err.message))
+          }
+          className="flex items-center gap-1 text-xs font-semibold text-ink underline"
+        >
+          <MapPin className="w-4 h-4" aria-hidden="true" /> {here ? 'Sorted by distance from you' : 'Use my location to sort by distance'}
+        </button>
+      </div>
+      {error && <p className="text-red-500 text-sm text-center">{error}</p>}
+      {busy && !list && <p className="text-center text-neutral-500">Loading…</p>}
+      {list && list.length === 0 && <div className="bg-white rounded-2xl shadow-card p-6 text-center text-sm text-neutral-600">Nothing offered yet for this kind. You can offer your own from its details in Mine.</div>}
+      {list?.map((o, i) => (
+        <div key={i} className="bg-white rounded-2xl shadow-card p-4 space-y-1">
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-2xs font-semibold uppercase tracking-wide text-neutral-500">{o.type_label}</p>
+              <p className="font-semibold text-neutral-900 truncate">{o.title}</p>
+            </div>
+            {o.distance_km !== null && <span className="text-xs font-semibold text-neutral-700 whitespace-nowrap">{o.distance_km} km</span>}
+          </div>
+          <p className="text-sm text-neutral-700">{o.area}{o.owner ? ` · ${o.owner}` : ''}</p>
+          <p className="text-sm text-neutral-700">
+            {o.hours_text} · {!o.available ? <span className="text-amber-700">not available now</span> : o.open_now ? <span className="text-brand-700 font-semibold">open now</span> : 'closed now'}
+          </p>
+          <p className="text-sm text-neutral-700">{o.price !== null ? `KES ${o.price.toLocaleString('en-KE')} per ${o.price_unit}` : 'Ask the owner for the price'}</p>
+          {o.note && <p className="text-xs text-neutral-500">{o.note}</p>}
+          {o.mine ? (
+            <p className="text-xs text-neutral-500">This is your offer.</p>
+          ) : (
+            <div className="flex gap-3 pt-1">
+              {o.page_link && (
+                <a href={o.page_link} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-ink underline">View page</a>
+              )}
+              {o.page && writing !== o.page && (
+                <button type="button" onClick={() => setWriting(o.page)} className="text-xs font-semibold text-ink underline">Message the owner</button>
+              )}
+            </div>
+          )}
+          {o.page && writing === o.page && <WriteToOwner target={{ page: o.page }} />}
+        </div>
+      ))}
     </div>
   );
 };

@@ -138,3 +138,76 @@ export const getConversations = (): Promise<{ conversations: Conversation[] }> =
 
 export const replyTo = (conversationId: string, text: string): Promise<{ sent: boolean }> =>
   call(`/asset-messages/${encodeURIComponent(conversationId)}`, { method: 'POST', body: JSON.stringify({ text }) });
+
+// Use or hire. The owner offers an item with its type, price, days and hours, and area; people nearby find it by type.
+// Only the area and a point rounded to about a kilometre are kept, never the item's exact place.
+export const HIRE_TYPES: { key: string; label: string }[] = [
+  { key: 'printer', label: 'Printer' },
+  { key: '3d_printer', label: '3D printer' },
+  { key: 'photocopier', label: 'Photocopier' },
+  { key: 'drill', label: 'Drill' },
+  { key: 'welder', label: 'Welder' },
+  { key: 'generator', label: 'Generator' },
+  { key: 'sewing_machine', label: 'Sewing machine' },
+  { key: 'projector', label: 'Projector' },
+  { key: 'camera', label: 'Camera' },
+  { key: 'tractor', label: 'Tractor' },
+  { key: 'ladder', label: 'Ladder' },
+  { key: 'other', label: 'Other' },
+];
+
+export interface HireOffer {
+  type: string;
+  type_label: string;
+  title: string;
+  price: number | null;
+  price_unit: 'hour' | 'day' | 'job' | 'page';
+  days: number[];
+  from: string;
+  to: string;
+  hours_text: string;
+  open_now: boolean;
+  area: string;
+  has_location: boolean;
+  note: string;
+  available: boolean;
+}
+
+export interface HireInput {
+  type: string;
+  price: number | null;
+  price_unit: string;
+  days: number[];
+  from: string;
+  to: string;
+  area: string;
+  lat?: number;
+  lng?: number;
+  note: string;
+  available: boolean;
+}
+
+export interface NearbyOffer extends HireOffer {
+  owner: string;
+  distance_km: number | null;
+  mine: boolean;
+  page: string | null;
+  page_link: string | null;
+}
+
+export const getHire = (id: string): Promise<{ offer: HireOffer | null }> => call(`/assets/${encodeURIComponent(id)}/hire`);
+
+export const setHire = (id: string, input: HireInput): Promise<{ offer: HireOffer }> =>
+  call(`/assets/${encodeURIComponent(id)}/hire`, { method: 'PUT', body: JSON.stringify(input) });
+
+export const stopHire = (id: string): Promise<{ offer: null }> => call(`/assets/${encodeURIComponent(id)}/hire`, { method: 'DELETE' });
+
+export const findNearby = (type: string, here: { lat: number; lng: number } | null): Promise<{ offers: NearbyOffer[] }> => {
+  const q = new URLSearchParams();
+  if (type) q.set('type', type);
+  if (here) {
+    q.set('lat', String(here.lat));
+    q.set('lng', String(here.lng));
+  }
+  return call(`/hire/nearby?${q.toString()}`);
+};
