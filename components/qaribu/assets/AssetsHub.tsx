@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AlertTriangle, ArrowLeft, BadgeCheck, ExternalLink, MapPin, MessageCircle, Printer, QrCode, X } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, ArrowRightLeft, BadgeCheck, ExternalLink, MapPin, MessageCircle, Printer, QrCode, X } from 'lucide-react';
 import { markQaribuUsed } from '../../../services/qaribuPrefetch';
 import * as api from '../../../services/assetsApi';
 
@@ -337,13 +337,20 @@ const CheckSerial: React.FC = () => {
 
 const AssetDetail: React.FC<{ asset: api.Asset; onClose: () => void; onChanged: (a: api.Asset) => void }> = ({ asset, onClose, onChanged }) => {
   const [history, setHistory] = useState<api.AssetEvent[] | null>(null);
+  const [transfer, setTransfer] = useState<api.OpenTransfer | null | undefined>(undefined);
   const [error, setError] = useState('');
 
-  useEffect(() => {
+  const reload = () =>
     api
       .getAsset(asset.id)
-      .then((r) => setHistory(r.history))
+      .then((r) => {
+        setHistory(r.history);
+        setTransfer(r.transfer ?? null);
+      })
       .catch((err: Error) => setError(err.message));
+
+  useEffect(() => {
+    reload();
   }, [asset.id, asset.lost_at]);
 
   const who = (e: api.AssetEvent) => {
@@ -375,6 +382,7 @@ const AssetDetail: React.FC<{ asset: api.Asset; onClose: () => void; onChanged: 
         <LostOrFound asset={asset} onChanged={onChanged} />
         <ItemPage assetId={asset.id} />
         {!asset.lost_at && <HireOffer assetId={asset.id} kind={asset.kind} />}
+        {!asset.lost_at && transfer !== undefined && <Handover assetId={asset.id} open={transfer} onChanged={reload} />}
         <div>
           <p className="text-sm font-semibold text-neutral-800 mb-2">History</p>
           {error && <p className="text-red-500 text-sm">{error}</p>}
@@ -981,6 +989,102 @@ const Nearby: React.FC = () => {
         </div>
       ))}
     </div>
+  );
+};
+
+// Selling or giving an item away. The owner types the new owner's phone and confirms with a code sent to their own phone.
+// The new owner then accepts on their own link, with a code sent to theirs; only then does the item move, with its page
+// and sticker. It lapses after 7 days, and the owner can cancel it before the new owner accepts.
+const Handover: React.FC<{ assetId: string; open: api.OpenTransfer | null; onChanged: () => void }> = ({ assetId, open, onChanged }) => {
+  const [starting, setStarting] = useState(false);
+  const [phone, setPhone] = useState('');
+  const [code, setCode] = useState('');
+  const [sent, setSent] = useState<{ link: string; sms: string; sms_link: string; whatsapp_link: string } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [note, setNote] = useState('');
+
+  const run = <T,>(p: Promise<T>, then: (r: T) => void) => {
+    setBusy(true);
+    setError('');
+    setNote('');
+    p.then(then)
+      .catch((err: Error) => setError(err.message))
+      .finally(() => setBusy(false));
+  };
+
+  const field = 'w-full border border-neutral-300 rounded-lg px-3 py-2 text-sm';
+  const shareLinks = (l: { link?: string; sms_link?: string; whatsapp_link?: string }) => (
+    <div className="grid grid-cols-2 gap-2">
+      {l.sms_link && <a href={l.sms_link} className="text-center border border-neutral-300 rounded-lg py-2 text-sm font-semibold">Send by SMS</a>}
+      {l.whatsapp_link && <a href={l.whatsapp_link} target="_blank" rel="noopener noreferrer" className="text-center border border-neutral-300 rounded-lg py-2 text-sm font-semibold">Send on WhatsApp</a>}
+    </div>
+  );
+
+  const box = (body: React.ReactNode) => (
+    <div className="border border-neutral-200 rounded-xl p-3 space-y-2">
+      <p className="text-sm font-semibold text-neutral-800 flex items-center gap-1"><ArrowRightLeft className="w-4 h-4" aria-hidden="true" /> Sell or give it away</p>
+      {body}
+      {note && <p className="text-xs text-brand-700">{note}</p>}
+      {error && <p className="text-red-500 text-sm">{error}</p>}
+    </div>
+  );
+
+  if (sent)
+    return box(
+      <>
+        <p className="text-sm text-neutral-700">{sent.sms === 'sent' ? 'We texted the new owner a link to accept it.' : 'Send the new owner this link so they can accept it.'} It lapses in 7 days.</p>
+        {shareLinks(sent)}
+        <button type="button" onClick={() => { setSent(null); onChanged(); }} className="w-full text-xs font-semibold underline">Done</button>
+      </>,
+    );
+
+  if (open?.status === 'pending')
+    return box(
+      <>
+        <p className="text-sm text-neutral-700">To the phone ending {open.buyer}. Enter the code we sent to your phone to send it.</p>
+        <input className={`${field} tracking-widest text-center`} inputMode="numeric" maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} placeholder="6-digit code" />
+        <button type="button" disabled={busy || code.length !== 6} onClick={() => run(api.confirmTransfer(open.id, code), (r) => { setCode(''); setSent(r); })} className="w-full bg-ink text-white rounded-lg py-2 text-sm font-semibold disabled:opacity-50">
+          {busy ? 'Checking…' : 'Confirm and send'}
+        </button>
+        <div className="flex justify-between">
+          <button type="button" disabled={busy} onClick={() => run(api.resendTransferCode(open.id), () => setNote('A new code is on its way.'))} className="text-xs font-semibold underline">Send the code again</button>
+          <button type="button" disabled={busy} onClick={() => run(api.cancelTransfer(open.id), onChanged)} className="text-xs font-semibold text-red-700 underline">Cancel</button>
+        </div>
+      </>,
+    );
+
+  if (open?.status === 'in_progress')
+    return box(
+      <>
+        <p className="text-sm text-neutral-700">Waiting for the phone ending {open.buyer} to accept, until {day(open.expires_at)}. The item stays yours until they do.</p>
+        {shareLinks(open)}
+        <button type="button" disabled={busy} onClick={() => run(api.cancelTransfer(open.id), onChanged)} className="w-full border border-red-200 text-red-700 rounded-lg py-2 text-sm font-semibold">Cancel the handover</button>
+      </>,
+    );
+
+  if (!starting)
+    return box(
+      <>
+        <p className="text-xs text-neutral-600">Hand it to a new owner by their phone number. They accept with a code on their phone, and the item, its history, page and sticker go to them.</p>
+        <button type="button" onClick={() => setStarting(true)} className="w-full border border-neutral-300 rounded-lg py-2 text-sm font-semibold">Start a handover</button>
+      </>,
+    );
+
+  return box(
+    <>
+      <label className="block">
+        <span className="text-xs font-semibold text-neutral-700">New owner's phone number</span>
+        <input className={field} type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="e.g. 0712 345 678" />
+      </label>
+      <p className="text-2xs text-neutral-500">We send a code to your own phone first, to check it is you.</p>
+      <div className="flex gap-2">
+        <button type="button" disabled={busy || phone.replace(/\D/g, '').length < 9} onClick={() => run(api.startTransfer(assetId, phone), (r) => { setStarting(false); setPhone(''); if (!r.code_sent) setNote('A code was sent a moment ago; use that one or wait a few minutes.'); onChanged(); })} className="flex-1 bg-ink text-white rounded-lg py-2 text-sm font-semibold disabled:opacity-50">
+          {busy ? 'Starting…' : 'Send me the code'}
+        </button>
+        <button type="button" onClick={() => setStarting(false)} className="flex-1 border border-neutral-300 rounded-lg py-2 text-sm font-semibold">Cancel</button>
+      </div>
+    </>,
   );
 };
 

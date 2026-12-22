@@ -89,7 +89,19 @@ export const getMyAssets = (): Promise<{ assets: Asset[] }> => call('/assets');
 export const registerAsset = (input: AssetInput): Promise<{ asset: Asset }> =>
   call('/assets', { method: 'POST', body: JSON.stringify(input) });
 
-export const getAsset = (id: string): Promise<{ asset: Asset; history: AssetEvent[] }> => call(`/assets/${encodeURIComponent(id)}`);
+// A transfer the owner has started and not finished: waiting for their code (pending) or for the buyer (in_progress).
+export interface OpenTransfer {
+  id: string;
+  status: 'pending' | 'in_progress';
+  buyer: string; // the buyer's phone as its last digits
+  expires_at: string;
+  link?: string; // once the owner has confirmed: the buyer's link, and ways to send it again by hand
+  message?: string;
+  sms_link?: string;
+  whatsapp_link?: string;
+}
+
+export const getAsset = (id: string): Promise<{ asset: Asset; history: AssetEvent[]; transfer: OpenTransfer | null }> => call(`/assets/${encodeURIComponent(id)}`);
 
 // Before buying: is this serial number or plate registered, and to whom?
 export const checkSerial = (serial: string): Promise<OwnershipCheck> => call(`/assets/check?serial=${encodeURIComponent(serial)}`);
@@ -211,3 +223,20 @@ export const findNearby = (type: string, here: { lat: number; lng: number } | nu
   }
   return call(`/hire/nearby?${q.toString()}`);
 };
+
+// Handing an item over (sell or give): the owner types the new owner's phone and confirms with a code sent to their own
+// phone; the new owner then accepts on their own link with a code to theirs. Only then does the item move.
+export const startTransfer = (id: string, buyerPhone: string): Promise<{ transfer: { id: string; status: string; buyer: string; expires_at: string }; code_sent: boolean }> =>
+  call(`/assets/${encodeURIComponent(id)}/transfer`, { method: 'POST', body: JSON.stringify({ buyer_phone: buyerPhone }) });
+
+export const resendTransferCode = (transferId: string): Promise<{ code_sent: boolean }> =>
+  call(`/transfers/${encodeURIComponent(transferId)}/code`, { method: 'POST' });
+
+export const confirmTransfer = (
+  transferId: string,
+  code: string,
+): Promise<{ status: string; link: string; message: string; sms: 'sent' | 'failed' | 'not_configured'; sms_link: string; whatsapp_link: string }> =>
+  call(`/transfers/${encodeURIComponent(transferId)}/confirm`, { method: 'POST', body: JSON.stringify({ code }) });
+
+export const cancelTransfer = (transferId: string): Promise<{ status: string }> =>
+  call(`/transfers/${encodeURIComponent(transferId)}/cancel`, { method: 'POST' });
