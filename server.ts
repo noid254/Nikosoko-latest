@@ -417,6 +417,55 @@ async function startServer() {
     return '+' + digits;
   }
 
+  // ---------- One-time codes for the Qaribu platform ----------
+  // Qaribu (the same server's other app) has its codes for transfers, receipts and sign-in texted and checked by this
+  // server's Twilio Verify, so Twilio's keys live in one place and codes come from Twilio's own sender, which reaches
+  // Kenyan phones. Only a caller holding BRIDGE_SECRET may ask. Each phone is limited, like this app's own codes.
+  const bridgeAllowed = (req: any) => {
+    const secret = process.env.BRIDGE_SECRET || '';
+    return secret.length >= 32 && sameSecret(String(req.headers['x-bridge-secret'] || ''), secret);
+  };
+  const kenyanE164 = (raw: unknown) => {
+    const p = String(raw || '').trim();
+    return /^\+254[17]\d{8}$/.test(p) ? p : null;
+  };
+
+  app.post('/api/bridge/codes/start', async (req: any, res: any) => {
+    if (!bridgeAllowed(req)) return res.status(401).json({ error: 'not_allowed' });
+    const phone = kenyanE164(req.body?.phone);
+    if (!phone) return res.status(400).json({ error: 'invalid_phone' });
+    if (tooManyAttempts(`bridge-code-send:${phone}`, 5, 10 * 60 * 1000)) return res.status(429).json({ error: 'too_many_requests' });
+    const cfg = getTwilioConfig();
+    if (!cfg.accountSid || !cfg.authToken || !cfg.verifyServiceSid) return res.status(503).json({ error: 'verify_not_configured' });
+    try {
+      await twilio(cfg.accountSid, cfg.authToken).verify.v2.services(cfg.verifyServiceSid).verifications.create({ to: phone, channel: 'sms' });
+      console.log(`[bridge codes] code sent to …${phone.slice(-4)}`);
+      res.json({ sent: true });
+    } catch (err: any) {
+      console.error(`[bridge codes] Twilio Verify refused the code (Twilio error ${err?.code ?? 'unknown'})`);
+      res.status(502).json({ error: 'not_sent' });
+    }
+  });
+
+  app.post('/api/bridge/codes/check', async (req: any, res: any) => {
+    if (!bridgeAllowed(req)) return res.status(401).json({ error: 'not_allowed' });
+    const phone = kenyanE164(req.body?.phone);
+    const code = String(req.body?.code || '').trim();
+    if (!phone || !/^\d{4,10}$/.test(code)) return res.status(400).json({ error: 'invalid' });
+    if (tooManyAttempts(`bridge-code-check:${phone}`, 10, 10 * 60 * 1000)) return res.status(429).json({ error: 'too_many_attempts' });
+    const cfg = getTwilioConfig();
+    if (!cfg.accountSid || !cfg.authToken || !cfg.verifyServiceSid) return res.status(503).json({ error: 'verify_not_configured' });
+    try {
+      const check = await twilio(cfg.accountSid, cfg.authToken).verify.v2.services(cfg.verifyServiceSid).verificationChecks.create({ to: phone, code });
+      res.json({ ok: check.status === 'approved' });
+    } catch (err: any) {
+      // Twilio answers 404 once a code is used or has lapsed: that is a wrong code, not a fault.
+      if (err?.status === 404) return res.json({ ok: false });
+      console.error(`[bridge codes] Twilio Verify check failed (Twilio error ${err?.code ?? 'unknown'})`);
+      res.status(502).json({ error: 'not_checked' });
+    }
+  });
+
   // ---------- Authentication helpers ----------
   const last9 = (s: any) => String(s || '').replace(/\D/g, '').slice(-9);
   const SESSION_MS = 30 * 24 * 3600 * 1000;
