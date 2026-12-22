@@ -1,20 +1,23 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, BadgeCheck, ExternalLink, Printer, QrCode, X } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, BadgeCheck, ExternalLink, MessageCircle, Printer, QrCode, X } from 'lucide-react';
 import { markQaribuUsed } from '../../../services/qaribuPrefetch';
 import * as api from '../../../services/assetsApi';
 
 interface AssetsHubProps {
+  // The code of an item page someone arrived from (a scanned sticker's "Message the owner" button), if any.
+  startItemCode?: string | null;
   isAuthenticated: boolean;
   onSignIn: () => void;
   onBack: () => void;
 }
 
-type TabKey = 'mine' | 'add' | 'check';
+type TabKey = 'mine' | 'add' | 'check' | 'messages';
 
 const TABS: { key: TabKey; label: string }[] = [
   { key: 'mine', label: 'My assets' },
   { key: 'add', label: 'Add' },
   { key: 'check', label: 'Check' },
+  { key: 'messages', label: 'Messages' },
 ];
 
 const EVENT_LABEL: Record<string, string> = {
@@ -24,6 +27,8 @@ const EVENT_LABEL: Record<string, string> = {
   page_made_public: 'Page made public',
   page_made_private: 'Page made private',
   page_code_replaced: 'New QR code made',
+  reported_lost: 'Marked lost',
+  reported_found: 'Marked found',
 };
 
 // What the serial is called for each kind of item.
@@ -42,8 +47,8 @@ const Badge: React.FC<{ verified: boolean }> = ({ verified }) =>
 
 // The things a person owns, from the Qaribu asset ledger: phones, tools and machines by serial number, and vehicles
 // (motorbikes, delivery vans, cars) by registration plate. One owner per serial, and a history that cannot be changed.
-const AssetsHub: React.FC<AssetsHubProps> = ({ isAuthenticated, onSignIn, onBack }) => {
-  const [tab, setTab] = useState<TabKey>('mine');
+const AssetsHub: React.FC<AssetsHubProps> = ({ startItemCode, isAuthenticated, onSignIn, onBack }) => {
+  const [tab, setTab] = useState<TabKey>(startItemCode ? 'messages' : 'mine');
   const [assets, setAssets] = useState<api.Asset[] | null>(null);
   const [loadError, setLoadError] = useState('');
   const [open, setOpen] = useState<api.Asset | null>(null);
@@ -72,6 +77,7 @@ const AssetsHub: React.FC<AssetsHubProps> = ({ isAuthenticated, onSignIn, onBack
       <div className="max-w-md mx-auto p-4 space-y-4">
         {!isAuthenticated && (
           <div className="bg-white rounded-2xl shadow-card p-6 text-center">
+            {startItemCode && <p className="font-semibold text-neutral-900 mb-2">Sign in to message the owner of this item.</p>}
             <p className="text-neutral-700 mb-4">Sign in to register what you own (your motorbike, phone, tools, machines, even your pet's tag or your keys), give each one its own page and QR sticker, and check an item before you buy it.</p>
             <button onClick={onSignIn} className="w-full bg-brand text-ink font-bold py-2 px-4 rounded-lg active-scale">Sign in</button>
           </div>
@@ -105,11 +111,21 @@ const AssetsHub: React.FC<AssetsHubProps> = ({ isAuthenticated, onSignIn, onBack
               />
             )}
             {tab === 'check' && <CheckSerial />}
+            {tab === 'messages' && <Messages startItemCode={startItemCode ?? null} />}
           </>
         )}
       </div>
 
-      {open && <AssetDetail asset={open} onClose={() => setOpen(null)} />}
+      {open && (
+        <AssetDetail
+          asset={open}
+          onClose={() => setOpen(null)}
+          onChanged={(a) => {
+            setOpen(a);
+            setAssets((prev) => (prev ?? []).map((x) => (x.id === a.id ? a : x)));
+          }}
+        />
+      )}
     </div>
   );
 };
@@ -142,7 +158,10 @@ const MyAssets: React.FC<{ assets: api.Asset[] | null; error: string; onOpen: (a
             {(a.make_model || a.year) && <p className="text-xs text-neutral-600 truncate">{[a.make_model, a.year].filter(Boolean).join(' · ')}</p>}
             <p className="text-xs text-neutral-500 font-mono mt-1">{a.kind === 'vehicle' ? 'Plate ' : a.serial_is_code ? 'Code ' : 'SN '}{a.serial}</p>
           </div>
-          <Badge verified={a.verification === 'verified'} />
+          <div className="flex flex-col items-end gap-1">
+            <Badge verified={a.verification === 'verified'} />
+            {a.lost_at && <span className="text-2xs font-semibold bg-red-50 text-red-700 border border-red-200 rounded-full px-2 py-0.5">Lost</span>}
+          </div>
         </button>
       ))}
     </div>
@@ -247,6 +266,7 @@ const CheckSerial: React.FC = () => {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [result, setResult] = useState<api.OwnershipCheck | null>(null);
+  const [checked, setChecked] = useState('');
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -254,9 +274,13 @@ const CheckSerial: React.FC = () => {
     setBusy(true);
     setError('');
     setResult(null);
+    const asked = serial;
     api
-      .checkSerial(serial)
-      .then(setResult)
+      .checkSerial(asked)
+      .then((r) => {
+        setChecked(asked);
+        setResult(r);
+      })
       .catch((err: Error) => setError(err.message))
       .finally(() => setBusy(false));
   };
@@ -292,14 +316,22 @@ const CheckSerial: React.FC = () => {
             </div>
             <p>{api.kindLabel(m.kind)} · registered since {day(m.since)}</p>
             <p>Owner: {m.owner || 'not shown'}</p>
-            <p className="text-xs">If the seller is not this owner, ask them to transfer it to you on Qaribu before you pay.</p>
+            {m.lost_at && (
+              <div className="bg-red-50 border border-red-200 text-red-800 rounded-lg p-2 text-xs">
+                <p className="font-semibold">Reported lost by its owner on {day(m.lost_at)}.</p>
+                {m.lost_note && <p className="mt-1">{m.lost_note}</p>}
+                <p className="mt-1">Do not buy it. If you have found it, message the owner below.</p>
+              </div>
+            )}
+            {!m.lost_at && <p className="text-xs">If the seller is not this owner, ask them to transfer it to you on Qaribu before you pay.</p>}
+            <WriteToOwner target={{ serial: checked }} />
           </div>
         ))}
     </div>
   );
 };
 
-const AssetDetail: React.FC<{ asset: api.Asset; onClose: () => void }> = ({ asset, onClose }) => {
+const AssetDetail: React.FC<{ asset: api.Asset; onClose: () => void; onChanged: (a: api.Asset) => void }> = ({ asset, onClose, onChanged }) => {
   const [history, setHistory] = useState<api.AssetEvent[] | null>(null);
   const [error, setError] = useState('');
 
@@ -308,7 +340,7 @@ const AssetDetail: React.FC<{ asset: api.Asset; onClose: () => void }> = ({ asse
       .getAsset(asset.id)
       .then((r) => setHistory(r.history))
       .catch((err: Error) => setError(err.message));
-  }, [asset.id]);
+  }, [asset.id, asset.lost_at]);
 
   const who = (e: api.AssetEvent) => {
     if (e.event === 'claimed_from_receipt') return [e.shop_name, e.receipt_number && `receipt ${e.receipt_number}`].filter(Boolean).join(', ');
@@ -336,6 +368,7 @@ const AssetDetail: React.FC<{ asset: api.Asset; onClose: () => void }> = ({ asse
           <Badge verified={asset.verification === 'verified'} />
         </div>
         {asset.notes && <p className="text-sm text-neutral-700">{asset.notes}</p>}
+        <LostOrFound asset={asset} onChanged={onChanged} />
         <ItemPage assetId={asset.id} />
         <div>
           <p className="text-sm font-semibold text-neutral-800 mb-2">History</p>
@@ -434,6 +467,230 @@ const ItemPage: React.FC<{ assetId: string }> = ({ assetId }) => {
           )}
         </>
       )}
+    </div>
+  );
+};
+
+// Lost and found. Only the owner marks it. While lost, the check and the item's page say so, with the note, and the item
+// cannot be transferred.
+const LostOrFound: React.FC<{ asset: api.Asset; onChanged: (a: api.Asset) => void }> = ({ asset, onChanged }) => {
+  const [open, setOpen] = useState(false);
+  const [note, setNote] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  const run = (p: Promise<{ asset: api.Asset }>) => {
+    setBusy(true);
+    setError('');
+    p.then((r) => {
+      onChanged(r.asset);
+      setOpen(false);
+      setNote('');
+    })
+      .catch((err: Error) => setError(err.message))
+      .finally(() => setBusy(false));
+  };
+
+  if (asset.lost_at)
+    return (
+      <div className="bg-red-50 border border-red-200 rounded-xl p-3 space-y-2">
+        <p className="text-sm font-semibold text-red-800 flex items-center gap-1"><AlertTriangle className="w-4 h-4" aria-hidden="true" /> Marked lost on {day(asset.lost_at)}</p>
+        {asset.lost_note && <p className="text-sm text-red-800">{asset.lost_note}</p>}
+        <p className="text-2xs text-red-700">Anyone who checks it or scans its sticker sees that it is lost and can message you. It cannot be transferred until you mark it found.</p>
+        {error && <p className="text-red-600 text-sm">{error}</p>}
+        <button type="button" disabled={busy} onClick={() => run(api.markFound(asset.id))} className="w-full bg-ink text-white font-semibold py-2 rounded-lg text-sm disabled:opacity-50">
+          {busy ? 'Saving…' : 'I have it back: mark as found'}
+        </button>
+      </div>
+    );
+
+  if (!open)
+    return (
+      <button type="button" onClick={() => setOpen(true)} className="w-full border border-red-200 text-red-700 font-semibold py-2 rounded-lg text-sm">
+        Report lost or stolen
+      </button>
+    );
+
+  return (
+    <div className="border border-red-200 rounded-xl p-3 space-y-2">
+      <p className="text-sm font-semibold text-neutral-800">Report it lost</p>
+      <textarea
+        className="w-full border border-neutral-300 rounded-lg px-3 py-2 text-sm"
+        rows={2}
+        maxLength={200}
+        value={note}
+        onChange={(e) => setNote(e.target.value)}
+        placeholder="Optional note for whoever finds it, e.g. Lost near Kenyatta Market on Monday"
+      />
+      <p className="text-2xs text-neutral-500">Leave out your phone number: finders message you in the app.</p>
+      {error && <p className="text-red-600 text-sm">{error}</p>}
+      <div className="flex gap-2">
+        <button type="button" disabled={busy} onClick={() => run(api.markLost(asset.id, note))} className="flex-1 bg-red-600 text-white font-semibold py-2 rounded-lg text-sm disabled:opacity-50">
+          {busy ? 'Saving…' : 'Mark as lost'}
+        </button>
+        <button type="button" onClick={() => setOpen(false)} className="flex-1 border border-neutral-300 font-semibold py-2 rounded-lg text-sm">Cancel</button>
+      </div>
+    </div>
+  );
+};
+
+// A message to an item's owner, by the serial someone checked or the code of the page they scanned.
+const WriteToOwner: React.FC<{ target: { serial?: string; page?: string }; onSent?: () => void }> = ({ target, onSent }) => {
+  const [open, setOpen] = useState(Boolean(target.page));
+  const [text, setText] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [sent, setSent] = useState(false);
+
+  const send = () => {
+    if (!text.trim() || busy) return;
+    setBusy(true);
+    setError('');
+    api
+      .messageOwner(target, text)
+      .then(() => {
+        setSent(true);
+        setText('');
+        onSent?.();
+      })
+      .catch((err: Error) => setError(err.message))
+      .finally(() => setBusy(false));
+  };
+
+  if (sent) return <p className="text-xs font-semibold text-brand-700">Sent. The owner's answer will appear under Messages.</p>;
+  if (!open)
+    return (
+      <button type="button" onClick={() => setOpen(true)} className="flex items-center gap-1 text-xs font-semibold text-ink underline">
+        <MessageCircle className="w-4 h-4" aria-hidden="true" /> Message the owner
+      </button>
+    );
+  return (
+    <div className="space-y-2 pt-1">
+      <textarea
+        className="w-full border border-neutral-300 rounded-lg px-3 py-2 text-sm text-neutral-900 bg-white"
+        rows={3}
+        maxLength={1000}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        placeholder="Say where you found it, or what you would like to know"
+      />
+      <p className="text-2xs text-neutral-500">The owner sees your name, not your phone number, and you do not see theirs.</p>
+      {error && <p className="text-red-600 text-xs">{error}</p>}
+      <button type="button" disabled={!text.trim() || busy} onClick={send} className="w-full bg-ink text-white font-semibold py-2 rounded-lg text-sm disabled:opacity-50">
+        {busy ? 'Sending…' : 'Send'}
+      </button>
+    </div>
+  );
+};
+
+// Conversations about items, as owner or as writer, newest first, and the item someone arrived from by its sticker.
+const Messages: React.FC<{ startItemCode: string | null }> = ({ startItemCode }) => {
+  const [list, setList] = useState<api.Conversation[] | null>(null);
+  const [error, setError] = useState('');
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [item, setItem] = useState<api.PageInfo | null>(null);
+  const [itemError, setItemError] = useState('');
+
+  const load = () => {
+    setError('');
+    api
+      .getConversations()
+      .then((r) => setList(r.conversations))
+      .catch((err: Error) => setError(err.message));
+  };
+
+  useEffect(() => {
+    load();
+    if (startItemCode)
+      api
+        .getPageInfo(startItemCode)
+        .then((r) => setItem(r.item))
+        .catch((err: Error) => setItemError(err.message));
+  }, [startItemCode]);
+
+  return (
+    <div className="space-y-3">
+      {startItemCode && (
+        <div className="bg-white rounded-2xl shadow-card p-4 space-y-2">
+          {itemError && <p className="text-red-500 text-sm">{itemError}</p>}
+          {!item && !itemError && <p className="text-sm text-neutral-500">Loading…</p>}
+          {item && (
+            <>
+              <div className="flex items-center justify-between gap-2">
+                <p className="font-semibold text-neutral-900">Message the owner: {item.label}</p>
+                <Badge verified={item.verified} />
+              </div>
+              {item.owner && <p className="text-xs text-neutral-600">Owner: {item.owner}</p>}
+              {item.lost_at && (
+                <div className="bg-red-50 border border-red-200 text-red-800 rounded-lg p-2 text-xs">
+                  <p className="font-semibold">Reported lost by its owner on {day(item.lost_at)}.</p>
+                  {item.lost_note && <p className="mt-1">{item.lost_note}</p>}
+                </div>
+              )}
+              <WriteToOwner target={{ page: startItemCode }} onSent={load} />
+            </>
+          )}
+        </div>
+      )}
+
+      {error && (
+        <div className="text-center space-y-2">
+          <p className="text-red-500 text-sm">{error}</p>
+          <button onClick={load} className="text-sm font-semibold text-ink underline">Try again</button>
+        </div>
+      )}
+      {!list && !error && <p className="text-center text-neutral-500">Loading…</p>}
+      {list && list.length === 0 && !startItemCode && (
+        <div className="bg-white rounded-2xl shadow-card p-6 text-center text-sm text-neutral-600">
+          No messages yet. When someone checks one of your items or scans its sticker, they can write to you here, and you can write to the owner of an item you check.
+        </div>
+      )}
+      {list?.map((c) => (
+        <div key={c.id} className="bg-white rounded-2xl shadow-card">
+          <button type="button" onClick={() => setOpenId(openId === c.id ? null : c.id)} className="w-full text-left p-4">
+            <p className="text-2xs font-semibold uppercase tracking-wide text-neutral-500">{c.role === 'owner' ? 'About your item' : 'To the owner of'} · {c.item_label}</p>
+            <p className="font-semibold text-neutral-900">{c.other}</p>
+            <p className="text-xs text-neutral-600 truncate">{c.messages[c.messages.length - 1]?.text}</p>
+            <p className="text-2xs text-neutral-400 mt-1">{day(c.last_at)}</p>
+          </button>
+          {openId === c.id && <Thread conversation={c} onSent={load} />}
+        </div>
+      ))}
+    </div>
+  );
+};
+
+const Thread: React.FC<{ conversation: api.Conversation; onSent: () => void }> = ({ conversation, onSent }) => {
+  const [text, setText] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  const send = () => {
+    if (!text.trim() || busy) return;
+    setBusy(true);
+    setError('');
+    api
+      .replyTo(conversation.id, text)
+      .then(() => {
+        setText('');
+        onSent();
+      })
+      .catch((err: Error) => setError(err.message))
+      .finally(() => setBusy(false));
+  };
+
+  return (
+    <div className="border-t border-neutral-100 p-4 space-y-2">
+      {conversation.messages.map((m, i) => (
+        <div key={i} className={`flex ${m.mine ? 'justify-end' : 'justify-start'}`}>
+          <p className={`max-w-[80%] rounded-2xl px-3 py-2 text-sm whitespace-pre-line ${m.mine ? 'bg-ink text-white' : 'bg-neutral-100 text-neutral-900'}`}>{m.text}</p>
+        </div>
+      ))}
+      <textarea className="w-full border border-neutral-300 rounded-lg px-3 py-2 text-sm" rows={2} maxLength={1000} value={text} onChange={(e) => setText(e.target.value)} placeholder="Write an answer" />
+      {error && <p className="text-red-500 text-xs">{error}</p>}
+      <button type="button" disabled={!text.trim() || busy} onClick={send} className="w-full bg-ink text-white font-semibold py-2 rounded-lg text-sm disabled:opacity-50">
+        {busy ? 'Sending…' : 'Send'}
+      </button>
     </div>
   );
 };

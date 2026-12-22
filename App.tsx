@@ -64,6 +64,12 @@ const profileIdFromPath = (pathname: string): string | null => {
   try { return decodeURIComponent(m[1]); } catch { return null; }
 };
 const linkedProfileId = typeof window !== 'undefined' ? profileIdFromPath(window.location.pathname) : null;
+// A scanned item sticker's "Message the owner" button opens nikosoko.com/?item=<the page's code> (Qaribu, section 31).
+const linkedItemCode = (() => {
+  if (typeof window === 'undefined') return null;
+  const code = new URLSearchParams(window.location.search).get('item');
+  return code && /^[A-Za-z0-9_-]{10,64}$/.test(code) ? code : null;
+})();
 
 function App() {
   const [currentUser, setCurrentUser] = useState<ServiceProvider | null>(() => {
@@ -84,6 +90,7 @@ function App() {
   const [showAuthenticator, setShowAuthenticator] = useState<boolean>(false);
   const [currentPage, setCurrentPage] = useState<CurrentPage>(() => {
     if (linkedProfileId) return 'profile';
+    if (linkedItemCode) return 'my_assets';
     try {
       const saved = localStorage.getItem('nikosoko_current_page');
       return (saved as CurrentPage) || 'home';
@@ -980,7 +987,7 @@ function App() {
       case 'my_invoice':
         return <Suspense fallback={<p className="p-6 text-center text-neutral-500">Loading…</p>}><DocumentsHub start="received" isAuthenticated={isAuthenticated} onSignIn={() => setIsAuthModalOpen(true)} onBack={() => setCurrentPage('home')} onOpenAssets={() => setCurrentPage('my_assets')} /></Suspense>;
       case 'my_assets':
-        return <Suspense fallback={<p className="p-6 text-center text-neutral-500">Loading…</p>}><AssetsHub isAuthenticated={isAuthenticated} onSignIn={() => setIsAuthModalOpen(true)} onBack={() => setCurrentPage('home')} /></Suspense>;
+        return <Suspense fallback={<p className="p-6 text-center text-neutral-500">Loading…</p>}><AssetsHub startItemCode={linkedItemCode} isAuthenticated={isAuthenticated} onSignIn={() => setIsAuthModalOpen(true)} onBack={() => setCurrentPage('home')} /></Suspense>;
       case 'service_centers':
         return (
           <ServiceCenters

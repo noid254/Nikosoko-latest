@@ -46,6 +46,8 @@ export interface Asset {
   source: 'self' | 'receipt';
   serial_is_code?: boolean; // the serial is a code the app made, for an item with none of its own
   page_public?: boolean;
+  lost_at?: string | null; // set while the owner has marked it lost
+  lost_note?: string;
   created_at: string;
 }
 
@@ -79,7 +81,7 @@ export interface AssetInput {
 
 export interface OwnershipCheck {
   registered: boolean;
-  matches: { kind: AssetKind; name: string; verified: boolean; owner: string; since: string }[];
+  matches: { kind: AssetKind; name: string; verified: boolean; owner: string; since: string; lost_at?: string | null; lost_note?: string }[];
 }
 
 export const getMyAssets = (): Promise<{ assets: Asset[] }> => call('/assets');
@@ -100,3 +102,39 @@ export const setAssetPagePublic = (id: string, isPublic: boolean): Promise<{ pag
 // A new code: the old link and any sticker printed with it stop working at once.
 export const newAssetPageCode = (id: string): Promise<{ page: AssetPage }> =>
   call(`/assets/${encodeURIComponent(id)}/page/new-code`, { method: 'POST' });
+
+// Lost and found. Only the owner can mark an item; while it is lost it cannot change hands.
+export const markLost = (id: string, note: string): Promise<{ asset: Asset }> =>
+  call(`/assets/${encodeURIComponent(id)}/lost`, { method: 'POST', body: JSON.stringify({ note }) });
+
+export const markFound = (id: string): Promise<{ asset: Asset }> => call(`/assets/${encodeURIComponent(id)}/found`, { method: 'POST' });
+
+// Messages to an item's owner. Neither side is ever shown the other's phone number.
+export interface PageInfo {
+  kind: AssetKind;
+  label: string;
+  verified: boolean;
+  owner: string;
+  lost_at: string | null;
+  lost_note: string;
+}
+
+export interface Conversation {
+  id: string;
+  role: 'owner' | 'writer';
+  item_kind: AssetKind;
+  item_label: string;
+  other: string;
+  last_at: string;
+  messages: { mine: boolean; text: string; at: string }[];
+}
+
+export const getPageInfo = (code: string): Promise<{ item: PageInfo }> => call(`/assets/page-info?page=${encodeURIComponent(code)}`);
+
+export const messageOwner = (target: { serial?: string; page?: string }, text: string): Promise<{ conversation_id: string }> =>
+  call('/assets/message', { method: 'POST', body: JSON.stringify({ ...target, text }) });
+
+export const getConversations = (): Promise<{ conversations: Conversation[] }> => call('/asset-messages');
+
+export const replyTo = (conversationId: string, text: string): Promise<{ sent: boolean }> =>
+  call(`/asset-messages/${encodeURIComponent(conversationId)}`, { method: 'POST', body: JSON.stringify({ text }) });
